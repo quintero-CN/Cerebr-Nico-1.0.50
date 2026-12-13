@@ -145,3 +145,7 @@ PARCHE-*/
 # --- informes de verificacion generados en la publicacion ---
 /informe-*.txt
 /EVIDENCIA-*.txt
+
+# Estado vivo del motor y copia local del LEEME (duplicado del README)
+memory_evolution.json
+LEEME.md

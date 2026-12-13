@@ -308,7 +308,6 @@ Lo que este proyecto **no** hace, dicho sin adornos:
 
 | Documento | Contenido |
 |---|---|
-| [`LEEME.md`](LEEME.md) | Descripción completa en español (11 secciones) |
 | [`HERRAMIENTAS-PUENTE.md`](HERRAMIENTAS-PUENTE.md) | Catálogo exacto de las 105 herramientas |
 | [`RUTAS-DEL-SISTEMA.md`](RUTAS-DEL-SISTEMA.md) | Contrato de rutas y raíces |
 | [`SKILLS.md`](SKILLS.md) | Catálogo de skills |
