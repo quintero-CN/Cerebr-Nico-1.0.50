@@ -137,3 +137,11 @@ desktop.ini
 # --- archivos de diagnóstico de esta publicación ---
 /cn_*.txt
 /cn_*.bat
+
+# --- kits de parche: aplicar/revertir ediciones no es fuente de la app ---
+PARCHE-R2-REVERSION/
+*PARCHE-REVERSION*/
+PARCHE-*/
+# --- informes de verificacion generados en la publicacion ---
+/informe-*.txt
+/EVIDENCIA-*.txt
