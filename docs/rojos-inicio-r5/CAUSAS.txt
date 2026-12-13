@@ -1,0 +1,18 @@
+ANTES DE R5
+hibridoNativo: pruebas con plazos de 3 ms dependían del reloj y carga reales.
+resiliencia/censoSuites: presupuesto de recall, inventario y Windows sin ficha.
+Peluza: auxiliares y logs de evidencias anteriores dentro del árbol de instalación.
+
+DURANTE EL RITUAL DE R5
+Cabecera: test exigía false al pasar a Agente; eso apagaba el permiso PC existente.
+Se conserva pcMode y se verifica envío de ese estado desde cabecera y selector.
+Inventario: las pruebas Python regeneraban bytecode y el exportador escribía
+EXPORT-CONTEXTO.md al importar helpers. Se corrigió la escritura lateral en
+producción; no se perdona EXPORT-CONTEXTO.md en el guardián de limpieza.
+Las fuentes excluidas siguen prohibidas; el helper detecta también duplicados.
+
+PRUEBAS
+Windows se inyecta para guards y resultados, no se ejecuta Windows aquí.
+Recall con presupuesto usa casos simulados, sin afirmar coexistencia medida.
+Cambio Chat/Agente: se ejecuta código real extraído con dependencias inyectadas,
+se comprueba respuesta confirmada y rechazada, FIFO intacta y permiso PC intacto.

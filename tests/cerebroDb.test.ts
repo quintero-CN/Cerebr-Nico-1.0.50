@@ -1,0 +1,71 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import express from 'express';
+import crypto from 'node:crypto';
+import {transform} from 'esbuild';
+import {esMateriaDelMotor,soloMateriaDelEditor} from '../src/engine/materiaEditor';
+import {listarArbolObra} from '../server/arbolObra';
+import {registerCerebroDb,comandoAbrirCarpeta,ejecutarApertura,consultarMotor,dentroDeRaiz} from '../server/cerebroDb';
+import * as rescate from '../src/engine/estadoRescate';
+import {debeViajar} from '../scripts/empaquetar.mjs';
+import {CARPETAS_DE_ESTADO} from '../src/engine/raizDatos';
+assert(debeViajar(path.join('build','icon.ico')), 'El icono fuente NSIS debe viajar');
+assert(!debeViajar(path.join('memoria_history','vieja.md')), 'Memoria de la sesión no se entrega');
+let ok=0;const ck=(n:string,c:unknown)=>{assert(c,n);ok++;console.log('PASS '+n);};
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'cn-db-')),datos=path.join(base,'datos'),instalacion=path.join(base,'instalacion');
+fs.mkdirSync(datos);fs.mkdirSync(instalacion);
+let motor:{vivo:boolean;almacen?:string}={vivo:false};let abiertos:any[]=[];let fallaAbrir=false;
+const app=express();app.use(express.json());
+const auth=(r:express.Request)=>r.get('x-prueba')==='ok';
+registerCerebroDb(app,{raizDatos:datos,autorizado:auth,probarMotor:async()=>motor,ejecutar:async(c,a)=>{if(fallaAbrir)throw new Error('explorador ausente');abiertos.push([c,a]);}});
+const origen=fs.readFileSync('server.ts','utf8');
+const inicio=origen.indexOf('app.post("/api/fs/nuclear-wipe"');const fin=origen.indexOf('\n});',inicio)+4;
+assert(inicio>=0&&fin>inicio);
+const {code}=await transform(origen.slice(inicio,fin),{loader:'ts',target:'es2022'});
+const aClear=origen.indexOf('app.post("/api/fs/clear-all"'),bClear=origen.indexOf('\n});',aClear)+4;assert(aClear>=0&&bClear>aClear);
+const clearCode=(await transform(origen.slice(aClear,bClear),{loader:'ts',target:'es2022'})).code;
+const deps={app,fs,path,PROJECT_ROOT:datos,CARPETAS_DE_ESTADO,...rescate,process:{cwd:()=>instalacion},sandboxAuthorized:auth};
+new Function(...Object.keys(deps),code+clearCode)(...Object.values(deps));
+const server=await new Promise<any>(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s));});
+const url=`http://127.0.0.1:${server.address().port}`;
+const pedir=(ruta:string,body?:unknown,headers:Record<string,string>={'x-prueba':'ok'})=>fetch(url+ruta,{method:body===undefined?'GET':'POST',headers:{'Content-Type':'application/json',...headers},...(body===undefined?{}:{body:JSON.stringify(body)})});
+try {
+ for(const r of ['.cerebro-db/a','.cerebronico/espejos/a','.cn-sync/manifiesto.json','.cn-quirofano/ultima.json','cerebro/temas/a.md','./cerebro/a','cerebro\\a','MEMORIA.md','nested/.cerebro-db/a','././cerebro/a','CEREBRO/a'])ck('motor excluido '+r,esMateriaDelMotor(r));
+ for(const r of ['index.html','src/cerebro/a','mi-cerebro/a','src/MEMORIA.md','cerebro.js'])ck('obra conservada '+r,!esMateriaDelMotor(r));
+ ck('filtro conserva orden',soloMateriaDelEditor(['x.ts','cerebro/a','a.ts']).join(',')==='x.ts,a.ts');
+ ck('raíz hostil rechazada',!dentroDeRaiz(datos,path.join(base,'datos-intruso'))&&!dentroDeRaiz(datos,path.join(datos,'..','fuera')));
+ ck('Windows sin shell ni interpolación',JSON.stringify(comandoAbrirCarpeta('win32','C:\\a & b'))===JSON.stringify({comando:'explorer.exe',args:['C:\\a & b']}));
+ ck('mac y Linux comandos fijos',comandoAbrirCarpeta('darwin','/a').comando==='open'&&comandoAbrirCarpeta('linux','/a').comando==='xdg-open');
+ let r=await pedir('/api/cerebro-db/estado',undefined,{});ck('estado protegido',r.status===401);
+ r=await pedir('/api/cerebro-db/abrir',{},{});ck('abrir protegido sin side effects',r.status===401&&abiertos.length===0&&!fs.existsSync(path.join(datos,'.cerebro-db')));
+ r=await pedir('/api/cerebro-db/abrir',{}, {'x-prueba':'ok',origin:'https://ajeno.example'});ck('origen ajeno bloqueado',r.status===403&&abiertos.length===0);
+ let d:any=await (await pedir('/api/cerebro-db/estado')).json();ck('apagado no simula conexión ni crea base',d.ruta===path.join(datos,'.cerebro-db')&&!d.motor.vivo&&!d.motor.sincronizado&&!d.existe);
+ r=await pedir('/api/cerebro-db/abrir',{ruta:'../../intruso'});d=await r.json();ck('ignora ruta HTTP y abre predeterminada',r.ok&&d.ok&&d.estado.existe&&abiertos[0][1][0]===path.join(datos,'.cerebro-db'));
+ fs.writeFileSync(path.join(datos,'.cerebro-db','a.txt'),'12345');
+ motor={vivo:true,almacen:path.join(datos,'.cerebro-db','cerebro-motor.json')};
+ d=await (await pedir('/api/cerebro-db/estado')).json();ck('motor confirma ruta real y censo',d.motor.sincronizado&&d.archivos===1&&d.bytes===5);
+ fs.mkdirSync(path.join(datos,'base-alternativa'));motor={vivo:true,almacen:path.join(datos,'base-alternativa','motor.json')};
+ d=await (await pedir('/api/cerebro-db/estado')).json();ck('override del motor dentro de raíz sincronizado',d.ruta===path.join(datos,'base-alternativa')&&d.motor.sincronizado);
+ motor={vivo:true,almacen:path.join(base,'fuera','motor.json')};r=await pedir('/api/cerebro-db/abrir',{});ck('ruta del motor hacia fuera bloqueada',r.status===500&&abiertos.length===1);
+ fs.symlinkSync(instalacion,path.join(datos,'enlace'),process.platform === 'win32' ? 'junction' : 'dir');motor={vivo:true,almacen:path.join(datos,'enlace','motor.json')};r=await pedir('/api/cerebro-db/abrir',{});ck('enlace a otra carpeta bloqueado',r.status===500&&abiertos.length===1);
+ motor={vivo:false};fallaAbrir=true;r=await pedir('/api/cerebro-db/abrir',{});d=await r.json();ck('fallo de apertura no dice ok',r.status===500&&!d.ok&&d.error.includes('explorador ausente'));fallaAbrir=false;
+ let falloReal=false;try{await ejecutarApertura('cn-comando-inexistente-test',[]);}catch{falloReal=true;}ck('spawn fallido recogido sin éxito falso',falloReal);
+ const salud=express();salud.get('/health',(_q,s)=>s.json({ok:true,almacen:path.join(datos,'.cerebro-db','cerebro-motor.json')}));
+ const srv=await new Promise<any>(resolve=>{const s=salud.listen(0,'127.0.0.1',()=>resolve(s));});
+ try {const saludReal=await consultarMotor(`http://127.0.0.1:${srv.address().port}`);ck('sondeo HTTP real lee almacen',saludReal.vivo&&saludReal.almacen===path.join(datos,'.cerebro-db','cerebro-motor.json'));}finally{await new Promise<void>(resolve=>srv.close(()=>resolve()));}
+ // R2/R3: el borrado global se prohíbe incluso autorizado. Verificar bytes,
+ // no restaurar el wipe histórico para satisfacer un contrato destructivo obsoleto.
+ for(const carpeta of [...CARPETAS_DE_ESTADO,'cerebro','.cn-quirofano','obra-a/src','obra-b','node_modules']) {fs.mkdirSync(path.join(datos,carpeta),{recursive:true});fs.writeFileSync(path.join(datos,carpeta,'estado.txt'),'ESTADO '+carpeta);}
+ const inventario=()=>{const out:Record<string,string>={};const walk=(dir:string)=>{for(const e of fs.readdirSync(dir,{withFileTypes:true})){const p=path.join(dir,e.name),st=fs.lstatSync(p);if(st.isSymbolicLink()){out[path.relative(datos,p)]='LINK:'+fs.readlinkSync(p);}else if(st.isDirectory())walk(p);else out[path.relative(datos,p)]=crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');}};walk(datos);return JSON.stringify(out);};
+ const antes=inventario();
+ r=await pedir('/api/fs/nuclear-wipe',{},{});ck('wipe no autorizado no altera ningún byte',r.status===401&&inventario()===antes);
+ r=await pedir('/api/fs/nuclear-wipe',{});d=await r.json();ck('wipe autorizado devuelve 409 explícito sin éxito falso',r.status===409&&!d.ok&&d.error.includes('Borrado global deshabilitado'));
+ ck('wipe bloqueado conserva motor obras dependencias y enlaces',inventario()===antes);
+ r=await pedir('/api/fs/clear-all',{resguardar:true},{});ck('clear-all no autorizado conserva todo',r.status===401&&inventario()===antes);
+ r=await pedir('/api/fs/clear-all',{resguardar:true});d=await r.json();ck('clear-all autorizado bloqueado aunque pida resguardo',r.status===409&&!d.ok&&inventario()===antes);
+ ck('árbol de obra conserva archivos y nunca autocarga motor',listarArbolObra(rel=>path.resolve(datos,'obra-a',rel)).files.join(',')==='src/estado.txt');
+ ck('UI cableada y restauración filtrada',fs.readFileSync('src/App.tsx','utf8').includes('onCerebroDb={handleAbrirCerebroDb}')&&fs.readFileSync('src/App.tsx','utf8').includes('almacenado.filter(f => !esMateriaDelMotor'));
+} finally {await new Promise<void>(resolve=>server.close(()=>resolve()));fs.rmSync(base,{recursive:true,force:true});}
+console.log(`RESULTADO FINAL cerebroDb: ${ok} correctas · 0 fallos`);

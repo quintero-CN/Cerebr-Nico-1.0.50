@@ -1,0 +1,57 @@
+============================================================
+  CerebroNico PC 1.0.50 — proyecto completo, misma version
+  Autor: Mario Nicolas Quintero, Montevideo, Uruguay
+============================================================
+
+Extrae el ZIP en una carpeta nueva. Los archivos estan en la
+raiz del ZIP: package.json, server.ts e iniciar_todo_windows.bat.
+No mezcles esta copia con partes o parches de otra entrega.
+
+Este es el CODIGO FUENTE COMPLETO, no un instalador EXE probado.
+Incluye Python embebido de Windows, icono NSIS, assets y SDK
+vendor. No incluye node_modules, dist, modelos GGUF ni datos
+personales del cerebro. Los pesos de modelos se instalan aparte.
+
+VALIDAR DESDE LA CARPETA NUEVA
+----------------------------
+Abre CMD donde se encuentra package.json y ejecuta:
+
+  npm install
+  npm run validar
+  npm run build
+
+Si todo termina sin errores, inicia con:
+
+  iniciar_todo_windows.bat
+
+Alternativa, para correr la fuente sin Vite en el proceso:
+
+  npm run dev:sin-vite
+
+La IDE abre en http://127.0.0.1:3000.
+El BAT y la apertura del Explorador se deben comprobar en Windows.
+
+CAMBIOS DE ESTA ENTREGA
+----------------------
+- Opciones > Motor > Cerebro DB: abre la carpeta del cerebro.
+  Consulta el motor :5103 y muestra ruta y estado. Si no responde,
+  usa la predeterminada sin afirmar sincronizacion.
+- El cerebro no se auto-carga en la mesa de trabajo del editor.
+  Borrar todo conserva el estado existente, no lo borra para
+  devolverlo despues.
+- Ollama muestra la explicacion del error. Si el modelo rechaza
+  herramientas nativas, reintenta una sola vez sin tools.
+  Esto no convierte un modelo de texto en agente con herramientas.
+- Resumen en limpio permite aprobar el resumen y archivar el hilo.
+- El interruptor del creador bloquea forja cuando esta apagado.
+
+LO QUE FALTA PROBAR EN TU EQUIPO
+-----------------------------
+- Explorador abre la carpeta correcta del motor real :5103.
+- Inferencia de tus modelos locales 1.2b y 2b.
+- Instalador/EXE y ACL de Windows.
+- Los problemas independientes de contexto y Gemini del log
+  no se dan por resueltos por esta entrega.
+
+Ver ESTADO-ENTREGA-1.0.50.md para alcance y pruebas ejecutadas.
+La validacion del usuario sigue pendiente: falta tu veredicto.

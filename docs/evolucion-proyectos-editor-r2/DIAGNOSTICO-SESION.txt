@@ -1,0 +1,25 @@
+EVIDENCIA APORTADA — SESIÓN 1796511096461 / VERSION ANTERIOR
+La sesión exportada tiene 29 mensajes, workspaceFiles vacío (0), proveedor Ollama,
+modelo cerebronico-pcerebro:0.8b. El registro declara llamadasAHerramientas=false.
+5 respuestas incluyen bloques HTML; el modelo los presenta para copiar/pegar.
+Otras respuestas inventan /home/user/project y afirman carpetas creadas sin evidencia.
+Esto NO confirma que el modelo haya creado carpetas o movido archivos.
+La captura del Explorador muestra archivos sueltos en la raíz C:\Cerebronico.
+El log confirma aplanado desde RACER-3D a la raíz y sandbox fijado en C:\Cerebronico.
+También registra un NUCLEAR WIPE de 219 archivos y 110 carpetas. Este parche no
+recupera esos archivos y no afirma que las copias de seguridad estén completas.
+
+LATENCIA
+La espera de cola de /api/chat indicada es 0–4 ms en los turnos aportados.
+En el primer turno se esperan ~100,8 s hasta cabeceras y ~100,9 s al primer dato;
+el total es ~371,4 s. Otro turno tarda ~154,4 s al primer dato y ~506,8 s total.
+Por tanto la cola del IDE no explica por sí sola la lentitud: la espera continúa
+hasta y durante la respuesta de Ollama. No hay aquí carga/prompt/eval detallados
+para separar con certeza carga fría, procesamiento del contexto y generación.
+Las llamadas de fondo registradas tras dos turnos existen; no se demuestra que
+fueran simultáneas con esos turnos ni que fueran la causa de cada demora.
+Las sondas Ollama alternan online/offline por plazos de 1500 ms. Un timeout de
+salud no demuestra que el modelo se haya descargado o que Ollama haya caído.
+Reiniciar repetidamente el puente no prueba resolver la espera de /api/chat.
+R2 añade [pc-metricas] con load/prompt/eval y tokens reportados por Ollama para
+poder distinguir el costo real. No baja el contexto ni desactiva embeddings.

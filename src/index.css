@@ -1,0 +1,1554 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    /* v1.16.4 · REVIVE — #121824 era invisible contra los paneles: las juntas
+       entre superficies se perdían y todo se leía como una masa. Subida de
+       un escalón (no dos): el panel se RECORTA, la vista no se cansa. */
+    border-color: #1a2436;
+  }
+
+  /* v2.0 — Base legible a 100% de zoom (portado del fix de pantalla de la v1.8.1):
+     1rem = 15px, así text-sm ≈ 13px y text-xs ≈ 12px sin tocar el zoom del navegador. */
+  html {
+    font-size: 15px;
+  }
+
+  /* v1.9 — Selector global de tamaño de texto (14-25px) desde el Header.
+     Escala TODA la app porque las clases de Tailwind usan rem. */
+  html[data-app-font-size] {
+    font-size: var(--cn-app-font-size, 15px) !important;
+  }
+
+  body {
+    /* v1.16.4 · REVIVE — el fondo deja de ser negro absoluto y toma el token:
+       #000000 apagaba la separación con los paneles. Con --cn-bg (azul-noche
+       profundo) la jerarquía de superficies vuelve a LEERSE con los ojos. */
+    background-color: var(--cn-bg, #05070d);
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    /* V8 — el slider "Tamaño del texto (px)" de Apariencia era regulador mudo (nada
+       consumía --cn-font-size). Ahora el cuerpo la usa; default 14px = lo que
+       heredaba antes, así el por defecto no cambia un píxel. */
+    font-size: var(--cn-font-size, 14px);
+    line-height: 1.45;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    /* v1.16.4 · REVIVE — NITIDEZ DE TEXTO sin tocar una sola clase de tamaño:
+       suavizado gris (fuera el fleco sub-pixel de colores sobre fondo oscuro),
+       kerning y legibilidad óptimas. La letra se ve filosa, no babosa, y en
+       sesiones largas cansa MENOS que el sub-pixel crudo. */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-kerning: normal;
+  }
+
+  /* 🔧 El #root ocupa toda la pantalla — permite scroll si es necesario */
+  #root {
+    width: 100vw;
+    min-height: 100vh;
+  }
+
+  /* Textos monoespaciados (terminal, código, badges) — escalan con el tamaño global */
+  code, pre, kbd, samp {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1em;
+  }
+}
+
+/* ============================================================
+   🔧 ESCALADO DE TIPOGRAFÍA GLOBAL — CerebroNico
+   ============================================================
+   Aumentamos los textos pequeños para mejor legibilidad.
+   ⚠️ v2.0: los valores están en `rem`, NO en px. Antes eran px con
+   !important y eso ROMPÍA el selector global de tamaño de texto
+   (v1.9): al cambiar el tamaño de la app estos 5 overrides se
+   quedaban clavados y el resto escalaba. En rem, escala todo junto.
+   ============================================================ */
+
+/* ============================================================
+   v1.6.16 — ESTOS OVERRIDES ERAN «ESTÁ TODO GRANDE»
+   ------------------------------------------------------------
+   Aquí estaba la palanca global de verdad, y no la había visto.
+
+   Estas cinco reglas existen para AGRANDAR textos pequeños, y lo hacen
+   con `!important`, o sea por encima de todo. Medido contra los valores
+   nativos de Tailwind, inflaban la interfaz entera:
+
+       clase        Tailwind   override   inflado
+       text-[9px]    0.60rem    0.733rem    +22 %
+       text-[10px]   0.667rem   0.8rem      +20 %
+       text-[11px]   0.733rem   0.867rem    +18 %
+       text-xs       0.75rem    0.867rem    +16 %
+       text-sm       0.875rem   0.933rem     +7 %
+
+   Como casi TODA la interfaz usa `text-xs` o `text-sm`, ese 7–22 % de
+   más se aplicaba en todas partes a la vez. Por eso el usuario bajaba el
+   control al mínimo y seguía viendo todo grande: el suelo no era el
+   control, era esta tabla.
+
+   Se reducen a valores casi nativos. La jerarquía la siguen aportando las
+   clases de papel (`.cn-*`), así que bajar el cuerpo no aplana nada.
+   ============================================================ */
+.text-\[9px\]  { font-size: 0.65rem !important; }    /* ≈10px a 15px de base */
+.text-\[10px\] { font-size: 0.72rem !important; }    /* ≈11px */
+.text-\[11px\] { font-size: 0.8rem !important; }     /* ≈12px */
+.text-xs       { font-size: 0.8rem !important; }     /* 12px nativo */
+.text-sm       { font-size: 0.867rem !important; }   /* ≈13px */
+
+/* ============================================================
+   📐 v1.6.15 — ESCALA TIPOGRÁFICA ÚNICA + MEDIDA DE VENTANAS
+   ============================================================
+   El problema no era el gusto, era que NO HABÍA JERARQUÍA.
+
+   · El título de una ventana emergente usaba `text-sm`, exactamente el
+     mismo tamaño que el cuerpo de texto que va debajo (ver el <h3> de
+     ModelSelectorModal). Un cartel y su contenido pesaban igual.
+   · Peor: los overrides de arriba empujan HACIA ARRIBA con `!important`.
+     `.text-xs` nunca baja de 0.867rem. Así que el selector de «tamaño de
+     texto» puesto al mínimo no tenía nada que reducir: el suelo ya estaba
+     puesto. De ahí «lo tengo al mínimo y aún salen carteles grandes».
+
+   Solución: seis pasos ordenados POR CONSTRUCCIÓN —
+   hero > title > sub > body > label > meta — y un componente ya no elige
+   píxeles sueltos, elige un PAPEL. Pida lo que pida el componente, un
+   título no puede quedar más pequeño que su contenido.
+   ============================================================ */
+:root {
+  /* v1.6.16 — escala recortada y con MÁS contraste.
+     Antes: 1.34 / 1.14 / 1.0 / 0.9 / 0.8 / 0.72
+     El usuario decía «note todos los tamaños igual», y tenía razón: entre
+     un papel y el siguiente había un 10 % de diferencia, que el ojo no
+     distingue. Ahora cada salto es de ~15 % y apreciable, y el conjunto
+     baja en bloque para que el control sirva de algo en todo su recorrido. */
+  --cn-t-hero:  1.15rem;
+  --cn-t-title: 0.98rem;
+  --cn-t-sub:   0.85rem;
+  --cn-t-body:  0.73rem;
+  --cn-t-label: 0.65rem;
+  --cn-t-meta:  0.57rem;
+  /* Medida única de ventana emergente: casi toda la pantalla. */
+  --cn-modal-w: min(1500px, 97vw);
+  --cn-modal-h: 94vh;
+}
+
+/* Declaradas DESPUÉS de los overrides de arriba: a igualdad de
+   especificidad y de `!important`, gana la última del archivo. Por eso
+   estas clases mandan sobre `.text-xs` / `.text-sm`. */
+.cn-hero  { font-size: var(--cn-t-hero)  !important; line-height: 1.15 !important; font-weight: 700; letter-spacing: -0.01em; }
+.cn-title { font-size: var(--cn-t-title) !important; line-height: 1.2  !important; font-weight: 700; letter-spacing: -0.005em; }
+.cn-sub   { font-size: var(--cn-t-sub)   !important; line-height: 1.3  !important; font-weight: 600; }
+.cn-body  { font-size: var(--cn-t-body)  !important; line-height: 1.4  !important; }
+.cn-label { font-size: var(--cn-t-label) !important; line-height: 1.3  !important; }
+.cn-meta  { font-size: var(--cn-t-meta)  !important; line-height: 1.25 !important; }
+
+/* ---- Ventana emergente estándar -------------------------------------
+   Antes cada modal elegía su ancho a ojo (`max-w-2xl`, `max-w-3xl`…):
+   entre 588 y 672 px. En un monitor de 1366 px eso es la MITAD de la
+   pantalla tirada a la basura mientras el contenido se apretaba dentro.
+   Ahora hay una sola medida y el cuerpo se lleva todo el alto restante. */
+.cn-modal {
+  width: var(--cn-modal-w) !important;
+  max-width: var(--cn-modal-w) !important;
+  max-height: var(--cn-modal-h) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+.cn-modal-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;      /* sin esto, flex ignora el scroll interno */
+  overflow-y: auto !important;
+}
+.cn-modal-head { padding: 0.6rem 0.9rem !important; }
+.cn-modal-foot { padding: 0.55rem 0.9rem !important; }
+
+/* ============================================================
+   🧠 ANIMACIÓN CEREBRO PENSANTE / EXPLOTANDO — CerebroNico V0.9
+   ============================================================
+   3 fases controladas por clase CSS:
+     .brain-idle      → pulso suave violeta
+     .brain-thinking   → ondas concéntricas + vibración media
+     .brain-exploding  → explosión de ondas + glow intenso
+
+   Optimizado para GPU: solo usa transform y opacity (cero JS por frame).
+   ============================================================ */
+
+.brain-thinking-container {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
+
+.brain-icon {
+  color: #a78bfa; /* violeta distintivo de CerebroNico */
+  animation: brain-pulse 2s ease-in-out infinite;
+  z-index: 2;
+  position: relative;
+}
+
+/* Ondas expansivas: 3 anillos desfasados para crear continuidad */
+.brain-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 2px solid #a78bfa;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.brain-ring-1 { animation: brain-wave 2.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite; }
+.brain-ring-2 { animation: brain-wave 2.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite 0.8s; }
+.brain-ring-3 { animation: brain-wave 2.4s cubic-bezier(0.1, 0.8, 0.3, 1) infinite 1.6s; }
+
+/* Estado IDLE: solo pulso suave, sin ondas */
+.brain-idle .brain-ring { display: none; }
+.brain-idle .brain-icon {
+  animation: brain-pulse-soft 3s ease-in-out infinite;
+  color: #8b5cf6;
+}
+
+/* Estado THINKING: pulso medio + ondas lentas */
+.brain-thinking .brain-icon {
+  animation: brain-pulse 1.4s ease-in-out infinite;
+  color: #a78bfa;
+  filter: drop-shadow(0 0 6px rgba(167, 139, 250, 0.6));
+}
+
+/* Estado EXPLODING: pulso rápido + ondas rápidas + glow intenso */
+.brain-exploding .brain-icon {
+  animation: brain-pulse-fast 0.6s ease-in-out infinite;
+  color: #fbbf24; /* dorado brillante = explosión creativa */
+  filter: drop-shadow(0 0 12px rgba(251, 191, 36, 0.9)) drop-shadow(0 0 6px rgba(167, 139, 250, 0.6));
+}
+.brain-exploding .brain-ring {
+  border-color: #fbbf24;
+  animation: brain-wave-fast 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) infinite;
+}
+.brain-exploding .brain-ring-2 { animation-delay: 0.4s; }
+.brain-exploding .brain-ring-3 { animation-delay: 0.8s; }
+
+/* Pulsos suaves (IDLE) */
+@keyframes brain-pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 2px rgba(139, 92, 246, 0.3));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 4px rgba(139, 92, 246, 0.5));
+  }
+}
+
+/* Pulso medio (THINKING) */
+@keyframes brain-pulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 3px rgba(167, 139, 250, 0.4));
+  }
+  50% {
+    transform: scale(1.12);
+    filter: drop-shadow(0 0 8px rgba(167, 139, 250, 0.7));
+  }
+}
+
+/* Pulso rápido (EXPLODING) */
+@keyframes brain-pulse-fast {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    filter: drop-shadow(0 0 6px rgba(251, 191, 36, 0.6));
+  }
+  25% {
+    transform: scale(1.18) rotate(-2deg);
+    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 1));
+  }
+  50% {
+    transform: scale(1.08) rotate(0deg);
+    filter: drop-shadow(0 0 10px rgba(167, 139, 250, 0.9));
+  }
+  75% {
+    transform: scale(1.2) rotate(2deg);
+    filter: drop-shadow(0 0 14px rgba(251, 191, 36, 1));
+  }
+}
+
+/* Ondas de expansión THINKING (lentas) */
+@keyframes brain-wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.8;
+    border-width: 2px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.4);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* Ondas de explosión EXPLODING (rápidas + más grandes) */
+@keyframes brain-wave-fast {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 1;
+    border-width: 3px;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(3.2);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+/* ============================================================
+   🖼️ FONDO DE PANTALLA CON IMAGEN DE CEREBRO — CerebroNico V0.9
+   ============================================================
+   El fondo se aplica al body. La imagen se sube a /api/fs/upload-bg
+   o se incrusta como data URL en localStorage.
+   ============================================================ */
+
+body.has-brain-bg {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  /* v1.1 — Cuando hay fondo de pantalla, aseguramos que NO haya color de fondo
+     sólido que tape la imagen. El body base tiene background-color: #000 que
+     tapaba la imagen. */
+  background-color: transparent !important;
+}
+
+/* 🔧 Overlay oscuro semi-transparente sobre el fondo para mantener legibilidad.
+   z-index: -1 para que quede DETRÁS del #root (que tiene z-index 0 por defecto).
+   Antes estaba en z-index: 0 y tapaba la imagen haciéndola ver opaca. */
+body.has-brain-bg::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(11, 15, 23, 0.55) 100%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Asegurar que el #root esté por encima del overlay del fondo */
+#root {
+  position: relative;
+  z-index: 1;
+}
+
+/* ============================================================
+   v1.1 — VISIBILIDAD DEL FONDO DE PANTALLA
+   ============================================================
+   Cuando el usuario sube un fondo (body.has-brain-bg), los paneles
+   del IDE se vuelven translúcidos con backdrop-blur para que el
+   fondo se vea a través de ellos. Antes eran opacos y el fondo
+   quedaba totalmente tapado, dando la sensación de "no funciona".
+   ============================================================ */
+
+/* Header translúcido con blur */
+body.has-brain-bg header {
+  background: rgba(3, 6, 12, 0.65) !important;
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+/* Paneles laterales (bg-[#0d121c]) translúcidos */
+body.has-brain-bg .bg-\[\#0d121c\] {
+  background: rgba(13, 18, 28, 0.75) !important;
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+}
+
+/* Otros fondos opacos comunes en los paneles */
+body.has-brain-bg .bg-\[\#060912\],
+body.has-brain-bg .bg-\[\#060a14\],
+body.has-brain-bg .bg-\[\#05070d\],
+body.has-brain-bg .bg-\[\#050811\],
+body.has-brain-bg .bg-\[\#03060c\] {
+  background: rgba(5, 8, 17, 0.75) !important;
+  backdrop-filter: blur(10px) saturate(140%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+}
+
+/* El chat central también translúcido para que se vea el fondo */
+body.has-brain-bg .bg-transparent {
+  background: transparent !important;
+}
+
+/* Mantener legibilidad: el contenido de texto sigue con su color sólido */
+body.has-brain-bg .text-zinc-100,
+body.has-brain-bg .text-zinc-200,
+body.has-brain-bg .text-white {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+/* Custom scrollbar styling & interactive thumb states */
+::-webkit-scrollbar {
+  width: 8px;   /* antes 6px — más gruesa para mejor visibilidad */
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000000;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.25);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 4px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.7);
+  border-color: rgba(56, 189, 248, 0.95);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background: rgba(56, 189, 248, 0.95);
+  border-color: rgba(125, 211, 252, 1);
+}
+
+::-webkit-scrollbar-corner {
+  background: #000000;
+}
+
+/* Specific smooth scroll utilities */
+.custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(56, 189, 248, 0.3) #000000;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(2, 4, 8, 0.95);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.35);
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.7);
+}
+
+.custom-scrollbar-amber {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 158, 11, 0.4) rgba(13, 18, 28, 0.7);
+}
+
+.custom-scrollbar-amber::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.custom-scrollbar-amber::-webkit-scrollbar-track {
+  background: rgba(10, 14, 23, 0.8);
+}
+
+.custom-scrollbar-amber::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.35);
+  border: 1px solid rgba(245, 158, 11, 0.55);
+  border-radius: 6px;
+}
+
+.custom-scrollbar-amber::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.75);
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Prism Syntax Highlighting Styles (CerebroNico Dark Theme) */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #64748b;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #94a3b8;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #f59e0b;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #34d399;
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #38bdf8;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #818cf8;
+  font-weight: 500;
+}
+
+.token.function,
+.token.class-name {
+  color: #38bdf8;
+  font-weight: 500;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #ec4899;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}
+
+/* Markdown token highlights */
+.token.title.important {
+  color: #38bdf8;
+  font-weight: bold;
+}
+
+.token.code-snippet {
+  color: #a78bfa;
+  background: rgba(30, 41, 59, 0.6);
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+/* Pre overlay alignment */
+.prism-editor-pre {
+  color: #cbd5e1;
+  tab-size: 2;
+  -moz-tab-size: 2;
+}
+
+/* ============================================================
+   v2.0 — ADAPTACIÓN AL VIEWPORT (heredado del fix de pantalla v1.8.1)
+   ============================================================
+   El problema original: a 50 % de zoom todo se veía diminuto y a 80 %
+   se cortaba la información del panel derecho (los anchos fijos
+   izquierda 320 + derecha 540 = 860 px, más el centro, no caben).
+   Aquí: en escritorio el shell no lleva padding, y por debajo de
+   1280 / 1100 px la tipografía base baja sola. Por debajo de 900 px
+   los splitters de arrastre se ocultan (layout flex puro).
+   ============================================================ */
+
+/* En escritorio el padding del shell solo roba ancho útil; en móvil/tablet
+   se conserva para respetar notch y barras de gestos. */
+.app-shell-margin {
+  padding: 0;
+}
+
+@media (max-width: 1280px) {
+  html { font-size: 14.5px; }
+}
+@media (max-width: 1100px) {
+  html { font-size: 14px; }
+}
+/* v1.15.0 · REDIMENSIONES — móvil: en pantallas muy estrechas la raíz baja un
+   punto más para que el chat conserve ancho útil. Es el mismo número que
+   declara `src/engine/redimensionPantalla.ts` (ANCHO_MOVIL / escalaRaiz). */
+@media (max-width: 640px) {
+  html { font-size: 13px; }
+}
+@media (max-width: 900px) {
+  /* Sin splitters: el layout se resuelve en flex puro y los paneles se apilan */
+  .cn-splitter { display: none !important; }
+}
+@media (min-width: 1024px) {
+  .app-shell-margin { padding: 0; }
+}
+@media (pointer: coarse) {
+  .app-shell-margin { padding: 3mm; }
+}
+
+/* ============================================================
+   v2.0 — VARIABLES DEL PANEL PRO (proSettings.ts)
+   ============================================================
+   applyProSettings() escribe estas variables en <html>. Aquí van los
+   valores por defecto para que la app se vea igual si nunca se abrió
+   el panel de configuración pro.
+   ============================================================ */
+:root {
+  --cn-bg: #05070d;
+  --cn-panel: #0a0f1a;
+  --cn-border: #1e2b45;
+  /* REVIVE: #e5e7eb tirando a gris → #eef2f7. Más nítido sobre el
+     azul-noche sin el blanco puro (#fff) que fatiga en sesiones largas. */
+  --cn-text: #eef2f7;
+  --cn-accent: #22d3ee;
+  --cn-font: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  --cn-font-size: 13px;
+  --cn-line-height: 1.55;
+  --cn-density: 1;
+  --cn-radius: 10px;
+}
+
+/* ============================================================
+   TEMA DE ACENTO (v1.15.1 · REFORMA)
+   ------------------------------------------------------------
+   Tailwind v4 expone cada color de su paleta como variable
+   `--color-<nombre>-<tono>`, y las utilidades la referencian con
+   `var(--color-…)`. Aquí se RE-deriva toda la escala del cian desde
+   `--cn-accent`: cambiar esa única variable recolorea — sin tocar
+   una sola clase — texto, bordes, fondos, tintes con /opacidad,
+   anillos y focos. El módulo `engine/tema.ts` escribe `--cn-accent`.
+   ============================================================ */
+:root {
+  --color-cyan-50:  color-mix(in srgb, var(--cn-accent) 12%, white);
+  --color-cyan-100: color-mix(in srgb, var(--cn-accent) 34%, white);
+  /* REVIVE: 200/300 son los tonos con que la app ESCRIBE sobre oscuro.
+     Antes (40/60/82) llegaban lavados; con esto el acento se ve VIVO sin
+     subir el brillo de fondo (que es lo que cansa). */
+  --color-cyan-100: color-mix(in srgb, var(--cn-accent) 42%, white);
+  --color-cyan-200: color-mix(in srgb, var(--cn-accent) 66%, white);
+  --color-cyan-300: color-mix(in srgb, var(--cn-accent) 90%, white);
+  --color-cyan-400: var(--cn-accent);
+  --color-cyan-500: color-mix(in srgb, var(--cn-accent) 84%, black);
+  --color-cyan-600: color-mix(in srgb, var(--cn-accent) 68%, black);
+  --color-cyan-700: color-mix(in srgb, var(--cn-accent) 50%, black);
+  --color-cyan-800: color-mix(in srgb, var(--cn-accent) 36%, black);
+  --color-cyan-900: color-mix(in srgb, var(--cn-accent) 24%, black);
+  --color-cyan-950: color-mix(in srgb, var(--cn-accent) 14%, black);
+}
+
+/* Redondez: Tailwind v4 expone el radio como `--radius-*`; se re-derivan de
+   `--cn-radius` (que escribe engine/tema.ts) para que un solo deslizador mueva
+   TODAS las esquinas (rounded, rounded-md, rounded-lg, rounded-xl…). */
+:root {
+  --radius-xs:  calc(var(--cn-radius) * 0.4);
+  --radius-sm:  calc(var(--cn-radius) * 0.6);
+  --radius-md:  calc(var(--cn-radius) * 0.8);
+  --radius-lg:  var(--cn-radius);
+  --radius-xl:  calc(var(--cn-radius) * 1.3);
+  --radius-2xl: calc(var(--cn-radius) * 1.6);
+  --radius-3xl: calc(var(--cn-radius) * 2);
+}
+
+/* Densidad: ajusta el padding vertical de las filas compactas */
+[data-density="compacta"] .py-2 {
+  padding-top: calc(0.35rem * var(--cn-density));
+  padding-bottom: calc(0.35rem * var(--cn-density));
+}
+[data-density="comoda"] .py-2 {
+  padding-top: calc(0.7rem * var(--cn-density));
+  padding-bottom: calc(0.7rem * var(--cn-density));
+}
+
+/* ============================================================
+   v1.16.4 · REVIVE — LOS VIDRIOS, LIMPIOS; LA GPU, AGRADECIDA
+   ------------------------------------------------------------
+   Tailwind v4 construye `blur-*` y `backdrop-blur-*` sobre estas
+   variables de tema. Recortarlas a la mitad NO toca ninguna clase
+   ni usa !important: la utilidad sigue leyendo el token. Qué se
+   gana: el texto ajeno deja de babear detrás de los paneles de
+   vidrio (eso era exactamente «no se ve nítido») y la GPU integrada
+   desenfoca la mitad de píxeles — coherente con el modo bajo
+   consumo de esta misma versión.
+   ============================================================ */
+:root {
+  --blur-xs: 2px;
+  --blur-sm: 3px;
+  --blur-md: 5px;
+  --blur-lg: 7px;
+  --blur-xl: 10px;
+  --blur-2xl: 14px;
+  --blur-3xl: 18px;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--cn-accent);
+  outline-offset: 1px;
+}
+::selection {
+  background: color-mix(in srgb, var(--cn-accent) 35%, transparent);
+}
+
+/* Accesibilidad: reduce animaciones cuando el usuario lo pide en el panel Pro */
+[data-reduce-motion="1"] *,
+[data-reduce-motion="1"] *::before,
+[data-reduce-motion="1"] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.05ms !important;
+}
+
+/* ============================================================
+   v2.0 — MODO 8 GB (RENDIMIENTO EN EQUIPOS CON POCA RAM)
+   ============================================================
+   Activo cuando <html data-perf-mode="8gb"> (lo pone App.tsx al activar
+   el perfil "Modo 8 GB" del panel Pro o los Ajustes rápidos).
+   Qué se desactiva y por qué:
+     - backdrop-filter: es lo más caro de la interfaz. Con 3 paneles
+       translúcidos + blur continuo, la GPU integrada de un equipo de
+       8 GB dedica recursos a desenfocar en cada repintado (y el chat
+       repinta en cada token del streaming). Sin blur, el scroll del
+       chat deja de competir con la inferencia.
+     - Animaciones infinitas del cerebro y .animate-pulse: corren 60 fps
+       con drop-shadow (filtro caro) aunque no haya nada que hacer.
+     - background-attachment: fixed: fuerza repintar el fondo completo
+       en cada scroll.
+   Los spinners de "cargando" se conservan a propósito: si se congelan,
+   el usuario cree que la app se colgó.
+   ============================================================ */
+html[data-perf-mode="8gb"] [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-color: rgba(8, 12, 20, 0.94) !important;
+}
+html[data-perf-mode="8gb"] .brain-ring { display: none !important; }
+html[data-perf-mode="8gb"] .brain-icon {
+  animation: none !important;
+  filter: none !important;
+}
+html[data-perf-mode="8gb"] .animate-pulse { animation: none !important; }
+html[data-perf-mode="8gb"] body.has-brain-bg { background-attachment: scroll !important; }
+html[data-perf-mode="8gb"] .cn-glow {
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* El texto sobre paneles casi opacos no necesita sombra */
+html[data-perf-mode="8gb"] .text-zinc-100,
+html[data-perf-mode="8gb"] .text-zinc-200,
+html[data-perf-mode="8gb"] .text-white {
+  text-shadow: none !important;
+}
+/* Scroll del chat: menos capas de composición */
+html[data-perf-mode="8gb"] .custom-scrollbar,
+html[data-perf-mode="8gb"] .custom-scrollbar-amber {
+  scroll-behavior: auto !important;
+  will-change: auto !important;
+}
+
+/* ============================================================
+   v2.0 — EDITOR WEB A PANTALLA COMPLETA
+   ============================================================
+   El contenedor del editor web entra en fullscreen nativo; necesita
+   fondo opaco propio porque en fullscreen el body queda detrás.
+   ============================================================ */
+.cn-web-editor:fullscreen {
+  background: #05070d !important;
+  width: 100vw;
+  height: 100vh;
+}
+.cn-web-editor:-webkit-full-screen {
+  background: #05070d !important;
+  width: 100vw;
+  height: 100vh;
+}
+.cn-web-editor:fullscreen .cn-web-editor-surface,
+.cn-web-editor:-webkit-full-screen .cn-web-editor-surface {
+  height: 100vh;
+}
+
+/* ============================================================
+   PALETA v1 — EL BLOQUE «[data-theme="light"]» QUE FINGÍA UN TEMA CLARO
+   ============================================================
+   Aquí estaba lo único que hacía el panel Pro al elegir «Claro»: tres reglas
+   que pintaban de papel el `body` y dejaban NEGROS los ~300 paneles, las ~840
+   letras neutras y los ~200 bordes literales de la interfaz. Peor todavía:
+   `background: var(--cn-bg)` estaba MAL escrito (faltaban las llaves), así que
+   ni eso se aplicaba — el «claro» era literalmente un color de letra.
+
+   Se retira. El modo claro vivo está en `src/engine/paleta.ts`, que genera su
+   propia hoja y la instala en <head> (attributo data-cn-modo="claro"), y
+   `tests/paleta.test.ts` vigila que el inventario de clases y el `src/` batan.
+   `data-theme` sigue escribiéndose por compatibilidad, pero ya no pinta nada:
+   el papel lo decide un solo dueño.
+   ============================================================ */
+
+/* ============================================================
+   v2.0 — FONDO VISIBLE EN LA IDE PRINCIPAL
+   ============================================================
+   Problema reportado: «en la pantalla principal del IDE no se ve el fondo,
+   en el editor web sí».
+
+   La causa: la imagen SÍ se pintaba (capa fija z-0), pero los paneles de la
+   IDE son casi opacos (bg-[#...]/85 y /90, más un backdrop-blur encima), así
+   que la tapaban por completo. En la pestaña del editor web el lienzo es
+   transparente, y por eso ahí sí se veía.
+
+   Solución: cuando hay fondo activo, <html> lleva data-wallpaper="on" y estos
+   paneles bajan su opacidad. Los selectores escapan las clases de Tailwind
+   (bg-[#020408]/85 → .bg-\[\#020408\]\/85) para que la regla les llegue.
+   ============================================================ */
+html[data-wallpaper="on"] .bg-\[\#020408\]\/85 { background-color: rgba(2, 4, 8, 0.55) !important; }
+html[data-wallpaper="on"] .bg-\[\#090d16\]\/85 { background-color: rgba(9, 13, 22, 0.55) !important; }
+html[data-wallpaper="on"] .bg-\[\#03060c\]\/80 { background-color: rgba(3, 6, 12, 0.50) !important; }
+html[data-wallpaper="on"] .bg-\[\#0a0e17\]\/80 { background-color: rgba(10, 14, 23, 0.50) !important; }
+html[data-wallpaper="on"] .bg-\[\#0a0e17\]\/90 { background-color: rgba(10, 14, 23, 0.62) !important; }
+html[data-wallpaper="on"] .bg-\[\#0d121c\]\/85 { background-color: rgba(13, 18, 28, 0.55) !important; }
+html[data-wallpaper="on"] .bg-\[\#070b14\]\/90 { background-color: rgba(7, 11, 20, 0.60) !important; }
+html[data-wallpaper="on"] .bg-\[\#080d18\]\/98 { background-color: rgba(8, 13, 24, 0.82) !important; }
+html[data-wallpaper="on"] .bg-\[\#060a14\]      { background-color: rgba(6, 10, 20, 0.55) !important; }
+/* El negro puro de fondo del chat pasa a ser un velo suave */
+html[data-wallpaper="on"] .bg-\[\#000000\]      { background-color: rgba(0, 0, 0, 0.30) !important; }
+/* Menos desenfoque: con imagen detrás, 8 px de blur la borronean y cuestan CPU */
+html[data-wallpaper="on"] .backdrop-blur-md { backdrop-filter: blur(2px) !important; -webkit-backdrop-filter: blur(2px) !important; }
+html[data-wallpaper="on"] .backdrop-blur-sm { backdrop-filter: blur(1px) !important; -webkit-backdrop-filter: blur(1px) !important; }
+/* El texto sigue legible porque el velo oscuro de AppBackground queda debajo */
+
+/* ============================================================
+   v2.0 — DESPLAZADORES VERTICALES EN TODOS LOS RECUADROS
+   ============================================================
+   Petición: "incluir en cada ventana o recuadro desplazadores, solo verticales".
+   Antes cada panel usaba `overflow-y-auto` sin control horizontal, y con
+   contenido ancho (código, tablas, rutas largas) aparecía scroll horizontal que
+   rompía el diseño en columnas estrechas. Ahora todo recuadro con scroll propio
+   scrollea SOLO en vertical, y el contenido ancho se ajusta o hace wrap.
+   ============================================================ */
+.cn-vscroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 0;               /* imprescindible dentro de flex para que scrollee */
+  overscroll-behavior: contain;
+}
+/* Barra vertical fina y coherente con el tema (nada de barras nativas gruesas) */
+.cn-vscroll::-webkit-scrollbar,
+.custom-scrollbar::-webkit-scrollbar {
+  width: 9px;
+  height: 0;                   /* anula la barra horizontal */
+}
+.cn-vscroll::-webkit-scrollbar-track,
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: rgba(127, 140, 170, 0.06);
+}
+.cn-vscroll::-webkit-scrollbar-thumb,
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(139, 152, 180, 0.35);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.cn-vscroll::-webkit-scrollbar-thumb:hover,
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 152, 180, 0.6);
+  background-clip: content-box;
+}
+/* Firefox */
+.cn-vscroll, .custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 152, 180, 0.45) rgba(127, 140, 170, 0.06);
+}
+/* El contenido ancho se ajusta en vez de empujar scroll horizontal */
+.cn-vscroll pre,
+.cn-vscroll table {
+  max-width: 100%;
+  overflow-x: auto;            /* el bloque de código sí puede scrollear en horizontal, el panel no */
+}
+/* ============================================================
+   v2.0 — MÓVIL REAL EN EL PREVISUALIZADOR
+   ============================================================
+   Petición: "la vista móvil se ve muy larga y finita, ajústala a un móvil real".
+   Un móvil de verdad es 390 x 844 (iPhone 14 / Pixel 8), no una tira estrecha.
+   El marco mantiene esa proporción y se escala si no cabe en el ancho disponible.
+   ============================================================ */
+.cn-device-frame {
+  width: 390px;
+  height: 844px;
+  max-width: 100%;
+  border-radius: 38px;
+  border: 10px solid #0f172a;
+  box-shadow: 0 0 0 2px #1e293b, 0 24px 60px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  background: #fff;
+  flex: 0 0 auto;
+}
+.cn-device-notch {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 26px;
+  border-radius: 999px;
+  background: #0f172a;
+  z-index: 5;
+}
+
+/* v2.0 — Regla global: cualquier recuadro con scroll vertical propio NO genera
+   barra horizontal (petición: "solo verticales"). Una sola regla cubre todos los
+   paneles de la IDE sin tocar 6 componentes distintos. */
+.overflow-y-auto {
+  overflow-x: hidden;
+}
+
+/* ============================================================
+   v2.0 — TRANSPARENCIA DEL MÓDULO Y EL CHAT (deslizador en Pro › Fondo)
+   ============================================================
+   El chat se veía rosado por la mezcla de su fondo translúcido con la imagen del
+   fondo. Estas reglas sustituyen los valores fijos por la variable que controla
+   el deslizador, así el usuario decide cuánto se transparenta (0 = sólido).
+   Se aplican SOLO cuando hay fondo activo (html[data-wallpaper="on"]).
+   ============================================================ */
+html[data-wallpaper="on"] .bg-\[\#020408\]\/85 { background-color: rgb(2 4 8 / var(--cn-module-opacity, 0.55)) !important; }
+html[data-wallpaper="on"] .bg-\[\#090d16\]\/85 { background-color: rgb(9 13 22 / var(--cn-module-opacity, 0.55)) !important; }
+html[data-wallpaper="on"] .bg-\[\#03060c\]\/80 { background-color: rgb(3 6 12 / var(--cn-module-opacity, 0.55)) !important; }
+html[data-wallpaper="on"] .bg-\[\#0a0e17\]\/80 { background-color: rgb(10 14 23 / var(--cn-module-opacity, 0.55)) !important; }
+html[data-wallpaper="on"] .bg-\[\#0a0e17\]\/90 { background-color: rgb(10 14 23 / var(--cn-module-opacity, 0.62)) !important; }
+html[data-wallpaper="on"] .bg-\[\#0d121c\]\/85 { background-color: rgb(13 18 28 / var(--cn-module-opacity, 0.55)) !important; }
+html[data-wallpaper="on"] .bg-\[\#070b14\]\/90 { background-color: rgb(7 11 20 / var(--cn-module-opacity, 0.6)) !important; }
+/* El chat y los mensajes: mismo criterio, un poco más sólidos para que el texto
+   se lea bien aunque el fondo sea muy claro. */
+html[data-wallpaper="on"] .bg-\[\#000000\] { background-color: rgb(0 0 0 / calc(var(--cn-module-opacity, 0.55) * 0.7)) !important; }
+/* Un toque menos de desenfoque: con 55 % de transparencia basta, y el blur es lo
+   más caro en equipos de 8 GB. */
+html[data-wallpaper="on"] .backdrop-blur-md { backdrop-filter: blur(3px) !important; }
+html[data-wallpaper="on"] .backdrop-blur-sm { backdrop-filter: blur(2px) !important; }
+
+/* ============================================================
+   v2.0 — LOS 4 DESPLAZADORES VERTICALES
+   ============================================================
+   Petición: "deben haber 4 desplazadores: chat principal, árbol de archivos,
+   editor del proyecto y chat del editor web, todos verticales".
+   Los cuatro contenedores ya usan `overflow-y-auto` / `overflow-auto`, así que
+   una sola regla los cubre a todos: barra vertical fina, nunca horizontal, y
+   desplazamiento suave dentro del propio recuadro.
+   ============================================================ */
+.overflow-y-auto,
+.overflow-auto {
+  overflow-x: hidden !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(139, 152, 180, 0.45) rgba(127, 140, 170, 0.06);
+  overscroll-behavior: contain;
+}
+.overflow-y-auto::-webkit-scrollbar,
+.overflow-auto::-webkit-scrollbar {
+  width: 9px;
+  height: 0;
+}
+.overflow-y-auto::-webkit-scrollbar-track,
+.overflow-auto::-webkit-scrollbar-track {
+  background: rgba(127, 140, 170, 0.06);
+}
+.overflow-y-auto::-webkit-scrollbar-thumb,
+.overflow-auto::-webkit-scrollbar-thumb {
+  background: rgba(139, 152, 180, 0.38);
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.overflow-y-auto::-webkit-scrollbar-thumb:hover,
+.overflow-auto::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 152, 180, 0.62);
+  background-clip: content-box;
+}
+
+/* ============================================================================
+   v1.0.49 · PALETA DE COMANDOS (Ctrl+Shift+P)
+   ----------------------------------------------------------------------------
+   Mejora de interfaz inspirada en el harness de escritorio (MIT, © 2026 DeepSeek):
+   su referencia de comandos mantiene la cabecera y la búsqueda fijas sobre una
+   lista que scrollea sola, con filas de 42px y las teclas en un bloque gris.
+   Aquí se respetan los tokens de la casa (fondo #05070d, cian #22d3ee) para que
+   la paleta NO parezca otra aplicación pegada encima.
+   Reglas: alto acotado al viewport, el foco nunca se pierde, y nada de
+   transiciones largas (la paleta tiene que aparecer instantánea).
+   ============================================================================ */
+.cn-paleta-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 8vh 16px 16px;
+  background: rgba(2, 4, 9, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+.cn-paleta {
+  width: 100%;
+  max-width: 620px;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #1d2b42;
+  border-radius: 14px;
+  background: #060a12;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+}
+
+.cn-paleta-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #14203200;
+  border-bottom-color: #142032;
+  background: #04070e;
+}
+
+.cn-paleta-lupa {
+  color: #22d3ee;
+  font-size: 15px;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.cn-paleta-entrada {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  outline: none;
+  color: #e6edf7;
+  font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 4px 0;
+}
+
+.cn-paleta-entrada::placeholder {
+  color: #5b6a83;
+}
+
+.cn-paleta-lista {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px 6px 8px;
+}
+
+.cn-paleta-grupo-titulo {
+  padding: 8px 8px 4px;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #61718b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cn-paleta-fila {
+  width: 100%;
+  min-height: 42px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: #cfdaea;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cn-paleta-fila--activa {
+  background: rgba(34, 211, 238, 0.09);
+  border-color: rgba(34, 211, 238, 0.32);
+}
+
+.cn-paleta-fila--apagada {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.cn-paleta-texto {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cn-paleta-titulo {
+  font-size: 12.5px;
+  color: #e8effa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cn-paleta-detalle {
+  font-size: 10px;
+  color: #77869e;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cn-paleta-teclas {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.cn-paleta-tecla {
+  display: inline-block;
+  padding: 2px 6px;
+  border: 1px solid #22314a;
+  border-radius: 5px;
+  background: #0b1220;
+  color: #9db0c9;
+  font-size: 9.5px;
+  line-height: 1.2;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cn-paleta-vacio {
+  padding: 22px 12px;
+  text-align: center;
+  font-size: 12px;
+  color: #77869e;
+  line-height: 1.6;
+}
+
+.cn-paleta-pie {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 7px 12px;
+  border-top: 1px solid #142032;
+  background: #04070e;
+  color: #61718b;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cn-paleta-cuenta {
+  margin-left: auto;
+  color: #8ea1bb;
+}
+
+/* ============================================================================
+   v1.0.49 · MESA DE CONVERSACIÓN (panel de consulta)
+   ----------------------------------------------------------------------------
+   Inspirada en el panel derecho del harness (MIT, © 2026 DeepSeek): un dock que
+   acompaña al chat en vez de taparlo, con pestañas arriba, cabecera fija y solo
+   el cuerpo desplazable. Aquí el panel NO ejecuta nada: lee el hilo y las
+   acciones que la IDE ya registró.
+   ============================================================================ */
+.cn-mesa {
+  width: 380px;
+  flex: 0 0 380px;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid #142032;
+  background: #04070e;
+}
+
+.cn-mesa-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid #142032;
+}
+
+.cn-mesa-header strong {
+  display: block;
+  font-size: 12px;
+  color: #e8effa;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cn-mesa-header span {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+  color: #6d7c94;
+  line-height: 1.4;
+}
+
+.cn-mesa-header button {
+  margin-left: auto;
+  border: 1px solid #22314a;
+  border-radius: 7px;
+  background: #0b1220;
+  color: #9db0c9;
+  width: 24px;
+  height: 24px;
+  line-height: 1;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.cn-mesa-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px;
+  border-bottom: 1px solid #142032;
+}
+
+.cn-mesa-tabs button {
+  flex: 1 1 0;
+  padding: 5px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #8ea1bb;
+  font-size: 11px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+
+.cn-mesa-tabs button[aria-pressed='true'] {
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.34);
+  color: #7ee7f7;
+}
+
+.cn-mesa-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cn-mesa-label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  color: #6d7c94;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cn-mesa-label input {
+  background: #060b14;
+  border: 1px solid #1d2b42;
+  border-radius: 8px;
+  padding: 6px 8px;
+  color: #e6edf7;
+  font-size: 12px;
+  outline: none;
+}
+
+.cn-mesa-label input:focus {
+  border-color: rgba(34, 211, 238, 0.55);
+}
+
+.cn-mesa-note {
+  margin: 0;
+  font-size: 10px;
+  color: #6d7c94;
+  line-height: 1.5;
+}
+
+.cn-mesa-empty {
+  margin: 0;
+  padding: 14px 8px;
+  font-size: 11px;
+  color: #5b6a83;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.cn-mesa-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid #16233b;
+  border-radius: 9px;
+  background: #060b14;
+  color: #cfdaea;
+  font-size: 11.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cn-mesa-card:hover,
+.cn-mesa-card[aria-pressed='true'] {
+  border-color: rgba(34, 211, 238, 0.34);
+  background: rgba(34, 211, 238, 0.06);
+}
+
+.cn-mesa-kicker {
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: #7f8fa8;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.cn-mesa-ok { color: #34d399; }
+.cn-mesa-error { color: #fb7185; }
+
+.cn-mesa-preview {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: #a9b8cd;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.cn-mesa-more {
+  padding: 6px;
+  border: 1px dashed #22314a;
+  border-radius: 8px;
+  background: transparent;
+  color: #8ea1bb;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.cn-mesa-code {
+  border: 1px solid #16233b;
+  border-radius: 9px;
+  overflow: hidden;
+  background: #03070e;
+}
+
+.cn-mesa-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px;
+  border-bottom: 1px solid #16233b;
+}
+
+.cn-mesa-actions button {
+  padding: 3px 7px;
+  border: 1px solid #22314a;
+  border-radius: 6px;
+  background: #0b1220;
+  color: #9db0c9;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.cn-mesa-actions button:hover {
+  color: #7ee7f7;
+  border-color: rgba(34, 211, 238, 0.4);
+}
+
+.cn-mesa-code pre {
+  margin: 0;
+  max-height: 320px;
+  overflow: auto;
+  padding: 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  color: #cfdaea;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre;
+}
+
+.cn-mesa-feedback {
+  padding: 7px 10px;
+  border-top: 1px solid #142032;
+  color: #7ee7f7;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@media (max-width: 1200px) {
+  .cn-mesa {
+    width: 320px;
+    flex-basis: 320px;
+  }
+}
+
+/* v1.0.49: chat esencial y panel secundario único. */
+.cn-ui-header{display:flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-bottom:1px solid #131c2b;background:#070c15;flex-shrink:0;position:relative;z-index:45}
+/* v2.3 — la barra de tres: Chat · Opciones · Previsualizador. 34 px, sin caja. */
+.cn-barra-item{display:inline-flex;align-items:center;gap:6px;background:transparent;border:0;border-radius:7px;padding:5px 8px;font-size:12px;line-height:1;color:#9fb0c8;cursor:pointer;transition:color .15s,background .15s}
+.cn-barra-item:hover{color:#dbeafe;background:#101a2b}
+.cn-barra-activa{color:#e8f4ff;background:#101a2b;font-weight:600}
+.cn-barra-punto{color:#33415c;font-size:12px;user-select:none}
+.cn-barra-item:focus-visible{outline:2px solid #70cced;outline-offset:1px}
+.cn-ui-icon{display:grid;place-items:center;min-width:36px;min-height:36px;border:1px solid #30425d;border-radius:9px;color:#a5e8ff}
+.cn-ui-title{display:flex;flex-direction:column;min-width:0;flex:1}.cn-ui-title strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#f4f7fb}.cn-ui-title span{color:#8599b5;font-size:11px}
+.cn-ui-status{display:flex;align-items:center;gap:7px;color:#aabbd0;font-size:12px}.cn-ui-status i{width:7px;height:7px;border-radius:50%;background:#e6a250}.cn-ui-status .cn-online{background:#48d3a4}
+.cn-panel-fondo[hidden],.cn-panel section[hidden]{display:none!important}.cn-panel-fondo{position:fixed;inset:0;z-index:70;background:#0009}
+.cn-panel{display:flex;flex-direction:column;height:100%;width:min(850px,94vw);max-width:100%;background:#0b111c;border-right:1px solid #30425d;box-shadow:20px 0 65px #0008}
+.cn-panel-cabecera{display:flex;align-items:center;justify-content:space-between;padding:16px;color:#e8f1ff}.cn-panel-cabecera button{padding:7px 12px}
+.cn-panel-paleta{margin:0 16px 12px;border:1px solid #30425d;border-radius:8px;padding:10px;text-align:left;display:flex;justify-content:space-between;color:#bac9da}
+.cn-panel-tabs{flex-wrap:wrap;display:flex;gap:6px;padding:0 16px 12px;flex-wrap:wrap;border-bottom:1px solid #253247}.cn-panel-tabs button{border-radius:7px;padding:8px 11px;color:#a1b3cc;font-size:12px}.cn-panel-tabs button[aria-pressed=true]{background:#15384d;color:#a5e8ff}
+.cn-panel-contenido{flex:1;min-height:0;overflow:auto;padding:14px}.cn-panel-editor{height:65vh;min-height:400px;display:flex;flex-direction:column;margin-top:12px;border:1px solid #24314a;border-radius:10px;overflow:hidden}
+.cn-ui-settings{display:flex;flex-direction:column;gap:8px}.cn-ui-settings h3{margin-top:16px;font-weight:700;color:#e3edf9}.cn-ui-settings label,.cn-ui-inline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;color:#a9bad0;padding:6px 0}.cn-ui-settings select{background:#111e30;border:1px solid #30425d;border-radius:7px;padding:7px;max-width:100%}
+.cn-ui-action{border:1px solid #25364e;border-radius:8px;padding:9px 12px;color:#bed2ec;text-align:left}.cn-ui-action:disabled{opacity:.4}.cn-ui-action:hover:not(:disabled){background:#142238}.cn-contexto-acciones>div{flex-wrap:wrap}
+.cn-compositor-mas{position:relative}.cn-compositor-mas summary{display:grid;place-items:center;width:34px;height:34px;border:1px solid #30425d;border-radius:9px;color:#c3eaff;cursor:pointer;list-style:none;font-size:22px}.cn-compositor-menu{position:absolute;bottom:calc(100% + 8px);right:0;width:220px;padding:8px;border:1px solid #30425d;border-radius:10px;background:#0c1728;z-index:50;display:flex;flex-direction:column;box-shadow:0 10px 30px #0008}.cn-compositor-menu button{padding:10px;text-align:left;color:#c5d8ed;border-radius:6px}.cn-compositor-menu button:hover{background:#183047}.cn-compositor-menu button:disabled{opacity:.4}
+.cn-panel :focus-visible,.cn-ui-header :focus-visible,.cn-compositor-mas :focus-visible{outline:2px solid #70cced;outline-offset:2px}
+@media(max-width:480px){.cn-ui-status{font-size:10px}.cn-ui-header{gap:8px;padding:8px}.cn-panel-tabs{flex-wrap:wrap;padding:0 6px 8px;gap:1px}.cn-panel-tabs button{padding:8px 6px;font-size:11px}}
+
+/* Los paneles siguen montados pero nunca ocupan el frente cuando están ocultos. */
+.cn-frente-preview[hidden],.cn-frente-chat[hidden]{display:none!important}
+.cn-acciones-sandbox{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cn-acciones-sandbox button,.cn-superacion-tarjeta button{padding:8px 10px;border:1px solid #30425d;border-radius:7px;font-size:12px;color:#b7d7ec}
+.cn-preview-vacio{margin:auto;padding:16px 20px;border:1px solid #2b3d57;border-radius:12px;background:#0a1322ee;color:#c3d3e6;font-size:13px;max-width:520px;text-align:center}
+.cn-superacion-tarjeta{display:flex;flex-direction:column;gap:12px;color:#bdcfe0;font-size:13px}
+@media(max-width:480px){.cn-ui-header{min-height:34px;padding:0 4px;gap:2px}.cn-barra-item{font-size:11px;padding:5px 6px}}
+
+/* Menús largos accesibles sin desplazar la página de chat. */
+.cn-panel-cabecera,.cn-panel-paleta,.cn-panel-tabs{flex-shrink:0}
+.cn-panel-tabs{max-height:28vh;overflow-y:auto}
+.cn-compositor-menu{max-height:60vh;overflow-y:auto}
+.cn-modal{overflow-y:auto!important}
+
+/* v1.0.50: el editor usa el ancho de la app, sin desmontar chat o editor. */
+.cn-mesa-derecha{margin-left:auto;white-space:nowrap}
+.cn-panel.cn-panel-editor-amplio{width:calc(100vw - 24px);max-width:none;height:calc(100vh - 70px)}
+.cn-panel-editor-amplio .cn-panel-contenido{flex:1;min-height:0}
+.cn-panel-editor-amplio .cn-panel-editor{height:100%;min-height:0}
+.cn-idiomas{display:flex;flex-direction:column;gap:16px;padding:16px}
+.cn-idiomas select,.cn-idiomas textarea{background:#111827;color:#e5e7eb;border:1px solid #475569;padding:10px;border-radius:8px}
+.cn-idiomas textarea{min-height:160px}
+.cn-idiomas button{border:1px solid #34d399;padding:10px;border-radius:8px}
+
+/* Menú del compositor por encima del hilo, por debajo de cabecera y modales. */
+.cn-chat-compositor{position:relative;z-index:30}
+.cn-chat-composer:has(.cn-compositor-mas[open]){overflow:visible}
+
+/* PC 1.0.50 · Opciones tiene un único scroll; el explorador anidado no captura la rueda. */
+.cn-panel-contenido [data-cn="explorador"]{height:auto;min-height:0;overflow:visible;flex:none}
+.cn-panel-contenido [data-cn="explorador"]>div.overflow-y-auto{flex:none;overflow:visible;height:auto;min-height:0}
+
+/* PC 1.0.50: acciones de conversación junto a Mesa, no en Archivos. */
+.cn-chat-acciones-derecha{margin-left:auto;display:flex;align-items:center;gap:4px;flex-shrink:0}
+.cn-chat-acciones-derecha .cn-mesa-derecha{margin-left:0}
+@media(max-width:640px){.cn-ui-header{flex-wrap:wrap}.cn-chat-acciones-derecha{max-width:100%;flex-wrap:wrap;justify-content:flex-end}}
+
+/* Exportar no es el botón +: su etiqueta necesita ancho propio. */
+.cn-export-menu summary{width:auto;padding:0 9px;font-size:12px;white-space:nowrap}
+.cn-export-menu-superior .cn-compositor-menu{bottom:auto;top:calc(100% + 8px)}
+
+.cn-barra-item:disabled{opacity:.5;cursor:not-allowed}
+[data-cn="barra-modo-local"][aria-pressed="true"]{color:#70cced;background:#102a35}
+
+/* R34 — menú general debajo del chat; modal casi a pantalla completa. */
+.cn-chat-menu-dock{flex-shrink:0;min-width:0;border-top:1px solid #23374b;background:#070c15;position:relative;z-index:35}
+.cn-chat-menu-dock[hidden]{display:none}
+.cn-chat-menu-toolbar{border-bottom:0!important;padding:6px 10px!important;min-height:44px}
+.cn-main-menu-dialog{position:fixed;inset:12px;z-index:120;display:flex;flex-direction:column;min-width:0;min-height:0;background:#0a0f1c;border:1px solid #4087a3;border-radius:16px;box-shadow:0 0 0 12px rgba(0,0,0,.72),0 20px 60px #000b;overflow:hidden;color:#e2e8f0}
+.cn-main-menu-heading{position:relative;flex-shrink:0;padding:18px 130px 18px 20px!important}
+#cn-main-menu-title{font-size:16px;line-height:1.4}
+.cn-main-menu-heading p{font-size:12px;line-height:1.5}
+.cn-main-menu-close{position:absolute;right:16px;top:14px;display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid #376076;border-radius:8px;background:#112435;color:#d7f2ff;font-size:13px}
+/* R42: una sola zona de scroll; grupos explícitos, sin tarjetas vacías. */
+.cn-menu-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px!important;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start;align-items:start}
+.cn-menu-identidad,.cn-menu-group-wide{grid-column:1/-1}
+.cn-menu-group{min-width:0;border:1px solid #20374b;border-radius:12px;background:#0d1725;padding:12px;display:flex;flex-direction:column;gap:8px}
+.cn-menu-group h2{margin:0 0 4px;color:#8bd9eb;font-size:1rem;line-height:1.4;font-weight:700}
+.cn-menu-group>button,.cn-menu-group>div:not(.cn-snap-panel){min-width:0;min-height:48px;border-radius:8px;padding:10px!important}
+.cn-menu-content button,.cn-menu-content span,.cn-menu-content p{font-size:.95rem!important;line-height:1.5!important}
+.cn-menu-content [class~="text-[9px]"],.cn-menu-content [class~="text-[10px]"],.cn-menu-content button span+span{font-size:.875rem!important;color:#a8b6cc}
+.cn-menu-content select,.cn-menu-content input{max-width:100%;font-size:.95rem!important;padding:6px 8px}
+.cn-menu-content svg{flex-shrink:0;width:18px;height:18px}
+.cn-snap-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-height:none;overflow:visible;padding:4px 0}
+.cn-snap-guardar,.cn-snap-panel>p{grid-column:1/-1}
+.cn-snap-guardar{padding:10px 12px!important}
+.cn-snap-card{min-width:0;border:1px solid #29415a;padding:12px!important;background:#09111f}
+.cn-snap-meta{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cn-snap-meta span{white-space:normal;overflow-wrap:anywhere;margin-left:0!important}
+.cn-snap-card button{padding:6px 12px;min-height:36px}
+.cn-composer-entry{display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.cn-composer-text{display:block;width:100%;flex:none;min-height:0;box-sizing:border-box}
+.cn-composer-controls{display:flex;flex-wrap:wrap;justify-content:flex-end;width:100%;min-width:0;gap:6px}
+.cn-composer-controls>button{max-width:100%;overflow-wrap:anywhere}
+.cn-main-menu-dialog:focus-visible,.cn-main-menu-dialog :focus-visible,.cn-chat-menu-dock :focus-visible{outline:2px solid #70cced;outline-offset:2px}
+@media(max-width:680px){.cn-main-menu-dialog{inset:6px;border-radius:10px}.cn-menu-content{grid-template-columns:minmax(0,1fr);padding:10px!important}.cn-main-menu-heading{padding:14px 110px 14px 12px!important}#cn-main-menu-title{font-size:13px}.cn-main-menu-close{right:10px;top:10px;padding:6px 8px}}
+
+/* R41: señales redundantes (símbolo + estado + color), sin inventar completados. */
+.cn-mesa-resumen { margin: 0 0 4px; font-size: 11px; line-height: 1.6; color: #a9b8cd; }
+.cn-mesa-tarea { flex-direction: row; align-items: flex-start; cursor: default; }
+.cn-mesa-tarea > div { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+.cn-mesa-distintivo { flex: 0 0 20px; font-size: 18px; line-height: 1.25; font-weight: 700; }
+.cn-mesa-descripcion { overflow-wrap: anywhere; line-height: 1.5; }
+.cn-mesa-estado-completed, .cn-mesa-estado-correcta { border-left: 3px solid #34d399; }
+.cn-mesa-estado-completed .cn-mesa-distintivo, .cn-mesa-estado-completed .cn-mesa-kicker { color: #34d399; }
+.cn-mesa-estado-completed .cn-mesa-descripcion { text-decoration: line-through; color: #a9b8cd; }
+.cn-mesa-estado-in_progress { border-left: 3px solid #22d3ee; }
+.cn-mesa-estado-in_progress .cn-mesa-distintivo, .cn-mesa-estado-in_progress .cn-mesa-kicker { color: #67e8f9; }
+.cn-mesa-estado-pending { border-left: 3px solid #64748b; }
+.cn-mesa-estado-pending .cn-mesa-distintivo { color: #94a3b8; }
+.cn-mesa-estado-failed { border-left: 3px solid #fb7185; }
+.cn-mesa-estado-failed .cn-mesa-distintivo, .cn-mesa-estado-failed .cn-mesa-kicker { color: #fb7185; }
+
+@media(max-width:680px){.cn-snap-panel{grid-template-columns:minmax(0,1fr)}.cn-menu-group{padding:10px}.cn-composer-controls{justify-content:flex-start}}
+
+/* R54: navegación y telemetría estables en una fila, incluso con zoom.
+   El desbordamiento pertenece a la barra, nunca al documento ni a los modales. */
+.cn-ui-header{flex-wrap:nowrap;min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;overscroll-behavior-x:contain}
+.cn-ui-header>*,.cn-chat-acciones-derecha{flex-shrink:0}
+.cn-chat-acciones-derecha{flex-wrap:nowrap;max-width:none}
+.cn-chat-menu-dock>div,.cn-chat-menu-dock [data-cn-tarjeta-flotante="ajustes-integrados"]{min-width:0;max-width:100%}
+.cn-chat-menu-toolbar{box-sizing:border-box;width:100%;max-width:100%;min-width:0;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;overscroll-behavior-x:contain}
+.cn-chat-menu-toolbar>*,.cn-chat-menu-toolbar .cn-barra-puertos,.cn-chat-menu-toolbar .cn-barra-recursos{flex-shrink:0;flex-wrap:nowrap;white-space:nowrap}
+.cn-chat-menu-toolbar .cn-barra-puertos>*{flex-shrink:0;white-space:nowrap}
+.cn-chat-menu-toolbar button,.cn-chat-menu-toolbar select{white-space:nowrap;flex-shrink:0}
+
+/* R55: audio discreto, sin alterar el renglón único de R54. */
+.cn-audio-inline{display:inline-flex;align-items:center;gap:4px;position:relative}
+.cn-audio-boton{display:inline-flex;align-items:center;gap:4px;padding:5px 7px;border:1px solid #334155;border-radius:8px;color:#a5b4c7;background:#0b1220;font-size:11px;white-space:nowrap}
+.cn-audio-boton[aria-pressed="true"]{color:#67e8f9;border-color:#0891b2}
+.cn-audio-boton:disabled{opacity:.5;cursor:not-allowed}
+.cn-audio-aviso{display:inline-flex;align-items:center;gap:4px;max-width:180px;padding:4px;border:1px solid #475569;border-radius:8px;background:#0f172a;color:#cbd5e1;font-size:11px;line-height:1.4;white-space:normal}
+.cn-audio-aviso-texto{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:145px}
+.cn-audio-aviso button{flex-shrink:0;padding:0 3px;color:#e2e8f0}
+.cn-ambiente-compacto{display:flex;align-items:center;gap:5px;flex-shrink:0;white-space:nowrap}
+.cn-ambiente-compacto input[type="range"]{width:66px;flex-shrink:0}
+
+/* R56: la barra termina en el borde útil de la ventana. La reserva de 26px
+   pertenecía a una Espina que ya no se monta: no se pinta una franja en su lugar.
+   El footer sigue en flujo, sin superponerse al compositor; scroll solo de la barra. */
+.cn-app-shell{box-sizing:border-box;height:100vh;height:100dvh;min-height:0;padding-bottom:0}
+.cn-app-shell>.cn-chat-menu-dock{margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px)}
+
+/* R57: el formulario ocupa el espacio libre bajo el chat, justo sobre el dock.
+   No mover el footer ni colocar controles encima del campo. */
+.cn-chat-compositor{padding-bottom:0}

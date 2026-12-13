@@ -1,0 +1,58 @@
+{
+  "base": "RUTAS-AISLADAS-PERMISOS sobre FLUIDEZ / 1.0.50",
+  "incluye": "CHAT-SIN-OBRA R1 + CHAT-PC-FLUIDO R1 acumulados",
+  "archivos": [
+    {
+      "archivo": "server.ts",
+      "sha256": "a645de6d22a78e7aa6996a86b85a59687596c7bdc490dd9461647f5f69cd9325"
+    },
+    {
+      "archivo": "server/proyectoRegistro.ts",
+      "sha256": "e6f09e34af054867c68a44a301becb298569e0c7073493d8e69a0e2692736bad"
+    },
+    {
+      "archivo": "server/perfilLocal.ts",
+      "sha256": "956e1ad6fcf2f23b73e9c184ff9878179933c5116ee7b11b92810370d7dcd5e1"
+    },
+    {
+      "archivo": "src/App.tsx",
+      "sha256": "ad8e78197ca054eb5c0f5bf477e62f98877e13043d23c3b7627c580d10eefddf"
+    },
+    {
+      "archivo": "src/utils/codeParser.ts",
+      "sha256": "c429682894b033c600cbe800e2f8d1bb2a912de20b6d98d6d4a15f3746277f78"
+    },
+    {
+      "archivo": "scripts/iniciar-aislado.mjs",
+      "sha256": "8ca97a8ff0d481ff5ce39a1e583239a2d9dac13de3701af0dee2bb5f3e044645"
+    },
+    {
+      "archivo": "INICIAR-AISLADO.cmd",
+      "sha256": "1b3ee640b002bfa47136d17e3e86853876c57597be792696dfc4b2a31d0e1732"
+    },
+    {
+      "archivo": "tests/perfilLocal1050.test.ts",
+      "sha256": "12ca58836b48dc699ba1f2cdd8c271d6a210e482b238a5c618fa1a3e35bc0525"
+    },
+    {
+      "archivo": "tests/rutasAisladasDirectas.test.ts",
+      "sha256": "59f69106397e0a0b58a8ca510b88d881b1e3d2b1629e923e4ce6b24e154e27e5"
+    },
+    {
+      "archivo": "tests/colaErrorL2.test.ts",
+      "sha256": "41f697c49408c8f185126e56d92f5029a5a51027b126267d79f16c41e8865003"
+    },
+    {
+      "archivo": "tests/pcerebro1050.test.ts",
+      "sha256": "df61b51f4e8ae0e0d8e65444ccd14fae11702b6e3c984757d6109d1f2150c6ac"
+    },
+    {
+      "archivo": "tests/raizDeObra.test.ts",
+      "sha256": "561bcfebe0c443f43e8d049c8d1a788c5bca90d1889070fddf7fdd39e38bdc3a"
+    },
+    {
+      "archivo": "tests/raizUnicaPCerebro1050.test.ts",
+      "sha256": "494c9a9e7a3f849b08072b5fe376be29458186606021da9cd2e5a265c989ff6c"
+    }
+  ]
+}

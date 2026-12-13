@@ -1,0 +1,77 @@
+{
+  "entrega": "ROJOS-INICIO-R4",
+  "archivos": [
+    {
+      "archivo": "INICIAR-AISLADO.cmd",
+      "sha256": "1b3ee640b002bfa47136d17e3e86853876c57597be792696dfc4b2a31d0e1732"
+    },
+    {
+      "archivo": "scripts/iniciar-aislado.mjs",
+      "sha256": "8ca97a8ff0d481ff5ce39a1e583239a2d9dac13de3701af0dee2bb5f3e044645"
+    },
+    {
+      "archivo": "server.ts",
+      "sha256": "76b7fa56c3988a62e60a6f9623965172524ad7e49d2c3f5fdee901d4f91cebe8"
+    },
+    {
+      "archivo": "server/pcerebro.ts",
+      "sha256": "894015fa811660186313c88ccc9aeab60b3a2cda80b931562472c316f3df4cf0"
+    },
+    {
+      "archivo": "server/perfilLocal.ts",
+      "sha256": "853deb0a106a8c7bec65a46782f3e8fd4b0888e2a77497668a7f8a7c8717e139"
+    },
+    {
+      "archivo": "server/proyectoRegistro.ts",
+      "sha256": "e6f09e34af054867c68a44a301becb298569e0c7073493d8e69a0e2692736bad"
+    },
+    {
+      "archivo": "server/quickParser.ts",
+      "sha256": "60dbfa4355b6e22a58b95ff119c1873a56ef52d819edad4dc0865e45d5e3d9a0"
+    },
+    {
+      "archivo": "src/App.tsx",
+      "sha256": "ad8e78197ca054eb5c0f5bf477e62f98877e13043d23c3b7627c580d10eefddf"
+    },
+    {
+      "archivo": "src/utils/codeParser.ts",
+      "sha256": "c429682894b033c600cbe800e2f8d1bb2a912de20b6d98d6d4a15f3746277f78"
+    },
+    {
+      "archivo": "tests/cambios1050.test.ts",
+      "sha256": "9c368c92e53620249a6fa4b3ac3426919b6ba2aaebe4ed3f8b8804009414f308"
+    },
+    {
+      "archivo": "tests/cerebroDb.test.ts",
+      "sha256": "ca74933f21de517a5331b521dae0eea720016477607f8ea866d197ef02a9db66"
+    },
+    {
+      "archivo": "tests/colaErrorL2.test.ts",
+      "sha256": "41f697c49408c8f185126e56d92f5029a5a51027b126267d79f16c41e8865003"
+    },
+    {
+      "archivo": "tests/espejoDiscoReal.test.ts",
+      "sha256": "4f2507146a2b2305d627311f83474a1a137c604e25843cc6b14df19686131c91"
+    },
+    {
+      "archivo": "tests/pcerebro1050.test.ts",
+      "sha256": "df61b51f4e8ae0e0d8e65444ccd14fae11702b6e3c984757d6109d1f2150c6ac"
+    },
+    {
+      "archivo": "tests/perfilLocal1050.test.ts",
+      "sha256": "1afdbda450e494e1363f9d24aeab49be712d40583afb5e5a012dfa2953f788c6"
+    },
+    {
+      "archivo": "tests/raizDeObra.test.ts",
+      "sha256": "561bcfebe0c443f43e8d049c8d1a788c5bca90d1889070fddf7fdd39e38bdc3a"
+    },
+    {
+      "archivo": "tests/raizUnicaPCerebro1050.test.ts",
+      "sha256": "494c9a9e7a3f849b08072b5fe376be29458186606021da9cd2e5a265c989ff6c"
+    },
+    {
+      "archivo": "tests/rutasAisladasDirectas.test.ts",
+      "sha256": "59f69106397e0a0b58a8ca510b88d881b1e3d2b1629e923e4ce6b24e154e27e5"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+CEREBRONICO PC 1.0.50 / L2 — ROJOS-INICIO R5 ACUMULATIVO
+Incluye R4 y los cambios anteriores R2/R3 de esta línea. No aplicar parches antiguos encima.
+Este ZIP es un parche fuente: no contiene EXE, dist, modelos ni dependencias.
+
+INSTALAR
+1. Cerrar la IDE y sus servidores. Respaldar los archivos a reemplazar.
+2. Fusionar el contenido del ZIP con la instalación fuente que contiene package.json
+   y server.ts. NO borrar server/, src/, scripts/ ni tests/.
+   NO pegar archivos en C:\Cerebronico: esa es la raíz de datos.
+3. Ejecutar APLICAR-R5.cmd desde esa instalación. Si falla, detenerse.
+   Registra tres suites sin sustituir validar.mjs ni quitar tus otras entradas.
+   Resguarda CAMBIOS.json, EXPORT-CONTEXTO.md, MANIFIESTO.json y los .log
+   históricos de EVIDENCIA de COLA-R1/ROJOS-R2 en una carpeta hermana.
+   Comprueba SHA-256 antes de retirar cada original. No borra proyectos ni estado.
+   Esos auxiliares son residuos de esta línea, no un selector de archivos libre.
+4. Ejecutar npm run build y npm run validar. Un rojo NO equivale a éxito.
+5. Reiniciar y recargar la interfaz con Ctrl+F5.
+
+CAMBIOS
+- hibridoNativo: el reloj de prueba no depende de 3 ms reales; mantiene la espera
+  y confirma que una respuesta posterior al plazo no abre el navegador.
+- Tres suites se registran en el catálogo real: presupuesto recall, inventario
+  limpieza y Windows. Se conservan resiliencia y censo, sin silenciar excepciones.
+- Windows: rechaza cat/ls y cd Unix ambiguo cuando se usa cmd.exe, con explicación.
+  exitCode y el resultado real mandan; tres ejecuciones fallidas sin corrección
+  verificada detienen el lazo. No declara tarea completada por un ok superficial.
+- Recall: show/tags/embeddings comparten un presupuesto. Embeddings siguen activos;
+  si el vector no llega a tiempo se informa BM25, sin expulsar modelos ni borrar
+  vectores, historial, adjuntos o contexto de sesión.
+- Chat/Agente: conserva el permiso PC existente y la FIFO. Pausa la cola y exige
+  Lanzar; si el control falla no cambia el modo. Se prueba éxito y rechazo reales
+  del handler extraído, no sólo cadenas de texto. El editor interno sigue distinto
+  del acceso externo a la PC y no requiere encender Agente para entregar código.
+- Inventario: conserva 543 exclusiones únicas y rechaza fuentes reintroducidas.
+  Sólo admite caché .pyc/.pyo regenerada por las pruebas Python; el ZIP la excluye.
+- Exportador: importar sus helpers ya no escribe EXPORT-CONTEXTO.md en la raíz.
+  La ejecución directa del exportador sigue funcionando y se prueba aparte.
+- Peluza: node_modules enlazado se excluye igual que un directorio normal.
+
+ALCANCE
+La validación local no prueba Windows, el modelo real ni el funcionamiento visual
+interactivo. Ver docs/rojos-inicio-r5/RESULTADOS.txt para el estado final medido.
+Los documentos R2/R3/R4 son históricos; R5 y este LEEME tienen prioridad.
+No se reemplaza validar.mjs, package.json ni la versión comercial 1.0.50.
+No se cambia la coexistencia requerida de modelos ni se limita el contexto al
+último mensaje. No se garantiza el arranque de siete servicios por tests de fuente.

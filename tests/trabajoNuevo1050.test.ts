@@ -1,0 +1,46 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
+import express from 'express';
+import {crearTrabajoNuevo} from '../server/trabajoNuevo';
+import {abrirProyecto,leerRegistro,olvidarRegistro} from '../server/proyectoRegistro';
+import {registrarRutasProyecto} from '../server/routers/rutasProyecto';
+import {registrarPreviewComprobado} from '../server/previewComprobado';
+import {resolverRutaDeObra} from '../src/engine/raizDeObra';
+let n=0;const ck=(s:string,v:unknown,detalle='')=>{assert(v,s+(detalle?' · '+detalle:''));n++;console.log('PASS '+s)};
+const base=fs.mkdtempSync(path.join(os.tmpdir(),'trabajo-nuevo-'));const datos=path.join(base,'datos'),instalacion=path.join(base,'ide');fs.mkdirSync(instalacion);const deps={raizDatos:datos,instalacion};
+const app=express();app.use(express.json());registrarRutasProyecto(app,{...deps,autorizado:()=>true});
+const listener=app.listen(0,'127.0.0.1');await new Promise<void>(r=>listener.once('listening',r));const url='http://127.0.0.1:'+(listener.address() as any).port;
+try {
+ const rutaWindows='C:/datos/mi-trabajo',datosWindows='C:\\datos';
+ ck('Windows: barras distintas representan el mismo padre',path.win32.resolve(path.win32.dirname(rutaWindows))===path.win32.resolve(datosWindows));
+ ck('Windows: normalización no acepta otra carpeta',path.win32.resolve(path.win32.dirname('C:/otros/mi-trabajo'))!==path.win32.resolve(datosWindows));
+ const a=crearTrabajoNuevo(deps,'Mi trabajo');ck('crea carpeta nombrada directamente bajo datos',a.ok&&path.resolve(path.dirname(a.proyecto!.ruta))===path.resolve(datos)&&fs.existsSync(path.join(a.proyecto!.ruta,'index.html')),a.ok ? JSON.stringify({ruta:a.proyecto?.ruta,datos}) : a.motivo);
+ fs.writeFileSync(path.join(a.proyecto!.ruta,'obra.txt'),'CONSERVAR');
+ const b=crearTrabajoNuevo(deps,'Mi trabajo');ck('nombre repetido crea otra carpeta',b.ok&&b.proyecto!.ruta!==a.proyecto!.ruta);ck('obra anterior intacta',fs.readFileSync(path.join(a.proyecto!.ruta,'obra.txt'),'utf8')==='CONSERVAR');
+ ck('registro adopta la nueva raíz',leerRegistro(deps,true).abierto!.ruta===b.proyecto!.ruta);
+ ck('archivo relativo y árbol usan raíz registrada',resolverRutaDeObra({rel:'.',raizProyecto:datos,vinculada:b.proyecto!.ruta}).abs===path.resolve(b.proyecto!.ruta));
+ ck('rechaza traversal',!crearTrabajoNuevo(deps,'../fuera').ok);ck('rechaza ruta absoluta',!crearTrabajoNuevo(deps,'C:\\fuera').ok);ck('no toca instalación',!fs.existsSync(path.join(instalacion,'index.html')));
+ const pedido=await fetch(url+'/api/proyecto/abrir',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nombre:'Mi trabajo',nuevoUnico:true})});const nuevo:any=await pedido.json();ck('HTTP crea tercera carpeta exclusiva',pedido.ok&&nuevo.ok&&nuevo.ruta!==b.proyecto!.ruta&&nuevo.ruta!==a.proyecto!.ruta);
+ const estado:any=await (await fetch(url+'/api/proyecto/actual')).json();ck('HTTP publica la misma raíz confirmada',estado.ruta===nuevo.ruta);
+ const antes=leerRegistro(deps,true).abierto!.ruta;ck('colisión con instalación rechazada',!crearTrabajoNuevo({raizDatos:base,instalacion},'ide').ok);ck('rechazo no cambia registro previo',leerRegistro(deps,true).abierto!.ruta===antes);
+ const codigo=fs.readFileSync('src/App.tsx','utf8');const limpieza=codigo.slice(codigo.indexOf('  const limpiarSandboxParaNuevaTarea'),codigo.indexOf('  // Nuevo chat:',codigo.indexOf('  const limpiarSandboxParaNuevaTarea')));
+ ck('Crear trabajo nuevo no borra la obra anterior',!limpieza.includes('/api/fs/clear-all')&&limpieza.includes('nuevoUnico:true'));
+ ck('editor ref se vacía junto al estado',limpieza.includes('workspaceFilesRef.current = []')&&limpieza.includes('raizEditorObraRef.current = d.ruta'));
+ ck('respaldo de buffers antes de cambiar',limpieza.includes('codigo0_respaldo_cambio_obra_'));
+ ck('resguardo ocurre antes de abrir otra raíz',limpieza.indexOf('codigo0_respaldo_cambio_obra_')<limpieza.indexOf("fetch('/api/proyecto/abrir'"));
+ ck('atajo no cambia raíz durante escritura o build',codigo.includes('accionTrabajoOcupadaRef.current || sincronizacionEnCursoRef.current || buildFixUI.active'));
+ ck('lectura manual incompleta nunca declara éxito',codigo.includes('(cambio || exigirProyectoAbierto) && !lecturaCompleta'));
+ ck('sync manual verifica después de auto sync compartido',codigo.includes('sincronizacionEnCursoRef.current.then(() => syncToDisk(log,true))'));
+ ck('fracaso permite reintentar sin enviar a raíz anterior',codigo.includes('if (errorPreparacionTrabajoRef.current) throw new Error')&&codigo.includes('errorPreparacionTrabajoRef.current = null;'));
+ ck('envío espera la preparación de carpeta',codigo.includes('await asegurarTrabajoActual();')&&codigo.includes('await preparacionTrabajoRef.current'));
+ ck('acciones muestran estado junto a botones',codigo.includes('{estadoTrabajo}')&&codigo.includes('{accionTrabajo}'));
+ ck('compilación envía la precondición de raíz',codigo.includes('expectedRoot:raiz')&&codigo.includes('Proyecto estático: no requiere npm build'));
+ const prev=fs.readFileSync('src/components/Previsualizador.tsx','utf8');ck('mostrar no sincroniza buffers antiguos',!prev.includes('await acciones.current.onSync')&&prev.includes('expectedRoot:actual.ruta'));
+ const server=fs.readFileSync('server.ts','utf8');ck('escrituras priorizan registro sobre autodetección',server.includes('vinculada: otraObraAbierta() || leerRutaVinculada(PROJECT_ROOT)'));
+ ck('arranque sin destino usa registro',server.includes('destino: raizConfirmada ?? req.body?.destino'));
+ ck('exec valida raíz antes de ejecutar',server.includes('La raíz cambió antes de compilar'));
+ // Endpoint real de preview: raíz obsoleta rechazada sin arrancar nada.
+ registrarPreviewComprobado(app,{autorizado:()=>true,resolver:(rel)=>path.resolve(nuevo.ruta,rel),puertoIde:1,puertoSandbox:2});
+ const obsoleto=await fetch(url+'/api/sandbox/preparar-preview',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({indexPath:'index.html',expectedRoot:a.proyecto!.ruta})});ck('preview HTTP rechaza raíz anterior',obsoleto.status===409&&(await obsoleto.json() as any).error.includes('La raíz cambió'));
+}finally{await new Promise<void>(r=>listener.close(()=>r()));fs.rmSync(base,{recursive:true,force:true});olvidarRegistro();}
+console.log(`TRABAJO NUEVO: ${n} correctas · 0 fallidas`);

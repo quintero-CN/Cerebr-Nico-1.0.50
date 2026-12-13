@@ -1,0 +1,39 @@
+{
+  "entrega": "ROJOS-INICIO-R5",
+  "plataforma": "Linux; no equivale a Windows",
+  "ritual": {
+    "exitCode": 0,
+    "segundos": 518.5,
+    "log": "ritual-final.log"
+  },
+  "veredicto": "VEREDICTO: TODO CORRECTO — 14191 comprobaciones, 0 fallos.",
+  "zip_extraido_aplicado": {
+    "aplicar": 0,
+    "aplicar-repetido": 0,
+    "hibridoNativo": 0,
+    "hindsightPresupuesto1050": 0,
+    "inventarioLimpieza1050": 0,
+    "rojosWindows1050": 0,
+    "resiliencia": 0,
+    "censoSuites": 0,
+    "peluza": 0,
+    "puertosCableados": 0,
+    "cabeceraModoSinIdiomas1050": 0,
+    "exportarContexto": 0,
+    "colaErrorL2": 0,
+    "ejecucionFantasma": 0,
+    "superficieRutas": 0,
+    "espejoDiscoReal": 0,
+    "cerebroDb": 0,
+    "cambios1050": 0,
+    "pcerebro1050": 0,
+    "perfilLocal1050": 0,
+    "hindsightHibrido": 0,
+    "hojaRutaPersistente1050": 0,
+    "pcerebroNativoIntegrado": 0,
+    "fluidezNativa": 0,
+    "build": 0,
+    "tipos": 0
+  },
+  "ui_interactiva_verificada": false
+}

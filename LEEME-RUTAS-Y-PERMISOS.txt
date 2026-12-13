@@ -1,0 +1,102 @@
+CEREBRONICO — RUTAS AISLADAS Y ACCESO INTERNO DIRECTO
+Base: la entrega FLUIDEZ de este chat, código 1.0.50.
+Paquete de archivos para pegar y compilar. NO contiene aplicador, modelos,
+node_modules, configuración de claves, registros del usuario ni un instalador EXE.
+
+INSTALACIÓN
+1. Cerrá CerebroNico y sus servicios. Guardá una copia de tu instalación actual.
+2. Extraé el ZIP. Pegá server.ts y las carpetas server, src, scripts y tests,
+   junto con los archivos de raíz, en la carpeta que contiene package.json.
+   Aceptá reemplazar los archivos correspondientes; NO borres las carpetas.
+3. Desde esa carpeta ejecutá: npm run build
+   Requiere las dependencias ya instaladas y una versión de Node compatible
+   con Vite 8 (para esta revisión se usó Node 22.23.5).
+4. Reiniciá el servidor y recargá la interfaz. Un servidor viejo todavía
+   ejecuta el código anterior aunque hayas pegado el parche.
+
+RESET SELECTIVO DE LOS REGISTROS ANTIGUOS
+Con TODOS los servidores cerrados, ejecutá RESETEAR-RUTAS.cmd.
+Ingresá la raíz de datos real que contiene .cerebro-db, no la instalación.
+Primero muestra qué retiraría; pide escribir RESET antes de hacerlo.
+Retira EXCLUSIVAMENTE:
+  .cerebro-db/proyecto-abierto.json
+  .cerebro-db/carpeta-vinculada.json
+Antes copia y verifica ambos en .cerebro-db/respaldo-rutas-<fecha>.
+No borra kb.json, conversaciones, planes, claves, embeddings ni proyectos.
+No borres .cerebro-db completa. La copia de seguridad no se carga como raíz.
+Alternativa desde la carpeta de instalación:
+  node scripts/resetear-rutas.mjs "C:\Cerebronico"
+  node scripts/resetear-rutas.mjs "C:\Cerebronico" --confirmar
+La primera orden sólo simula. Elegí tu raíz real: C:\Cerebronico es un ejemplo.
+Este parche NO ha limpiado los archivos de tu PC: debés ejecutar el reset allí.
+
+CÓMO SE EVITA HEREDAR RUTAS
+- Por defecto, el proyecto activo y el pin se mantienen sólo en la memoria
+  del servidor. No se cargan esos dos JSON al arrancar ni se escriben nuevas
+  aperturas en ellos. Los JSON viejos se ignoran hasta el reset manual.
+- Desaparece la reconstrucción automática a partir del pin legacy, incluso
+  si se activa voluntariamente el modo persistente antiguo.
+- Nuevo chat, Limpiar conversación y abrir otro chat guardado desvinculan
+  las referencias de raíz. El siguiente envío espera la respuesta del reset.
+- El turno no recibe automáticamente la obra global: su raíz enviada por la
+  interfaz debe coincidir con la obra explícitamente abierta.
+- Una ruta citada por un modelo o por un chat archivado NO autoriza acceso.
+- Sin raíz confirmada, escribir/listar en disco falla con motivo; el editor
+  puede conservar archivos en memoria. Abrí o creá una obra antes de publicar.
+- Cerrar una obra elimina el pin activo: no vuelve a aparecer por fallback.
+- No hay fallback del agente nativo a PROJECT_ROOT como carpeta de trabajo.
+
+ENTORNO AISLADO
+Ejecutá INICIAR-AISLADO.cmd y elegí una carpeta de datos FUERA de la instalación,
+por ejemplo C:\Cerebronico-Aislado. Cada arranque crea una subcarpeta sesion-...
+con PROJECT_DIR/CN_PROJECT_DIR propios y CN_PERSISTIR_RUTAS=0.
+Los archivos creados se conservan al salir: aislamiento no significa borrarlos.
+El lanzador usa el servidor ya compilado; no compila ni instala dependencias.
+Cerrá primero servidores que ocupen los mismos puertos. No mezcles dos pestañas
+controlando proyectos distintos en una misma instancia: la obra del servidor
+sigue siendo única y un cambio de raíz bloquea los turnos anteriores.
+El aislamiento de rutas no es una máquina virtual ni una garantía de ACL Windows.
+Los permisos explícitos del Puente PC siguen siendo una configuración aparte.
+El reset no altera puente-permitidos.json ni concede acceso al disco entero.
+
+PERMISOS DIRECTOS INTERNOS
+- Vallas de archivos y órdenes de conversión/abrir archivo se aplican al editor
+  tanto en Chat como en Agente, sin exigir Puente PC.
+- El editor puede publicarse durante el chat; se conservan bloqueos de escritura
+  simultánea, compilación y cambio de proyecto para no mezclar obras.
+- read_file, list_files, write_file, edit_file, search_files, read_file_range,
+  convertir_formato, set_plan y update_task tienen autorización interna propia.
+- El turno sigue siendo cancelable. PC/FS externos, shell, ejecución y borrado
+  NO reciben permisos nuevos por pertenecer al canal interno.
+- El código de la obra se resuelve dentro de su raíz confirmada, no en cualquier
+  carpeta de datos ni en una obra anterior. No se cambia la autorización HTTP.
+- El Chat local de texto sigue sin llamar herramientas nativas: recibe el
+  contenido del editor y sus entregas de archivos se aplican en la interfaz.
+  Autorizar una herramienta no inventa capacidad tool-calling en un modelo.
+
+CONTEXTO Y ACCIONES
+Se eliminó la poda silenciosa del historial a 3520 bytes. El cliente local
+envía el historial textual de la sesión, textos de adjuntos anteriores y el
+contenido de los archivos del editor; el Chat añade los adjuntos del turno
+sin escribirlos automáticamente en disco. El agente nativo recibe la historia.
+Los saludos y consultas sin intención de acción no entran en el bucle PC nativo.
+Los errores e incompletos no lanzan automáticamente el siguiente pedido en cola.
+No se cambió la selección de modelos ni la residencia de embeddings.
+Esto NO aumenta mágicamente la ventana del modelo: una sesión mayor que num_ctx
+puede exceder su capacidad. Se preserva el payload, no se promete memoria infinita.
+Adjuntos binarios sin texto extraído muestran error en Chat local; esta entrega
+no implementa una vía multimodal nueva ni promete OCR sobre cualquier archivo.
+Un preview ya abierto puede seguir mostrando archivos viejos hasta reiniciarlo;
+no se usa como autorización o raíz del turno nuevo.
+
+PRUEBAS EN TU EQUIPO
+1. Reset offline; arrancar; Nuevo chat; enviar hola.
+   No debe consultar RACER-3D ni ejecutar leer/listar por un saludo.
+2. Crear/abrir obra explícita; Chat y Puente PC OFF; pedir un archivo en el editor
+   o convertir un texto. Ver el archivo y luego publicar en ESA obra.
+3. Nuevo chat: la obra anterior permanece en disco, pero no es raíz autorizada.
+4. Reiniciar con INICIAR-AISLADO.cmd: no debe abrir automáticamente la obra anterior.
+5. Verificar conversación larga/adjuntos textuales sin poda a 3520 bytes.
+6. Intentos de rutas ajenas o shell en Chat/PC OFF deben seguir rechazándose.
+Consultar RESULTADOS-RUTAS-Y-PERMISOS.txt: compilación y pruebas locales no
+sustituyen tu veredicto real en Windows.

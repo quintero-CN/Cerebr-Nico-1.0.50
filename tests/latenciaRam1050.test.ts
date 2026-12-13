@@ -1,0 +1,40 @@
+import {esRemotoVerificadoR5,opcionesRemotasR5} from "../src/engine/opcionesRemotasR5";
+import {consolidarSystemAlInicio} from "../server/normalizarOllama";
+import { comprobarPresupuestoOllama } from '../server/normalizarOllama';
+import { crearFetchLocal } from "../server/inferenciaLocal";
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { EventEmitter } from 'node:events';
+import { transform } from 'esbuild';
+import { registrarChatOllama, cancelarChatsOllama, conPrioridadChat, estadoActividadOllama } from '../server/ollamaActividad';
+import { StreamContext } from '../server/streamContext';
+import { expulsarModelos, normalizarPs } from '../server/ollamaBajoConsumo';
+import { OLLAMA_PRIMER_TEXTO_MS, OLLAMA_CONEXION_MS, presupuestoPrimerByte } from '../src/engine/relojModelos';
+import { BrokerAcl } from '../server/sandboxAcl';
+let n=0;const ck=(s:string,x:unknown)=>{assert(x,s);n++;console.log('PASS '+s);};
+for (const b of [1,3,7]) for (const ram of [true,false]) ck(`margen ${b}B residente=${ram}`,presupuestoPrimerByte(`x:${b}b`,{esLocal:true,cargadoEnRam:ram}).ms===600000);
+ck('separación conexión/reloj',OLLAMA_CONEXION_MS-OLLAMA_PRIMER_TEXTO_MS===15000);
+let abortado=false;
+const embed=conPrioridadChat(undefined,signal=>new Promise<boolean>(resolve=>signal.addEventListener('abort',()=>{abortado=true;resolve(false);})));const soltar=registrarChatOllama(()=>{});await embed;
+ck('chat interrumpe vectorización que ya está en curso',abortado);
+let noEmbed=false;try{await conPrioridadChat(undefined,async()=>true);}catch{noEmbed=true;}
+ck('no inicia otro embed mientras chat ocupa Ollama',noEmbed);soltar();ck('actividad liberada',estadoActividadOllama().chats===0);
+class Res extends EventEmitter { writableEnded=false; salida=''; write(s:string){this.salida+=s;return true;} end(){this.writableEnded=true;this.emit('close');} }
+const res=new Res();const ctx=new StreamContext(res as any);ctx.vincularOllama();ck('turno registrado',estadoActividadOllama().chats===1);cancelarChatsOllama();ck('expulsión cancela ctx y cierra cliente',ctx.isAborted()&&res.writableEnded&&res.salida.includes('cancelada'));ck('no queda turno fantasma',estadoActividadOllama().chats===0);
+// Camino real del conductor extraído: cancellation debe abortar fetch, no esperar 615 s.
+const source=fs.readFileSync('server.ts','utf8');const a=source.indexOf('async function callOllamaNonStreaming(');const b=source.indexOf('\n}',a)+2;const {code}=await transform(source.slice(a,b),{loader:'ts',target:'es2022'});
+const fn=new Function('buildOllamaOptions','sanearYVentana','TOPE_CTX_RAM','contextoDeclaradoDeOllama','CPU_CORES','RAM_GB','OLLAMA_CONNECT_TIMEOUT_MS','getProfile','RETRYABLE_HTTP_STATUS','sleepMs','crearFetchLocal','comprobarPresupuestoOllama','esRemotoVerificadoR5','opcionesRemotasR5','consolidarSystemAlInicio',code+'\nreturn callOllamaNonStreaming;')(()=>({num_ctx:4096}),(m:any)=>m,4096,async()=>4096,2,16,OLLAMA_CONEXION_MS,()=>({keepAlive:'5m'}),new Set(),async()=>{},crearFetchLocal,comprobarPresupuestoOllama,esRemotoVerificadoR5,opcionesRemotasR5,consolidarSystemAlInicio);
+let cancel=false,fetchAbort=false;const t=setTimeout(()=>{cancel=true;},30);
+const result=await fn('http://127.0.0.1:11434','x:1b',[],0,()=>cancel,[],async(_url:string,opts:any)=>new Promise((_resolve,reject)=>opts.signal.addEventListener('abort',()=>{fetchAbort=true;reject(new Error('aborted'));})));
+clearTimeout(t);ck('cancelación aborta fetch de agente sin reintento',result===null&&fetchAbort);
+let residente=true,posts=0;const fake=async(url:string,opts:any)=>{if(url.endsWith('/api/ps'))return {ok:true,json:async()=>({models:residente?[{name:'x:1b',size:123,expires_at:'2099-01-01T00:00:00Z'}]:[]})};posts++;ck('descarga pide keep_alive cero',JSON.parse(opts.body).keep_alive===0);residente=false;return {ok:true,text:async()=>'{"done":true}'};};
+let rr=await expulsarModelos({ollamaUrl:'http://127.0.0.1:11434',fetchImpl:fake as any},['x:1b']);ck('expulsión confirmada por ps, no solo HTTP200',rr.ok&&rr.expulsados[0]==='x:1b'&&posts===1);
+residente=true;rr=await expulsarModelos({ollamaUrl:'http://127.0.0.1:11434',fetchImpl:(async(url:string)=>url.endsWith('/api/ps')?{ok:true,json:async()=>({models:[{model:'x:1b'}]})}:{ok:true,text:async()=>''}) as any},['x:1b']);ck('HTTP200 con modelo aún residente no declara éxito',!rr.ok&&rr.expulsados.length===0&&rr.fallidos.length===1);
+ck('ps admite name y expires_at de Ollama',normalizarPs({models:[{name:'x:1b',expires_at:'2000-01-01T00:00:00Z'}]})[0].expirado);
+const broker=new BrokerAcl(process.cwd(),{plataforma:'win32',spawn:(()=>({stdout:JSON.stringify({ok:true,outsideBlocked:true,isolation:{tokenRestricted:true,jobAssigned:true,aclVerified:true}})})) as any});const estado=broker.probar();ck('probe Windows inyectado informa aislamiento medido',estado.disponible&&estado.isolation.aclVerified&&!estado.isolation.networkRestricted);
+const appUi=fs.readFileSync('src/App.tsx','utf8'), panelUi=fs.readFileSync('src/components/PanelSecundario.tsx','utf8');
+ck('idioma UI retirado',!fs.existsSync('src/engine/idiomaInterfaz.ts'));
+ck('componente de idiomas retirado',!fs.existsSync('src/components/IdiomaInterfaz.tsx'));
+ck('sección idiomas retirada',!panelUi.includes('id: "idiomas"'));
+ck('traductor y selector retirados',!appUi.includes('Traducir en el chat')&&!appUi.includes('setResponseLanguage'));
+console.log(`LATENCIA RAM 1050: ${n} correctas · 0 fallidas`);

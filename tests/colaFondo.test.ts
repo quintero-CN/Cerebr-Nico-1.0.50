@@ -1,0 +1,43 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import {createRequire} from 'node:module';
+const { transformSync } = createRequire(import.meta.url)('esbuild') as typeof import('esbuild');
+import { siguienteDisponible, notaIntegracionFondo, etiquetaFondo } from '../src/engine/colaFondo';
+const fila=(id:string,estadoFondo?:any)=>({id,text:id,attachments:[],estadoFondo});
+test('FIFO ordinario',()=>assert.equal(siguienteDisponible([fila('a'),fila('b')])?.id,'a'));
+test('ejecutando no bloquea pendientes ordinarios',()=>assert.equal(siguienteDisponible([fila('a','ejecutando'),fila('b')])?.id,'b'));
+test('preparado integra en orden de cola',()=>assert.equal(siguienteDisponible([fila('a','preparado'),fila('b')])?.id,'a'));
+test('errores quedan retenidos',()=>assert.equal(siguienteDisponible([fila('a','error'),fila('b')])?.id,'b'));
+test('cancelación manual no se relanza sola',()=>assert.equal(siguienteDisponible([fila('a','cancelado')]),undefined));
+test('cola vacía',()=>assert.equal(siguienteDisponible([]),undefined));
+test('sin mutar entradas',()=>{const q=Object.freeze([Object.freeze(fila('a'))]);assert.equal(siguienteDisponible(q as any)?.id,'a');assert.equal(q.length,1);});
+test('preparado sin propuesta no inventa nota',()=>assert.equal(notaIntegracionFondo(fila('a','preparado')),undefined));
+test('propuesta exige releer la obra y no es ejecución',()=>{const n=notaIntegracionFondo({...fila('a','preparado'),propuestaFondo:'cambiar x'})!;assert.match(n,/Leé los archivos actuales/);assert.match(n,/no evidencia de ejecución/);assert.match(n,/cambiar x/);});
+test('propuesta no caduca tras diez minutos',()=>assert.match(etiquetaFondo({...fila('a','preparado'),lanzadoEn:1} as any).texto,/preparado/));
+test('error visible y honesto',()=>assert.match(etiquetaFondo(fila('a','error')).texto,/retenido/));
+
+const raiz=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const app=fs.readFileSync(path.join(raiz,'src/App.tsx'),'utf8');
+const motor=fs.readFileSync(path.join(raiz,'src/utils/engine.ts'),'utf8');
+function arnes() {
+ const inicio=app.indexOf('  const desencolarSiguiente = '),fin=app.indexOf('  const isStreamingRef = ',inicio);
+ assert.ok(inicio>0&&fin>inicio);
+ const fragmento=transformSync(app.slice(inicio,fin),{loader:'tsx',target:'es2020'}).code;
+ const ctx:any={colaPausadaRef:{current:false},despachoColaRef:{current:false},isStreamingRef:{current:false},preparingSendRef:{current:false},messageQueueRef:{current:[]},raizTrabajoRef:{current:'/obra'},carpetaVinculadaRef:{current:null},messagesRef:{current:[{id:'h',role:'user'}]},timers:[],envios:[]};
+ const variables={...ctx,siguienteDisponible,notaIntegracionFondo,setTimeout:(f:any)=>ctx.timers.push(f),setMessageQueue:(f:any)=>{ctx.messageQueueRef.current=f(ctx.messageQueueRef.current);},setTerminalLogs:()=>{},handleSendMessageWithRAGRef:{current:async(...x:any[])=>ctx.envios.push(x)}};
+ const fn=new Function(...Object.keys(variables),fragmento+';return desencolarSiguiente;');
+ ctx.despachar=fn(...Object.values(variables));ctx.paso=()=>{const f=ctx.timers.shift();if(f)f();};return ctx;
+}
+test('doble cierre reserva sólo un despacho',()=>{const c=arnes();c.messageQueueRef.current=[fila('a'),fila('b')];assert.equal(c.despachar(),true);assert.equal(c.despachar(),false);assert.equal(c.timers.length,1);c.paso();assert.equal(c.envios.length,1);assert.equal(c.messageQueueRef.current[0].id,'b');});
+test('cancelar fila antes de admitir no envía copia vieja',()=>{const c=arnes();c.messageQueueRef.current=[fila('a')];c.despachar();c.messageQueueRef.current=[];c.paso();assert.equal(c.envios.length,0);});
+test('ocupación durante el despacho conserva la fila',()=>{const c=arnes();c.messageQueueRef.current=[fila('a')];c.despachar();c.isStreamingRef.current=true;c.paso();assert.equal(c.envios.length,0);assert.equal(c.messageQueueRef.current.length,1);});
+test('cancelación principal pausa cola',()=>{const c=arnes();c.messageQueueRef.current=[fila('a')];c.colaPausadaRef.current=true;assert.equal(c.despachar(),false);});
+test('preparación pendiente no impide otro envío',()=>{const c=arnes();c.messageQueueRef.current=[fila('a','ejecutando'),fila('b')];c.despachar();c.paso();assert.equal(c.envios[0][0],'b');assert.equal(c.messageQueueRef.current[0].id,'a');});
+test('cambio de obra retiene propuesta',()=>{const c=arnes();c.messageQueueRef.current=[{...fila('a','preparado'),raizFondo:'/otra',hiloFondo:'h',propuestaFondo:'x'}];c.despachar();c.paso();assert.equal(c.envios.length,0);assert.equal(c.messageQueueRef.current[0].estadoFondo,'error');});
+test('integración en obra original transmite nota aparte del texto',()=>{const c=arnes();c.messageQueueRef.current=[{...fila('a','preparado'),raizFondo:'/obra',hiloFondo:'h',propuestaFondo:'x'}];c.despachar();c.paso();assert.equal(c.envios[0][0],'a');assert.match(c.envios[0][2],/PROPUESTA/);});
+test('motor ocupado nunca aborta como efecto de enviar',()=>{const i=motor.indexOf('if (this.isProcessing) {');assert.ok(i>0);assert.doesNotMatch(motor.slice(i,motor.indexOf('this.abortController =',i)),/this\.abort\(/);});
+test('fondo no entra al reintento del chat principal',()=>assert.match(motor,/if \(!config\.canalFondo && !esperaLocalManual/));
+test('autollamado ya no tiene segundo envío directo',()=>assert.doesNotMatch(app,/setTimeout\(\(\) => executeSendMessage\(texto, \[\], nextHistory\), 400\)/));

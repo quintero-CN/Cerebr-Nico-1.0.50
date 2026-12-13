@@ -1,0 +1,58 @@
+REFERENCIA HISTÓRICA DE CN1050-OE. La entrega vigente es PLAN PERSISTENTE; consulta LEEME-PLAN-PERSISTENTE.txt y RESULTADOS-CN1050-PLAN.txt. Las cifras de abajo pertenecen a la entrega anterior.
+
+CerebroNico PC 1.0.50 — OLLAMA / EDITOR — PAQUETE COMPLETO
+Autor: Mario Nicolás Quintero, Montevideo, Uruguay.
+Misma versión 1.0.50. No es un delta ni la edición servidor.
+
+Incluye dist compilado del frontend y backend. Los resultados de esta reparación actualizan los estados históricos del paquete.
+
+VERIFICACIÓN LOCAL DE ESTA ENTREGA
+13.449 comprobaciones, 0 fallos; 364 suites ejecutadas, 0 sin correr; tipos: 0 errores. Build frontend/backend completado, con advertencias no fatales. Chromium: 14/14. Ver límites y validaciones pendientes al final.
+
+INSTALACIÓN
+1. Cierra CerebroNico y sus servicios anteriores.
+2. Une las partes y comprueba el MD5 indicado junto a la entrega.
+3. Extrae el ZIP completo en una carpeta NUEVA. No lo mezcles con otros parches.
+4. Desde CMD en la carpeta que contiene package.json:
+   npm install
+   npm run validar
+   npm run build
+5. Abre iniciar_todo_windows.bat DE ESTA carpeta.
+Los proyectos y datos existentes no se incluyen ni se borran. Conserva copia de seguridad de tus datos y exporta tus sesiones antes de probar. No se incluyen claves de proveedores, modelos GGUF, node_modules ni instalador EXE.
+
+CAUSA CORREGIDA
+El bucle nativo de Ollama recibe argumentos como objetos. La interpolación anterior convertía TODOS los argumentos en [object Object]. Así, comandos pc_exec distintos o lecturas pc_read_file diferentes podían parecer llamadas repetidas y disparar un cierre en segundos. El hash de lectura también esperaba texto y recibía objetos.
+Ahora las tres guardias reciben JSON canónico profundo, con comandos, rutas y campos anidados conservados. Repetir la misma acción sigue limitado: no se desactivan guardias ni se ejecuta sin límite.
+Las intervenciones consecutivas se reinician al cambiar de acción; el detector de ciclos conserva su control independiente.
+Un cierre por guardia, techo, fallo del proveedor o obra roja propaga incompleto al SSE. No se reinicia el turno en streaming para repetir lo ya ejecutado.
+
+COMPARACIÓN CON REPARACION-REAL-chat-claves-unificada
+La ruta nativa Ollama y sus guardias estaban iguales en esa referencia y en la base del parche HISTORIAL. El arreglo anterior del estado incompleto estaba en cicloOpenAICompat, no en el bucle nativo.
+Se conservan la autenticación Ollama Cloud, la normalización de URL/Bearer, el selector y la elección manual. No se mueve Ollama Cloud a Unificados ni se cambia automáticamente de modelo.
+Que una sesión anterior fuera larga no prueba que estas guardias estuvieran reparadas: dependía de la ruta y secuencia de llamadas. La sesión corta exportada confirma un cierre local por guardia, no un timeout de 12/23 segundos.
+
+EDITOR → PREVISUALIZADOR
+Opciones → Editor → Adjuntar permite abrir un ZIP. El botón visible Previsualizar sincroniza explícitamente el editor completo en la carpeta confirmada y luego comprueba raíz, index/hash y recursos HTTP. Si algo falla, no muestra otra copia como correcta.
+Los buffers recuperados sin raíz confirmada deben vincularse trayendo la carpeta actual antes de escribir. Si el motor o build está trabajando, la publicación se detiene con explicación: no se mezclan cambios.
+No se muestra el preview automáticamente al recibir un archivo o escribir en chat. El botón o atajo representa tu orden explícita.
+Si hay varios index.html, selecciona el correspondiente; no se adivina ni se publica otra raíz.
+
+ATAJOS
+Ctrl+Alt+E: abrir Editor.
+Ctrl+Alt+P: preparar y verificar el preview del proyecto.
+Ctrl+Alt+C: volver a Chat sin cancelar el motor.
+Dentro de una app del iframe, el teclado pertenece a esa app: vuelve a hacer clic en la IDE si necesitas sus atajos.
+
+QUÉ COMPROBAR EN WINDOWS
+- Seleccionar manualmente Ollama Cloud con tu clave, no Unificados.
+- Retomar el pedido de RACER-3D: diferentes pc_exec y pc_read_file no deben considerarse llamadas idénticas.
+- Un bloqueo auténtico debe quedar como incompleto, con lo pendiente visible; no como terminado.
+- Adjuntar un ZIP pequeño al Editor, pulsar Previsualizar y verificar que se muestra ese proyecto en :3500, no otro.
+- Probar los tres atajos. Comprobar el traductor y la selección manual conservados.
+
+LÍMITES
+Las pruebas del proveedor usan respuestas simuladas: no certifican tu cuenta de pago ni inferencia real. La prueba de navegador abre un ZIP real y muestra el contenido mediante APIs simuladas; las comprobaciones HTTP/hash del endpoint se ejecutan aparte con servidores y archivos de prueba reales.
+Instalador/EXE, ACL Windows, RAM física e inferencia local/cloud siguen pendientes de tu veredicto. El build mantiene advertencias no fatales de tamaño/importación dinámica.
+Este trabajo corrige la IDE; no modifica ni termina el juego RACER-3D en tu disco.
+
+Falta tu veredicto de Windows.

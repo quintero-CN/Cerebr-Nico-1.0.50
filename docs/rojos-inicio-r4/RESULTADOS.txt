@@ -1,0 +1,38 @@
+RESULTADOS LOCALES — R4
+22 suites específicas completas, build y TypeScript con salida 0.
+No se corrió todo el ritual ni Windows.
+
+cerebroDb: RESULTADO FINAL cerebroDb: 39 correctas · 0 fallos
+ollamaCompatTools: RESULTADO FINAL ollamaCompatTools: 11 correctas · 0 fallos
+resumenEnLimpio: RESULTADO FINAL resumenEnLimpio: 20 correctas · 0 fallos
+creadorEnCaliente: RESULTADO FINAL creadorEnCaliente: 11 correctas · 0 fallos
+espejoDiscoReal: RESULTADO FINAL espejoDiscoReal: 24 correctas · 0 fallos
+texturas: texturas · 29 correctas
+cambios1050: RESULTADO FINAL cambios1050: 55 correctas · 0 fallos
+sesionVisible: RESULTADO FINAL sesionVisible: 20 correctas · 0 fallos
+resiliencia: ═══ RESULTADO: 38 correctas · 0 fallidas ═══
+perfilLocal1050: 41 correctas · 0 fallidas
+rutasAisladasDirectas: RUTAS AISLADAS DIRECTAS: 28 correctas · 0 fallidas
+pcerebro1050: RESULTADO: 34 comprobaciones correctas, 0 fallos
+pcerebroNativoIntegrado: # tests 8; # pass 8; # fail 0
+pcerebroEjecutor: # tests 7; # pass 7; # fail 0
+colaErrorL2: # tests 6; # pass 6; # fail 0
+esperaManual1050: ESPERA MANUAL 1050: 16 correctas · 0 fallidas
+raizUnicaPCerebro1050: RAIZ UNICA PCEREBRO: 15 correctas · 0 fallidas
+raizDeObra: ═══ raizDeObra: 41 correctas · 0 fallidas ═══
+superficieRutas: ═══ CONTRATO DE SUPERFICIE (CN v1.11.0): 52 correctas · 0 fallidas ═══
+bajoConsumo: ═══ BAJO CONSUMO v1.16.4: 84 correctas · 0 fallidas ═══
+puertosCableados: PUERTOS CABLEADOS (v1.0.2): 98 correctas · 0 fallos
+codeParser: ✅ FASE 2 — el código con pista de ruta va al editor; sin pista no se adivina.
+build: código de salida 0
+tipos: código de salida 0
+
+ANTES: cerebroDb salió 1 tras 33 PASS (contrato wipe antiguo).
+ANTES: espejoDiscoReal salió 1 tras 5 PASS (respuesta HTML por dependencia faltante).
+AL REPARAR EL ARNÉS: apareció la carrera A/B real; se reprodujo y corrigió producción.
+ANTES: cambios1050 salió 1 tras 45 PASS (guard antiguo del orden de publicación).
+resiliencia antes y después: 38 correctas, 0 fallidas aquí; tu rojo NO resuelto.
+Las suites se ejecutaron directamente: no se maquilla el conteo de validar.mjs.
+
+ZIP final descomprimido sobre copia local de base: las 7 suites críticas anteriores,
+build y TypeScript se repitieron y terminaron con salida 0.

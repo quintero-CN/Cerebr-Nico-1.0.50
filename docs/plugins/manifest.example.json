@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "acme.inspector",
+  "name": "Inspector",
+  "version": "1.0.0",
+  "main": "panel.html",
+  "permissions": [
+    "workspace.read"
+  ],
+  "hotReload": {
+    "enabled": true,
+    "state": "reset"
+  },
+  "contributes": {
+    "panels": [
+      {
+        "id": "inspector.panel",
+        "title": "Inspector",
+        "entry": "panel.html",
+        "position": "center-tab"
+      }
+    ],
+    "buttons": [
+      {
+        "id": "inspector.abrir",
+        "title": "Abrir inspector",
+        "panelId": "inspector.panel",
+        "location": "options-extensions"
+      }
+    ]
+  }
+}

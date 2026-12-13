@@ -1,0 +1,48 @@
+CerebroNico PC 1.0.50 — PLAN PERSISTENTE / OLLAMA / MESA
+Autor: Mario Nicolás Quintero, Montevideo, Uruguay.
+PAQUETE COMPLETO sobre CN-PC1050-OLLAMA-EDITOR, sin subir versión.
+No es la edición servidor. No incluye ni modifica el proyecto RACER-3D.
+
+INSTALACIÓN EN WINDOWS
+1. Cierra la IDE y sus servicios. Exporta los chats y conserva copia de tus datos.
+2. Coloca todas las partes CN-PC1050-PLAN.part01 ... part08 juntas y ejecuta UNIR-CN1050-PLAN.bat, o el comando de unión entregado en el mensaje.
+3. Comprueba el tamaño y MD5 del ZIP unido contra RESULTADOS-CN1050-PLAN.txt.
+4. Extrae en una carpeta NUEVA; no mezcles versiones ni apliques este paquete dentro de la carpeta del juego.
+5. Desde CMD, en la carpeta que contiene package.json:
+   node VERIFICAR-PLAN.cjs
+   npm install
+   npm run validar
+   npm run build
+6. Inicia con iniciar_todo_windows.bat DE ESA carpeta. Para recuperar un hilo anterior, impórtalo/ábrelo desde su exportación o historial. Si necesitas la carpeta PC, vincula la MISMA ruta.
+No copies .env, claves ni modelos dentro del ZIP. La entrega no trae node_modules, modelos GGUF ni instalador EXE. Se conserva el lanzador y el código de empaquetado de la base.
+
+CAUSAS Y CAMBIOS
+- La corrección anterior distinguía argumentos nativos de Ollama, pero el bucle nativo aún no compraba pasos por lecturas/ejecuciones nuevas. Se agotaba el presupuesto durante diagnósticos con muchos comandos distintos. Ahora reconoce progreso correcto y distinto, incluidas pc_write_file y escrituras fs; techo duro 96. Repeticiones, fallos y llamadas incompletas no dan prórroga.
+- Kimi puede devolver llamadas como texto con marcadores <|open|>, en lugar del canal nativo. Se interpretan solo llamadas completas a herramientas ofrecidas, con argumentos tipados; una llamada cortada no se ejecuta. Las completas no se duplican si también llega el canal nativo. Los marcadores se retiran del texto visible.
+- El aviso de RAM se emitía a partir del tamaño de modelos remotos. La admisión local ahora omite modelos identificados como Cloud por remote_host/remote_model, sus equivalentes camelCase o tag -cloud. Los modelos locales conservan su aviso de RAM; no se modifica la RAM física ni se certifica inferencia real.
+- El plan de Mesa ya no se borra al enviar el siguiente mensaje. Se guarda en la raíz de datos de CerebroNico, bajo .cerebro-db/hojas-ruta, por identidad estable del primer mensaje del hilo y raíz del proyecto; el modelo/proveedor NO forma parte de esa identidad.
+- Al abrir el mismo hilo/proyecto se recuperan tareas y últimas acciones correctas/fallidas. Un hilo o raíz distintos no heredan otro plan. Un chat nuevo comienza sin tareas ajenas.
+- El motor exige set_plan antes de ejecutar trabajo. Una lista escrita como prosa no sustituye la llamada real. Las herramientas de consulta básica permitidas no equivalen a ejecutar el trabajo.
+- set_plan conserva tareas anteriores que no aparecen en la revisión. Si redefine una ID con otra descripción, conserva la anterior con una ID de revisión y no traslada su evidencia a la nueva tarea. Se conservan criterios/archivos declarados como metadatos.
+- completed necesita evidencia citando una acción correcta registrada para esa tarea. Lectura o prueba no demuestra escritura; una escritura fallida no demuestra obra; comando con exitCode distinto de cero no demuestra prueba exitosa. Se emiten plan/estado exitosos después del resultado real, nunca antes.
+- Los cierres por guardia/techo quedan incompletos; el plan permanece en disco. El bloqueo de turnos simultáneos de un mismo hilo/proyecto evita que se pisen en una misma instancia del servidor.
+
+VALIDACIONES TUYAS
+A. Abrir/importar un hilo, vincular el proyecto y pedir un trabajo con plan. Antes del primer efecto debe aparecer plan registrado.
+B. Ejecutar parte del trabajo, detener/reiniciar la IDE y abrir el mismo hilo con la MISMA raíz. Mesa debe conservar completadas, pendientes y acciones.
+C. Cambiar de modelo/proveedor en ese hilo y continuar: debe recibir la hoja vigente, no empezar desde un plan vacío ni releer todo por defecto.
+D. Revisar el plan: los pendientes previos no desaparecen; una tarea redefinida no hereda evidencia de la anterior.
+E. Intentar completed sin evidencia o con prueba fallida: rechazo visible, tarea sin verde regalado.
+F. A → B → A: planes separados. Un chat nuevo no hereda el anterior.
+G. Probar Kimi real: llamadas completas ejecutadas una sola vez; una cortada debe informar incompleto y no ejecutarse.
+H. Con modelos remotos reconocidos, no debe salir admisión RAM local. Los errores de clave, cuota/red y capacidad real del modelo siguen siendo causas independientes.
+
+LÍMITES HONESTOS
+- Las pruebas de proveedor usan transporte controlado; no certifican Kimi/Ollama real, ACL de Windows, EXE ni comportamiento bajo la RAM física del equipo.
+- Registrar una herramienta correcta aporta evidencia de esa acción, no certifica por sí solo todos los criterios de calidad del proyecto.
+- No se migran retroactivamente planes que nunca quedaron guardados en disco. La sesión exportada previa conserva su texto; la hoja persistente se establece al continuar con esta entrega y set_plan.
+- El presupuesto sigue acotado: no se promete trabajo infinito ni se eliminan guardias. Al agotarse, se informa qué falta y se conserva para continuar.
+- El bloqueo de concurrencia es por instancia del servidor, no una coordinación entre dos instalaciones independientes compartiendo datos.
+- Los documentos de entregas anteriores son referencias históricas; la validación vigente estará en RESULTADOS-CN1050-PLAN.txt.
+
+Falta tu veredicto de Windows. Una suite que no se ejecutó sigue siendo rojo.

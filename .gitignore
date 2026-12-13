@@ -1,0 +1,139 @@
+# ============================================================
+# CerebróNico IDE v1.0.50 — qué NO viaja al repositorio
+# Regla: el repo lleva CÓDIGO Y RECURSOS FUENTE.
+# No lleva binarios compilados, dependencias instaladas,
+# respaldos de parches ni datos privados del usuario.
+# ============================================================
+
+# --- dependencias instaladas (se recuperan con npm install) ---
+node_modules/
+vendor/*/node_modules/
+
+# --- claves y secretos (guardián sin-claves) ---
+.env
+# la plantilla SÍ viaja: dos suites la leen (creadorWeb, hindsightHibrido)
+!.env.example
+*.key
+*.pem
+secrets.json
+
+# --- sesiones locales de CerebroNico ---
+*.cn
+sesion-*.json
+*.log
+
+# --- salidas de build / binarios (NO van al repo) ---
+dist/
+dist_electron/
+dist_build/
+release/
+app.7z
+*.exe
+*.msi
+*.msix
+*.blockmap
+*.dmg
+*.AppImage
+*.apk
+*.aab
+
+# --- runtime embebido de Python: 21 MB de binarios regenerables ---
+# se reconstruye con: npm run runtime:python
+runtime/python-embed/
+runtime/*.dll
+runtime/*.zip
+
+# --- cáche de herramientas ---
+.vite/
+*.tsbuildinfo
+
+# --- respaldos de parches y validaciones (.cn-*) ---
+# 112 MB de copias de dist-anterior; no son fuente, son historial local
+.cn-r*-respaldos/
+.cn-agente-local-*/
+.cn-chat-*/
+.cn-correccion-*/
+.cn-parche-*/
+.cn-validacion-*/
+.cn-verde-*/
+.cn-*/
+.PARCHE-*/
+
+# --- respaldos locales de edición (*.bak de cada parche) ---
+# 33 copias .antes-rNN-fecha.bak: son red de seguridad del autor,
+# el historial real lo da git
+*.bak
+
+# --- scratch y diagnóstico generado por sesiones de build ---
+/tsc-out.txt
+/_tsc_raw.txt
+/_tsc_resultado.txt
+/validar-salida.txt
+/_tsc*.cjs
+/_tsc*.mjs
+/_tsc*.js
+/_tsc*.bat
+/_tsc.cmd
+/_leer_tsc.mjs
+/.leer-tsc.cjs
+/.leer-tsc.js
+/leer-tsc.cjs
+/compilar-check.cjs
+/lanzar-build.cjs
+/_verif*.cjs
+/_verif*.mjs
+/_fix_*.cjs
+/_tsc-embedder.cjs
+/_buscar_tags.mjs
+/tsconfig.scoped*.json
+/scripts/_parche-sin-claves.mjs
+
+# --- datos y estado del usuario (privado, jamás al repo) ---
+.cerebro-db/
+.cerebro-papelera/
+.cerebronico/
+.creador/
+.proyectos/
+.revisiones/
+memoria_history/
+.autonomia-deps/
+.vigilante/
+.autonomia-deps
+.extensions-state.json
+/extensions-state.json
+
+# ============================================================
+# --- PRIVACIDAD: material del usuario, nunca se publica ---
+# Comprobado antes de publicar: estas rutas existían en disco
+# y contenían archivos subidos por el usuario, su acta de
+# trabajo y documentación interna/patente. Se excluyen aquí
+# para que no puedan volver a entrar por un `git add`.
+# ============================================================
+
+# carpeta donde la app guarda las imágenes que sube el usuario
+assets/subidas/
+
+# acta/bitácora que el IDE lee y escribe en el workspace
+memoria.md
+MEMORIA.md
+
+# archivo histórico interno + papeleo de patente y credenciales
+documentacion/_archivo-consolidado/
+
+# informes de diagnóstico con rutas locales de la máquina
+documentacion/informes-v2.2.0/
+*check5100.log.txt
+
+# --- temporales ---
+temp/
+tmp/
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- archivos de diagnóstico de esta publicación ---
+/cn_*.txt
+/cn_*.bat

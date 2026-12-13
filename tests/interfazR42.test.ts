@@ -1,0 +1,18 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {alturaCompositor,ajustarAlturaCompositor} from '../src/engine/alturaCompositor';
+const read=(p:string)=>fs.readFileSync(p,'utf8');
+const header=read('src/components/Header.tsx'),chat=read('src/components/ChatCenter.tsx'),css=read('src/index.css');
+test('vacío ignora scrollHeight del placeholder y ocupa una línea',()=>assert.equal(alturaCompositor('',200,24,12),36));
+test('sólo espacios y saltos no inflan el campo',()=>assert.equal(alturaCompositor(' \n\n',200,24,12),36));
+test('texto crece hasta cinco líneas y después usa scroll',()=>{assert.equal(alturaCompositor('hola',60,24,12),60);assert.equal(alturaCompositor('x',500,24,12),132);});
+test('limpiar vuelve a una línea después de un mensaje largo',()=>{assert.equal(alturaCompositor('x',500,30,12),162);assert.equal(alturaCompositor('',500,30,12),42);});
+test('escala de fuente cambia mínimo y techo sin un 130 fijo',()=>{assert.equal(alturaCompositor('x',1000,40,14),214);assert.equal(alturaCompositor('',1000,40,14),54);});
+test('bordes y padding se incluyen en la medida',()=>assert.equal(alturaCompositor('',300,22,10,2),34));
+test('dimensión inválida usa respaldo de línea, no NaN',()=>assert.equal(alturaCompositor('',200,NaN,12),36));
+test('ajuste DOM vacío no hereda altura anterior ni scroll de placeholder',()=>{const old=globalThis.getComputedStyle;globalThis.getComputedStyle=(()=>({lineHeight:'24px',fontSize:'16px',paddingTop:'6px',paddingBottom:'6px',borderTopWidth:'0px',borderBottomWidth:'0px'})) as any;try{const ta:any={value:'',scrollHeight:200,style:{height:'130px'}};ajustarAlturaCompositor(ta);assert.equal(ta.style.height,'36px');assert.equal(ta.style.overflowY,'hidden');}finally{globalThis.getComputedStyle=old;}});
+test('menú agrupado conserva todos los controles de recuperación',()=>{for(const g of ['cn-grupo-sesion','cn-grupo-lectura','cn-grupo-motor','cn-grupo-aspecto','cn-grupo-recuperacion'])assert(header.includes(g));for(const h of ['onCreateSnapshot()','onRestoreSnapshot(s.id)','onDeleteSnapshot(s.id)'])assert(header.includes(h));assert(header.includes('aria-expanded={cnSnapsOpen}'));assert(header.includes('id="cn-puntos-recuperacion"'));});
+test('no hay tarjetas separadoras vacías ni scroll anidado de puntos',()=>{const m=header.slice(header.indexOf('<div className="cn-menu-content'),header.indexOf('<div className="px-3 py-1.5 bg-[#04060d]'));assert(!m.includes('my-1 border-t'));assert(!m.includes('max-h-56'));assert(!m.includes('overflow-y-auto'));assert(css.includes('.cn-snap-panel{display:grid'));});
+test('tipografía de opciones usa rem y tarjetas de recuperación no truncan etiquetas',()=>{assert(css.includes('font-size:.95rem!important'));assert(css.includes('.cn-snap-meta span{white-space:normal'));assert(css.includes('.cn-menu-content{flex:1;min-height:0;overflow-y:auto'));});
+test('compositor separa campo y acciones y tiene una autoridad de altura',()=>{assert(chat.includes('cn-composer-text'));assert(chat.includes('cn-composer-controls'));assert(chat.includes('if (ta) ajustarAlturaCompositor(ta)'));assert(!chat.includes('Math.min(ta.scrollHeight, 130)'));assert(chat.includes('observer.disconnect()'));assert(css.includes('.cn-composer-entry{display:flex;flex-direction:column'));});

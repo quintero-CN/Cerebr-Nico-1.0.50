@@ -1,0 +1,58 @@
+CEREBRONICO — EVOLUCIÓN CHAT + PC FLUIDO R1
+Aplicar sobre RUTAS-AISLADAS-PERMISOS. Incluye el fix CHAT-SIN-OBRA R1.
+No es la instalación completa. No trae aplicador, dependencias, modelos ni claves.
+
+INSTALAR
+Cerrá CerebroNico y sus servidores, respaldá los archivos correspondientes.
+Pegá server.ts, INICIAR-AISLADO.cmd y las carpetas server, src, scripts y tests
+en la raíz de tu instalación que contiene package.json. Reemplazá los archivos
+correspondientes sin borrar las carpetas. Ejecutá npm run build. Si pasa,
+reiniciá el servidor y recargá el navegador con Ctrl+F5.
+No vuelvas a pegar CHAT-SIN-OBRA R1 encima de esta evolución: ya está incluido.
+No se reemplaza scripts/validar.mjs, que en tu instalación tiene suites propias.
+
+QUÉ CAMBIA
+Antes PC ON enviaba todo Chat local al recorrido original pesado. Ahora una
+conversación normal usa el mismo recorrido ligero con PC OFF u ON: sin tools,
+ensamblaje del agente ni acceso al puente para contestar. Conserva historial,
+adjuntos textuales y editor en memoria. No reduce a escondidas la sesión.
+Las órdenes explícitas PC siguen usando el despacho externo con sus validaciones.
+Las órdenes marcadas como Editor Web permanecen internas. No es necesario encender
+Puente PC para generar archivos en memoria; publicar a disco exige obra confirmada.
+Las respuestas breves a una orden PC previa pueden continuar ese diálogo, pero el
+historial no autoriza por sí solo una ruta: el ejecutor mantiene sus controles.
+Chat cloud sin una acción PC explícita tampoco pasa por el segundo clasificador.
+No hay una vía multimodal nueva: adjuntos locales sin texto extraído no se ignoran.
+Cambiar el control/cancelar aborta la inferencia ligera; un turno ya cancelado
+no consulta el modelo ni inicia otra inferencia. Se mantiene autorización HTTP.
+
+COLA
+Se conserva la pausa tras error y la no-continuación automática tras incompleto.
+Se actualizó colaErrorL2: sus expectativas antiguas exigían desencolar ante error,
+lo contrario del contrato de esperaManual1050. Ahora ejecuta el callback real,
+prueba que NO envía automáticamente y que reanudar manualmente despacha FIFO una vez.
+No se eliminó la prueba ni se convirtió un error de transporte en éxito.
+
+ARRANQUE AISLADO
+INICIAR-AISLADO explica que sólo inicia el servidor y muestra la dirección para
+abrir el navegador. Dejá la consola abierta; no arranques otra instancia en esos
+puertos. No se probó este CMD en Windows.
+
+COMPROBAR FLUIDEZ REAL
+Usá el mismo modelo, contexto, historial y adjuntos en las dos comparaciones.
+Primero calentá el modelo; no compares una carga fría con un modelo ya cargado.
+1. Chat, Nuevo chat, PC OFF: hola. Debe entrar al chat sin crear una obra.
+2. Chat, Nuevo chat, PC ON: hola. Debe conservar la vía chat-ligero.
+3. Repetí una consulta con texto de adjunto y editor: ambos deben viajar.
+4. Una orden explícita a la PC debe seguir el despacho externo, no fingir una acción.
+En la consola las líneas [pc-latencia] muestran vía, verificación de modelo,
+cabeceras de inferencia, primer texto y tiempo total. No contienen el texto enviado.
+Los tiempos de fase se miden desde el inicio local, no son duraciones independientes.
+Este registro permite distinguir espera de preparación, carga/inferencia y salida.
+
+NO APROBADO EN TU PC
+Pruebas locales con transporte simulado no miden tu modelo ni Windows.
+No hay promesa de velocidad idéntica: memoria, carga del modelo y tamaño de sesión
+siguen influyendo. Este cambio elimina el desvío pesado por encender PC en Chat.
+No corrige EPERM, archivos auxiliares de tu instalación ni las suites ausentes de
+esta base. No elimina logs de tu PC. La validación amplia reportada sigue pendiente.

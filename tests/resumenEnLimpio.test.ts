@@ -1,0 +1,38 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { prepararResumenEnLimpio, mensajeDeContinuacion } from "../src/utils/resumenEnLimpio";
+import { buildContextCachePayload } from "../src/utils/contextCache";
+import { archivarSinDuplicar } from "../src/utils/chatStorage";
+import { saveJSONConfirmado } from "../src/utils/storage";
+import { resumirFrames } from "../src/engine/rendimiento";
+let ok=0;const ck=(n:string,c:unknown)=>{assert(c,n);ok++;console.log("PASS "+n);};
+const hilo:any[] = [ {id:"a",role:"user",timestamp:1,content:"No subas versión. Pendiente: ACL. Ruta assets/a.png", attachments:[{id:"img",name:"a.png",type:"image/png",size:1,base64Data:"imagen íntegra",isImage:true}]},
+ ...Array.from({length:8},(_,i)=>({id:"r"+i,role:"assistant",timestamp:i+2,content:"Respuesta "+i+" — declaración no verificada"})),
+ {id:"z",role:"user",timestamp:12,content:"Conserva editor, sandbox y modelos; cancelar no debe borrar nada."} ];
+const original=JSON.stringify(hilo), borrador=prepararResumenEnLimpio(hilo);
+ck("pedidos completos y ordenados",borrador.includes(hilo[0].content)&&borrador.includes(hilo[9].content)&&borrador.indexOf(hilo[0].content)<borrador.indexOf(hilo[9].content));
+ck("respuestas recientes sin declarar verificado",borrador.includes("Respuesta 7")&&!borrador.includes("Respuesta 0")&&borrador.includes("no comprobación independiente"));
+ck("sin cortar pedidos largos",prepararResumenEnLimpio([{...hilo[0],content:"x".repeat(30000)+"FIN"}]).includes("x".repeat(30000)+"FIN"));
+const mensaje=mensajeDeContinuacion(hilo,"Resumen editado: pendiente ACL, no validada.");
+ck("el texto aprobado, no borrador oculto",mensaje.content.includes("Resumen editado")&&!mensaje.content.includes("Respuesta 7"));
+ck("adjunto binario íntegro del mismo hilo",mensaje.attachments?.[0].base64Data==="imagen íntegra");
+const contexto=buildContextCachePayload([mensaje],[{content:"SECRETO-OTRA-OBRA"} as any],null,"sigue");
+ck("resumen viaja al modelo solo en el nuevo hilo",contexto.history.length===1&&contexto.history[0].content===mensaje.content&&!JSON.stringify(contexto).includes("SECRETO-OTRA-OBRA"));
+const archivos=archivarSinDuplicar([],hilo);ck("archivo conserva hilo íntegro",JSON.stringify(archivos[0].messages)===original);
+ck("archivo sin duplicación",archivarSinDuplicar(archivos,hilo).length===1);
+ck("helpers no mutan original",JSON.stringify(hilo)===original);
+let vacio=false;try{mensajeDeContinuacion(hilo,"  ");}catch{vacio=true;}ck("resumen vacío rechazado",vacio);
+const store=new Map<string,string>();(globalThis as any).localStorage={setItem:(k:string,v:string)=>store.set(k,v),removeItem:(k:string)=>store.delete(k)};
+ck("guardado confirmado serializa original",await saveJSONConfirmado("archivo",archivos)&&JSON.parse(store.get("archivo")!)[0].messages.length===hilo.length);
+(globalThis as any).localStorage.setItem=()=>{throw Error("cuota");};ck("fallo sin IndexedDB no da por archivado",!await saveJSONConfirmado("sin-cupo",archivos));
+const read=(p:string)=>fs.readFileSync(new URL("../"+p,import.meta.url),"utf8");
+const app=read("src/App.tsx"), bloque=app.slice(app.indexOf("  const confirmarResumenEnLimpio"),app.indexOf("  const handleCompactarHistorial"));
+ck("traslado no limpia ni detiene proyecto",!bloque.includes("limpiarSandboxParaNuevaTarea(")&&!bloque.includes("handleNewChat(")&&!bloque.includes("setWorkspaceFiles(")&&!bloque.includes("setCarpetaVinculada(")&&!bloque.includes("setMessageQueue("));
+ck("archivo confirmado antes de cambiar hilo",bloque.indexOf("await saveJSONConfirmado(LS_KEYS.SAVED_CHATS")<bloque.indexOf("messagesRef.current = nuevos"));
+ck("rechaza hilo cambiado y stream activo",bloque.includes("messagesRef.current !== trasladoResumen.hilo")&&bloque.includes("isStreamingRef.current"));
+ck("botón en ambos chats",app.split("onCleanSummary={handleResumenEnLimpio}").length===3&&read("src/components/ChatCenter.tsx").includes("Resumen en limpio</button>"));
+const fps=resumirFrames([50,50,50],[4,4]);ck("20 FPS calculados con tiempos reales",fps.fps===20&&fps.promedioMs===50&&fps.p95Ms===50&&fps.trabajoPromedioMs===4);
+ck("no convierte promedio de FPS ni pausa en mejora",resumirFrames([10,90]).fps===20&&resumirFrames([10,90]).p95Ms===90);
+let mal=false;try{resumirFrames([0]);}catch{mal=true;}ck("rechaza muestra inválida",mal);
+ck("preflight no promete FPS",read("scripts/creador_daemon.py").includes("No prometas 60 FPS"));
+console.log(`RESULTADO FINAL resumenEnLimpio: ${ok} correctas · 0 fallos`);

@@ -1,0 +1,68 @@
+CEREBRONICO — PROYECTOS CON CARPETA + CÓDIGO AL EDITOR R2
+Base: RUTAS-AISLADAS-PERMISOS. Incluye CHAT-SIN-OBRA y CHAT-PC-FLUIDO R1.
+No aplicar parches anteriores encima de éste. No trae instalador ni aplicador.
+
+INSTALACIÓN
+1. Cerrá CerebroNico y sus servidores. Respaldá los archivos que se reemplazan.
+2. Pegá server.ts, INICIAR-AISLADO.cmd y las carpetas server, src, scripts, tests
+   y docs en la instalación que contiene package.json. No borres carpetas enteras.
+   NO pegues nada de este ZIP en C:\Cerebronico, que es tu raíz de datos.
+3. Ejecutá npm run build. Si falla no se considera instalado.
+4. Reiniciá el servidor y recargá con Ctrl+F5.
+Las instrucciones/resultados/huellas viven en docs/evolucion-proyectos-editor-r2.
+No se entrega MANIFIESTO.json ni ningún informe suelto en la raíz instalable.
+
+REGLAS IMPLEMENTADAS
+- C:\Cerebronico NO es un proyecto; no puede adoptarse como obra.
+- Sin obra confirmada se puede conversar; no se permiten escrituras al disco.
+- Al recibir archivos de código, el cliente los incorpora al editor. Si no hay
+  obra confirmada, pide al servidor crear una carpeta con nombre (por defecto
+  proyecto-index para index.html, con sufijo único). El servidor confirma la
+  ruta real ANTES del sync. No se obliga al usuario a copiar el código.
+- Sólo los bloques del turno nuevo entran en una obra nueva: los buffers previos
+  se resguardan, no se publican todos por accidente en otra carpeta.
+- HTML completo con una valla html sin file= también se entrega como index.html.
+  HTML incompleto de ejemplo no se convierte arbitrariamente en archivo.
+- El código de archivos deja de mostrarse en la burbuja del chat: aparece un
+  acuse del editor. La escritura al disco sólo se confirma en el registro de
+  publicación, no por lo que el modelo diga. Se dan reglas de formato al modelo.
+- Afirmaciones típicas del modelo como "he creado" sin archivo verificable se
+  muestran como afirmación sin confirmar, no como un hecho de ejecución.
+  Esto no prueba comprensión ni elimina toda posible alucinación de un modelo.
+- Preview requiere obra confirmada; no adopta C:\Cerebronico por destino.
+- Aplanado hacia la raíz de datos DESHABILITADO. No se sube index.html desde una
+  carpeta de proyecto a C:\Cerebronico.
+- Borrado global /clear-all y /nuclear-wipe DESHABILITADO. Se conserva el disco.
+  Nuevo chat sólo desvincula; no borra obras ni es una limpieza de archivos.
+- /api/fs/tree sin obra devuelve árbol vacío, no una excepción de estabilidad.
+- /api/exec comprueba la obra antes de ejecutar y no responde una segunda vez
+  si el plazo de HTTP ya contestó. No se conceden permisos externos nuevos.
+
+PRUEBA CONCRETA
+Chat + PC OFF, Nuevo chat: hola debe conversar sin crear carpeta.
+Pedir "crea en el editor un html de prueba": debe aparecer index.html en editor,
+una carpeta de proyecto nombrada en la raíz de datos y el archivo DENTRO.
+El log debe distinguir carpeta confirmada, editor y publicación real.
+Si el modelo sólo responde prosa sin código, NO se crea mágicamente un archivo.
+Si hay error de sintaxis/sync, se conserva el archivo en editor y se dice que
+no se publicó. No usar Preview como evidencia de una escritura que falló.
+No se mueve ni se borra automáticamente ningún archivo suelto de tus pruebas.
+
+VALIDACIÓN WINDOWS
+rutasAisladasDirectas ya no ejecuta node_modules/.bin/tsx como binario: usa
+process.execPath --import tsx, portable a Windows.
+OFF-en-vivo en pcerebro1050 usa una barrera de admisión y liberación; no depende
+de que una pausa de 25 ms gane a otro proceso de 80 ms en Windows.
+colaErrorL2 mantiene los seis casos reales, con pausa tras error y FIFO manual.
+No se cambia scripts/validar.mjs ni se reemplazan las tres suites extra que sólo
+están en tu instalación. Censo/resiliencia, rojosWindows y limpieza local quedan
+pendientes: sus rojos no se ocultan. El paquete NO es un ritual completo verde.
+No se borran EVIDENCIA/*.log, CAMBIOS.json, EXPORT-CONTEXTO.md ni MANIFIESTO.json
+ya presentes en tu PC: deben inventariarse y apartarse sin tocar el código.
+
+LIMITACIÓN IMPORTANTE
+Se bloquean las puertas internas de escritura/publicación y la escritura externa
+simple a un archivo suelto en la raíz de datos. Esto NO es una ACL del sistema:
+un shell externo con permisos amplios no queda confinado mágicamente por el editor.
+La carpeta de proyecto debe seleccionarse explícitamente para las acciones externas.
+No se ejecutó Windows ni tu modelo; la confirmación real depende de tus pruebas.

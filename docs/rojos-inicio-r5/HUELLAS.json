@@ -1,0 +1,197 @@
+{
+  "entrega": "ROJOS-INICIO-R5",
+  "archivos": [
+    {
+      "archivo": "APLICAR-R5.cmd",
+      "sha256": "d758cbd7ad536824fc11378a5205a42d25947ebaa427e4596331cb5a1f6f704d"
+    },
+    {
+      "archivo": "INICIAR-AISLADO.cmd",
+      "sha256": "1b3ee640b002bfa47136d17e3e86853876c57597be792696dfc4b2a31d0e1732"
+    },
+    {
+      "archivo": "LEEME-R5.txt",
+      "sha256": "d24e7e15eb38a5ea3222d3afd242e78ddc6033081667d8d4d9916424b23ac68e"
+    },
+    {
+      "archivo": "docs/chat-acceso-r3/EVIDENCIA-Y-RESULTADOS.txt",
+      "sha256": "4c75586bce710c58d4cdd4fcaf7d3fcad5f6c2b99f524b14ea87c33db4f36a7c"
+    },
+    {
+      "archivo": "docs/chat-acceso-r3/LEEME.txt",
+      "sha256": "7e73f259485f9b21741a672569b39ba266bb809bcb3eb0aa6de2420f776b397a"
+    },
+    {
+      "archivo": "docs/evolucion-proyectos-editor-r2/DIAGNOSTICO-SESION.txt",
+      "sha256": "91e62588fd60f77bb6eca85eb0792920009fda3d668e858dddc83ddb0f6d4e0b"
+    },
+    {
+      "archivo": "docs/evolucion-proyectos-editor-r2/LEEME.txt",
+      "sha256": "5b282d59d4dffd4cb1fb0996bca90b06de3fc094c7d6ffee2568e9b31c0e97af"
+    },
+    {
+      "archivo": "docs/evolucion-proyectos-editor-r2/RESULTADOS.txt",
+      "sha256": "e0afc3a268c9fe35b6e2b14fe9fb613b8abbcce4141a91070db460ecbad456b3"
+    },
+    {
+      "archivo": "docs/rojos-inicio-r4/CAUSAS.txt",
+      "sha256": "c369e2ba1bda8c64f71eeb7b8c8966b3748023b1f892f4c73b976db980dea0fe"
+    },
+    {
+      "archivo": "docs/rojos-inicio-r4/LEEME.txt",
+      "sha256": "5ed39a1594966bece2512f2fda0fee4730dc2f288b328123361eb007a58469bd"
+    },
+    {
+      "archivo": "docs/rojos-inicio-r4/RESULTADOS.txt",
+      "sha256": "6fc6c7db1878e7bca171729668cef6fcbc80b9c92f17081352da372b2fb4aae9"
+    },
+    {
+      "archivo": "docs/rojos-inicio-r5/CAUSAS.txt",
+      "sha256": "0415925ff2d9fc7234c7db29f76f744542514139f7d7c0d4a6bab253b9d6849f"
+    },
+    {
+      "archivo": "docs/rojos-inicio-r5/RESULTADOS.txt",
+      "sha256": "2e95d9acb6f1cfe06dd59c19b050accdb79fa878651b23b016796208b2709cad"
+    },
+    {
+      "archivo": "docs/rojos-inicio-r5/RITUAL-ESTADO.json",
+      "sha256": "73b6f880152681577529939868fb13c2b98c8337e8971bbe01a23908c9743a38"
+    },
+    {
+      "archivo": "scripts/abrir-chat.mjs",
+      "sha256": "68d6ffd80880234702dbb4a68704fee98808e07116df5d5f625377d4d4b87a18"
+    },
+    {
+      "archivo": "scripts/aplicar-rojos-r5.mjs",
+      "sha256": "363e71dfa8afcd01ecb10a0447b37fdf118cfc5954254a3e1c694cadc7af3ea4"
+    },
+    {
+      "archivo": "scripts/exportar-contexto.mjs",
+      "sha256": "8a3dd3fd490566fe9483560b32f22c811a065f5c7bddaf8d0a5d9568476f3955"
+    },
+    {
+      "archivo": "scripts/hindsight_daemon.py",
+      "sha256": "04ae717b0ac5b8268e6874c0dadfb6e37798a2fd94987522f451c88168af32a9"
+    },
+    {
+      "archivo": "scripts/iniciar-aislado.mjs",
+      "sha256": "8ca97a8ff0d481ff5ce39a1e583239a2d9dac13de3701af0dee2bb5f3e044645"
+    },
+    {
+      "archivo": "server/pcerebro.ts",
+      "sha256": "894015fa811660186313c88ccc9aeab60b3a2cda80b931562472c316f3df4cf0"
+    },
+    {
+      "archivo": "server/perfilLocal.ts",
+      "sha256": "853deb0a106a8c7bec65a46782f3e8fd4b0888e2a77497668a7f8a7c8717e139"
+    },
+    {
+      "archivo": "server/protocoloOllama.ts",
+      "sha256": "95b5c4f5c4f2ff5cfad74f4de9af70f02ca597aab479746ca89790d05ffa2a73"
+    },
+    {
+      "archivo": "server/proyectoRegistro.ts",
+      "sha256": "e6f09e34af054867c68a44a301becb298569e0c7073493d8e69a0e2692736bad"
+    },
+    {
+      "archivo": "server/quickParser.ts",
+      "sha256": "60dbfa4355b6e22a58b95ff119c1873a56ef52d819edad4dc0865e45d5e3d9a0"
+    },
+    {
+      "archivo": "server.ts",
+      "sha256": "60d9333cd0f86a16a5c4c87da156984838fd3a0ba288e7865a62dc6d06074b7e"
+    },
+    {
+      "archivo": "src/App.tsx",
+      "sha256": "7045f208c131ea660fc6e6a3274cac19b7f1e84931bc4944c72c7ca8989015bb"
+    },
+    {
+      "archivo": "src/engine/comandoEntrante.ts",
+      "sha256": "ee1982c64e7ae1119bbd57d356361ad1e95c2ddd83537e6143c0b517865f44af"
+    },
+    {
+      "archivo": "src/engine/ejecucionFantasma.ts",
+      "sha256": "a3a37bd585aeac30e4060504ae3cb8d60e0978870afa45b614e3c24beda53b58"
+    },
+    {
+      "archivo": "src/utils/codeParser.ts",
+      "sha256": "c429682894b033c600cbe800e2f8d1bb2a912de20b6d98d6d4a15f3746277f78"
+    },
+    {
+      "archivo": "tests/cabeceraModoSinIdiomas1050.test.tsx",
+      "sha256": "fdc103c9e9f537d4644684e23ef25b41688a46aac80ea08224225adc91fd1511"
+    },
+    {
+      "archivo": "tests/cambios1050.test.ts",
+      "sha256": "9c368c92e53620249a6fa4b3ac3426919b6ba2aaebe4ed3f8b8804009414f308"
+    },
+    {
+      "archivo": "tests/cerebroDb.test.ts",
+      "sha256": "ca74933f21de517a5331b521dae0eea720016477607f8ea866d197ef02a9db66"
+    },
+    {
+      "archivo": "tests/colaErrorL2.test.ts",
+      "sha256": "13ccbf306c302f74e856acc41c1ca685331c7f4afce44407854de062473fb6ab"
+    },
+    {
+      "archivo": "tests/espejoDiscoReal.test.ts",
+      "sha256": "4f2507146a2b2305d627311f83474a1a137c604e25843cc6b14df19686131c91"
+    },
+    {
+      "archivo": "tests/exportarContexto.test.ts",
+      "sha256": "286dec7af909e5cc091d9171a8005e4cf054721c82236743503e7f99d98a81fe"
+    },
+    {
+      "archivo": "tests/hibridoNativo.test.ts",
+      "sha256": "67b129431cc86439817262bb11575c3d8ad3095c2caeb4e502f9dda9777a992e"
+    },
+    {
+      "archivo": "tests/hindsightPresupuesto1050.test.ts",
+      "sha256": "1c1880be084f158fcfb87d6270e520d19d0ec3e5660cc397ea85f3a47485fe22"
+    },
+    {
+      "archivo": "tests/inventarioLimpieza1050.test.ts",
+      "sha256": "2a23752d5efd0efc3ac6118f335e51cb90de2fab81e38960870f3eba2ee3b840"
+    },
+    {
+      "archivo": "tests/pcerebro1050.test.ts",
+      "sha256": "df61b51f4e8ae0e0d8e65444ccd14fae11702b6e3c984757d6109d1f2150c6ac"
+    },
+    {
+      "archivo": "tests/peluza.test.ts",
+      "sha256": "d5791a053686291577155da09f51efc3688f6237c9d7d915cc6c9a5d24362aca"
+    },
+    {
+      "archivo": "tests/perfilLocal1050.test.ts",
+      "sha256": "1afdbda450e494e1363f9d24aeab49be712d40583afb5e5a012dfa2953f788c6"
+    },
+    {
+      "archivo": "tests/puertosCableados.test.ts",
+      "sha256": "ae02034b6d24e692bb6d7974eee4b56486d6628f2bbaacfe6b22fe8b1b9f1f8a"
+    },
+    {
+      "archivo": "tests/raizDeObra.test.ts",
+      "sha256": "561bcfebe0c443f43e8d049c8d1a788c5bca90d1889070fddf7fdd39e38bdc3a"
+    },
+    {
+      "archivo": "tests/raizUnicaPCerebro1050.test.ts",
+      "sha256": "494c9a9e7a3f849b08072b5fe376be29458186606021da9cd2e5a265c989ff6c"
+    },
+    {
+      "archivo": "tests/rojosWindows1050.test.ts",
+      "sha256": "365a7100cda27479e78ea7a2fea7d971298e35977b91ba3c028de3776a62d699"
+    },
+    {
+      "archivo": "tests/rutasAisladasDirectas.test.ts",
+      "sha256": "59f69106397e0a0b58a8ca510b88d881b1e3d2b1629e923e4ce6b24e154e27e5"
+    },
+    {
+      "archivo": "tests/soporteInventarioLimpieza.ts",
+      "sha256": "9332378de3814d5c56b9c79c02213cae2c550683e5097d30ecd3328b85f96b9c"
+    },
+    {
+      "archivo": "tests/soporteOllama1050.ts",
+      "sha256": "7711e45d3c6605764250ec4cad039cd42a781afc01e06ed2a7a990b0265e2ee6"
+    }
+  ]
+}

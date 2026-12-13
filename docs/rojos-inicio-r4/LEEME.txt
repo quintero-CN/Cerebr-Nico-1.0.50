@@ -1,0 +1,64 @@
+CEREBRONICO — ROJOS DE INICIO R4
+Acumulativo: incluye PROYECTOS/EDITOR R2 y CHAT-ACCESO R3.
+Aplicar sobre la misma PC 1.0.50/L2 de esta línea; no sobre otra base.
+No aplicar un R1, R2 o R3 anterior encima de este R4.
+No incluye dist, EXE, node_modules, modelos, estado ni sesiones del usuario.
+
+INSTALACIÓN
+Cerrar la IDE y sus servidores; respaldar los archivos que se reemplazan.
+Pegar el contenido en la carpeta de instalación que contiene package.json,
+fusionando server/, src/, scripts/, tests/ y docs/. No borrar esas carpetas.
+NO pegar en C:\Cerebronico: esa es la raíz de datos, no la instalación.
+Ejecutar npm run build; si falla no se considera instalado.
+Reiniciar los servidores y recargar la interfaz con Ctrl+F5.
+La marca CHAT-ACCESO-R3 permanece para el despacho de archivo directo:
+[pc-chat] revision=CHAT-ACCESO-R3 pc=true via=accion-directa
+El indicador HERRAMIENTAS1050-R1 es otro módulo: su marca no prueba esta ruta.
+No se entrega ni reemplaza scripts/validar.mjs: se conserva tu censo local y
+las suites adicionales. No se cambia package.json ni la versión comercial.
+
+CORRECCIONES DE ESTA RONDA
+1) cerebroDb: el contrato viejo exigía ejecutar un borrado global. R2 lo bloqueó
+   para proteger proyectos. Se actualiza esa prueba de forma EXPLÍCITA: HTTP
+   401 sin permiso, 409 con permiso, ok=false, huellas idénticas de motor,
+   obras, dependencias y enlaces. Se comprueba también /clear-all, aun con
+   resguardar=true. NO se reactivó nuclear-wipe para obtener un verde.
+2) espejoDiscoReal: faltaba otraObraAbierta en las dependencias inyectadas del
+   handler. Eso producía HTML de error de Express y un fallo al leerlo como JSON.
+   Corregida la inyección, se reprodujo un fallo REAL de sincronización: la raíz
+   se capturaba al admitir el lote, pero resolverSync consultaba de nuevo la
+   raíz activa después de await. El lote podía acabar en la siguiente obra.
+   PRODUCCIÓN CORREGIDA: resolverSync usa la raíz aceptada fija. Se mantiene el
+   rechazo expectedRoot anterior a escritura, el guard de sintaxis y el filtro
+   de materia del motor. La prueba cambia A a B durante guardFileProfundo y
+   exige que carrera.txt se escriba en A, jamás en B.
+   También prueba árbol vacío sin obra y JSON 409 ante una raíz de datos hostil.
+   Esa resolución se inyecta: no se afirma prueba ACL ni arranque completo.
+3) cambios1050: el guard de fuente buscaba void syncToDisk(...) de una versión
+   antigua. Ahora exige ref del editor ANTES de asegurarCarpetaParaEntrega y
+   sync después de confirmar carpeta. Dos mutaciones rompen deliberadamente
+   ese orden y deben ser detectadas. Sigue comprobando conflictos y no pérdida
+   de buffers. Es comprobación de cableado, no prueba visual del navegador.
+4) resiliencia: aquí da 38 correctas. No se cambió ni se desactivó su guardián.
+   Tu fallo único sigue PENDIENTE hasta conocer su línea FALLO y detalle. No se
+   puede concluir que sea censo, import faltante o ternario sólo por el total.
+
+REPORTES ANTERIORES
+La sesión 1796512270170 contiene afirmaciones de creación sin evidencia.
+1796512813886 contiene seis respuestas del asistente, cinco con el error
+Cannot set headers after they are sent to the client. No demuestra que Ollama
+se haya quedado sin responder: los turnos del log terminan en milisegundos.
+R3 incluido prioriza la acción Chat+PC y evita escribir cabeceras SSE de nuevo
+si ya fueron enviadas. Su prueba local no equivale a confirmación en Windows.
+Para archivo vacío en carpeta existente con espacios se conserva el caso R3:
+crea un archivo de texto vacío llamado herramientas-test en la carpeta C:\Cerebronico\test de herramientas
+Esperado: archivo sin extensión, 0 bytes, escritura y lectura confirmadas por
+el puente. No se habilita sobrescritura ni se fuerza una carpeta inexistente.
+Se conserva la distinción entre editor interno y acceso externo autorizado.
+No se desactiva embeddings ni se reduce el contexto de sesión para tapar fallos.
+
+CRITERIO
+Una suite que no termina NO pasa. Las suites locales completas aquí no son
+el ritual completo de tu instalación. Windows, modelo real, interfaz y tu único
+rojo de resiliencia no están confirmados. No se toca ni se limpia tu estado.
+Ver RESULTADOS.txt para lo ejecutado y HUELLAS.json para archivos entregados.

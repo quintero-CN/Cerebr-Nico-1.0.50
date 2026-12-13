@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cerebronico:plugin-manifest:1",
+  "title": "CerebroNico plugin manifest v1",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "version",
+    "main"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*\\.[a-z0-9][a-z0-9-]*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "main": {
+      "type": "string",
+      "pattern": "^(?![\\\\/]|[A-Za-z]+:)(?!.*\\.\\.).+\\.html$"
+    },
+    "description": {
+      "type": "string"
+    },
+    "author": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "string"
+    },
+    "engines": {
+      "type": "object"
+    },
+    "permissions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "workspace.read",
+          "workspace.write",
+          "workspace.exec",
+          "chat.read",
+          "chat.send",
+          "tools.register",
+          "network",
+          "storage"
+        ]
+      }
+    },
+    "hotReload": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "debounceMs": {
+          "type": "integer",
+          "minimum": 250,
+          "maximum": 5000
+        },
+        "state": {
+          "const": "reset"
+        }
+      }
+    },
+    "contributes": {
+      "type": "object",
+      "properties": {
+        "buttons": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "title",
+              "panelId",
+              "location"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "panelId": {
+                "type": "string"
+              },
+              "location": {
+                "const": "options-extensions"
+              }
+            }
+          }
+        },
+        "panels": {
+          "type": "array"
+        },
+        "commands": {
+          "type": "array"
+        },
+        "tools": {
+          "type": "array"
+        },
+        "languages": {
+          "type": "array"
+        },
+        "settings": {
+          "type": "array"
+        }
+      }
+    }
+  }
+}

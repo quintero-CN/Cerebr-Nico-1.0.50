@@ -1,0 +1,39 @@
+CEREBRONICO — CHAT SIN OBRA OBLIGATORIA R1
+Corrección puntual sobre CEREBRONICO-RUTAS-AISLADAS-PERMISOS-PEGAR-Y-COMPILAR.
+No aplicar este ZIP en vez del anterior: primero debe estar aplicado el anterior.
+
+INSTALAR
+1. Cerrá CerebroNico y sus servidores. Respaldá src/App.tsx y el test correspondiente.
+2. Pegá las carpetas src y tests en la raíz de la instalación que contiene package.json.
+   Reemplazá sólo los archivos correspondientes. No borres las carpetas enteras.
+3. Ejecutá npm run build. Si falla, no sigas como si hubiera compilado.
+4. Arrancá el servidor de nuevo y recargá el navegador con Ctrl+F5.
+   INICIAR-AISLADO sólo inicia el servidor: NO abre una ventana de la interfaz.
+   En tu captura anterior ya decía que estaba escuchando: dejá esa consola abierta
+   y abrí en el navegador la dirección que indique allí. No arranques otra instancia.
+
+QUÉ SE CORRIGE
+El primer paso de admisión exigía una obra incluso en Chat. Después de Nuevo chat,
+el reset dejaba la raíz vacía y hasta hola quedaba retenido antes de llamar al modelo.
+Ahora Chat admite el envío sin exigir una obra ni consultar /api/proyecto/actual.
+Esto se aplica con Puente PC apagado o encendido. No activa herramientas externas.
+El agente y las acciones de publicación/escritura en disco conservan su confirmación.
+La raíz enviada no se deduce de un mensaje antiguo ni del pin previo del proyecto.
+Un fallo de preparación conserva el mensaje y muestra su causa concreta en la cola;
+no desencola automáticamente el siguiente mensaje después de un error.
+
+PRUEBA EN TU PC
+- Chat, Puente PC OFF, Nuevo chat y hola: debe ingresar al chat, no quedar retenido
+  por no tener un proyecto abierto. No hace falta crear una carpeta para conversar.
+- Repetí con Puente PC ON y el mismo modelo. Este ZIP corrige la admisión, pero NO
+  demuestra ni garantiza todavía igualdad de velocidad en todo el procesamiento.
+- Para publicar el editor en disco, abrí/creá explícitamente una obra.
+- Si conservás un hola retenido de antes, pulsá Lanzar una vez tras recompilar y
+  recargar. Si vuelve a quedar retenido, copiá la causa que ahora muestra la fila.
+
+LÍMITES
+No se ejecutó Windows ni inferencia real con tu modelo. No se midió fluidez real.
+No se modifica validar.mjs: tu instalación tiene pruebas adicionales que no están
+presentes en la base disponible aquí; no se debe reemplazar su registro a ciegas.
+No se corrigen en este ZIP EPERM, inventario, censo ni logs de parches antiguos.
+La validación amplia que reportaste sigue pendiente y no se declara aprobada.

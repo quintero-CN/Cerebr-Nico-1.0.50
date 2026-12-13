@@ -1,0 +1,7 @@
+Errores reproducidos antes de corregir, sin rutas internas ni sesiones adjuntas:
+cerebroDb: AssertionError: wipe real preserva estado sin resembrar.
+espejoDiscoReal: SyntaxError: Unexpected token <, respuesta HTML no es JSON.
+Luego: ENOENT leyendo obra-a/carrera.txt. El lote se redirigió a B durante await.
+cambios1050: AssertionError: publicación actualiza ref antes del sync.
+resiliencia: no reproducido localmente; pendiente línea FALLO del usuario.
+Se cambió la expectativa DESTRUCTIVA de cerebroDb; no se silencian excepciones del producto.

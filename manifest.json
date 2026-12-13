@@ -1,0 +1,49 @@
+[
+  {
+    "archivo": "App.tsx",
+    "basesSha256": [
+      "d119303dd8fb3b635abcdc0e624a1890c579b937916c041af471483d399896ca",
+      "8808bb1a87e50fed12505da1aa2385467e9aa462113e6a4c2157b98af75ee08b"
+    ],
+    "nuevoSha256": "563f59460bae176f6cfe38ee7d6fb2376a6eb68eaf22d30cba6c1ea3d137facf"
+  },
+  {
+    "archivo": "ChatCenter.tsx",
+    "basesSha256": [
+      "2a467eda5f5173f0d3c9e8140d1895be54926d0571897c3f8876f326786b89c0",
+      "f77de07af6aca674ca8fe61625e1b5c2d7299ea3b679c9c434e92a5cccc10abf"
+    ],
+    "nuevoSha256": "447af88e703eb12079d382ba32d147d0f967d970f52f6ba16bd383a69447acc6"
+  },
+  {
+    "archivo": "server.ts",
+    "basesSha256": [
+      "bec375d216ac45f68e6abf87eb8f6f3b0c15f0a0384a88dba79d9f0a55324299",
+      "d5e3a0ad4f2d1a30cd4ce14ce0c2d7fd3cf2fcc59031d30d778d1d3d059e6984"
+    ],
+    "nuevoSha256": "16be1755bb76b328f02f159e581f392aad97e40af384267ebf4598349f5b1e57"
+  },
+  {
+    "archivo": "server/perfilLocal.ts",
+    "basesSha256": [
+      "73d74ad6eae0a916c3c9584b526baa58693414535e7bc6f826c17f7e92882e65",
+      "d5a4398b303fbd53eade804b14e465743db8fa1466d5dded9998866b17210934"
+    ],
+    "nuevoSha256": "83240b791a755a559892ba0279e15c3504ba73ce849561cbeceeb9f8537ffc18"
+  },
+  {
+    "archivo": "server/pcerebroControl.ts",
+    "basesSha256": [
+      "19fc96ba5e10df08e1eb46a49a8ebb92cf85fb16ecf2bbc59251136f90846b94",
+      "31f3ece52828ee24ba0968fa3e604be8152e202b923d46eb1f0d623908d5a13a"
+    ],
+    "nuevoSha256": "19fc96ba5e10df08e1eb46a49a8ebb92cf85fb16ecf2bbc59251136f90846b94"
+  },
+  {
+    "archivo": "server/hojaRutaPersistente.ts",
+    "basesSha256": [
+      "4c35a6eba016fed82d6374b1ef24603b59bf1ff90ade9c93d00ca6ab08548ab4"
+    ],
+    "nuevoSha256": "85d50d28aab340b1c3611a26d083bbaaf5d00bfb835eb549360009cd7f28c7fc"
+  }
+]

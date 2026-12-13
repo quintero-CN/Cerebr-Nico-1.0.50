@@ -1,0 +1,34 @@
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import express from "express";
+import { transform } from "esbuild";
+import { CreadorEnCaliente, registrarCreadorEnCaliente } from "../server/creadorEnCaliente";
+let ok=0;const ck=(n:string,c:unknown)=>{assert(c,n);ok++;console.log("PASS "+n);};
+const base=fs.mkdtempSync(path.join(process.env.TMPDIR || process.env.TEMP || process.cwd(),"cn-creador-test-"));
+const estado=new CreadorEnCaliente(path.join(base,"estado.json"));
+const app=express();app.use(express.json());
+registrarCreadorEnCaliente(app,estado,req=>req.headers["x-prueba"]==="si");
+const fuente=fs.readFileSync(new URL("../server.ts",import.meta.url),"utf8");
+const inicio=fuente.indexOf('  app.post("/api/extensions/forjar"');const fin=fuente.indexOf('  // COREO v1',inicio);
+assert(inicio>0&&fin>inicio);const {code}=await transform(fuente.slice(inicio,fin),{loader:"ts",target:"es2022"});
+let generadas=0;new Function("app","sandboxAuthorized","creadorEnCaliente","fs","path","EXTENSIONS_DIR","normalizarReceta","generarArchivos","validateManifest","instruccionUso",code)(app,(req:any)=>req.headers["x-prueba"]==="si",estado,fs,path,base,()=>({ok:true,receta:{id:"cn.prueba"}}),()=>{generadas++;return [{path:"manifest.json",content:"{}"}];},()=>({ok:true}),()=>"uso");
+const servidor=await new Promise<any>(r=>{const s=app.listen(0,"127.0.0.1",()=>r(s));});const url=`http://127.0.0.1:${servidor.address().port}`;
+const pedir=(ruta:string,body?:unknown,auth=true)=>fetch(url+ruta,{method:body===undefined?"GET":"POST",headers:{"Content-Type":"application/json",...(auth?{"x-prueba":"si"}:{})},...(body===undefined?{}:{body:JSON.stringify(body)})});
+try {
+ ck("compatibilidad inicial activado",(await (await pedir("/api/extensions/creador-estado")).json()).activo===true);
+ ck("no autorizado no cambia estado",(await pedir("/api/extensions/creador-estado",{activo:false},false)).status===401&&estado.habilitado());
+ ck("string no se convierte a permiso",(await pedir("/api/extensions/creador-estado",{activo:"false"})).status===400&&estado.habilitado());
+ ck("desactivar persiste",(await pedir("/api/extensions/creador-estado",{activo:false})).ok&&!new CreadorEnCaliente(path.join(base,"estado.json")).habilitado());
+ ck("ruta real de forja bloquea antes de generar/escribir",(await pedir("/api/extensions/forjar",{})).status===409&&generadas===0&&!fs.existsSync(path.join(base,"cn.prueba")));
+ const a=fuente.indexOf('      case "forjar_complemento": {'),b=fuente.indexOf('       case "abrir_red"',a);
+ const caso=fuente.slice(a,b);const c=await transform('async function ejecutar(){switch(name){'+caso+'}}',{loader:"ts",target:"es2022"});
+ const devolver=await new Function("name","creadorEnCaliente",c.code+'; return ejecutar();')("forjar_complemento",estado);
+ ck("herramienta real del chat también bloquea",JSON.parse(devolver).ok===false&&generadas===0);
+ ck("activar devuelve estado guardado",(await (await pedir("/api/extensions/creador-estado",{activo:true})).json()).activo===true);
+ ck("ruta de forja activada escribe",(await pedir("/api/extensions/forjar",{})).ok&&generadas===1&&fs.existsSync(path.join(base,"cn.prueba","manifest.json")));
+ ck("forja no concede permisos ni activa plugins",!caso.includes("pluginLive.approve")&&!caso.includes("disabledExtensions.delete"));
+ fs.writeFileSync(path.join(base,"estado.json"),"roto");ck("estado corrupto bloquea, no autoriza",!new CreadorEnCaliente(path.join(base,"estado.json")).habilitado());
+ const ui=fs.readFileSync(new URL("../src/components/ExtensionManager.tsx",import.meta.url),"utf8");ck("UI interruptor no hace enable masivo",ui.includes('role="switch"')&&ui.includes('/api/extensions/creador-estado')&&!ui.includes('extensions.forEach'));
+ console.log(`RESULTADO FINAL creadorEnCaliente: ${ok} correctas · 0 fallos`);
+} finally {await new Promise<void>(r=>servidor.close(()=>r()));fs.rmSync(base,{recursive:true,force:true});}

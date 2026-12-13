@@ -1,0 +1,32 @@
+RESULTADOS LOCALES — PROYECTOS/EDITOR R2
+Build y TypeScript final: salida 0.
+20 suites específicas ejecutadas; no se repitió el ritual completo.
+Funciones reales de admisión, creación de carpeta y resolución se ejecutan con
+dependencias controladas. No se validó Windows ni inferencia real de tu modelo.
+
+rutasAisladasDirectas: RUTAS AISLADAS DIRECTAS: 28 correctas · 0 fallidas
+codeParser: ✅ FASE 2 — el código con pista de ruta va al editor; sin pista no se adivina.
+colaErrorL2: # tests 6; # pass 6; # fail 0
+esperaManual1050: ESPERA MANUAL 1050: 16 correctas · 0 fallidas
+pcerebro1050: RESULTADO: 34 comprobaciones correctas, 0 fallos
+perfilLocal1050: 31 correctas · 0 fallidas
+raizUnicaPCerebro1050: RAIZ UNICA PCEREBRO: 15 correctas · 0 fallidas
+raizDeObra: ═══ raizDeObra: 41 correctas · 0 fallidas ═══
+rutasAtomicas: OK — rutas atómicas: una autoridad, un registro, una verdad
+sandboxContrato: ────────────────────────────────────────────────────────
+bajoConsumo: ═══ BAJO CONSUMO v1.16.4: 84 correctas · 0 fallidas ═══
+resiliencia: ═══ RESULTADO: 38 correctas · 0 fallidas ═══
+puertosCableados: PUERTOS CABLEADOS (v1.0.2): 98 correctas · 0 fallos
+hojaRutaPersistente1050: ═══ HOJA RUTA PERSISTENTE 1050: 69 correctas · 0 fallidas ═══
+hojaRutaPuertos: 58 correctas · 0 fallidas
+disciplinaChat: OK disciplinaChat
+estadoRescate: ═══ RESCATE: 35 correctas · 0 fallidas ═══
+chatOrders: ═══ RESULTADO: 68 correctas · 0 fallidas ═══
+pcerebroNativo: # tests 18; # pass 18; # fail 0
+pcerebroNativoIntegrado: # tests 8; # pass 8; # fail 0
+
+Se detectaron fallos iniciales en arneses por nuevas dependencias de las funciones
+reales extraídas y un exceso de tres líneas del monolito; se corrigieron los
+arneses y se redujeron líneas sin subir el presupuesto. Las últimas ejecuciones
+enumeradas tienen salida 0. No se suprimieron suites ni se declara toda tu base verde.
+Tus suites extra/censo/inventario/EPERM y los logs históricos siguen pendientes.

@@ -1,0 +1,25 @@
+CerebroNico PC 1.0.50 - PROYECTO COMPLETO ACTUALIZADO R2
+
+Este ZIP contiene el proyecto completo de la copia aportada, con el parche R2 YA APLICADO y con el perfilLocal.ts que enviaste incorporado. No es el ZIP pequeno del parche ni un instalador EXE.
+
+Se conservan los archivos originales, las herramientas, las capacidades y los permisos del proyecto. Los cambios R2 son puntuales. No se han modificado tus modelos Ollama. Incluye dist generado nuevamente.
+
+USO EN WINDOWS
+1. Extrae en una carpeta NUEVA. Conserva tu carpeta actual como respaldo; no mezcles ambas a ciegas.
+2. Usa Node 22.12 o superior de la rama 22 (comprobado con 22.24.0).
+3. Abre una terminal en la carpeta del proyecto y ejecuta:
+   npm ci --include=dev
+   npm run build
+   npm start
+4. Para generar tu distribucion Windows: npm run dist.
+
+No se incluyen node_modules: npm ci instala las dependencias para tu Windows. No es un paquete portable con todas las dependencias instaladas. Se preservan los recursos y runtimes que venian en tu copia; no se agregan modelos ni una instalacion de Ollama.
+
+REVERSION
+Los originales exactos del parche estan en .cn-parche-comunicacion-1050-r2 (carpeta oculta).
+Las instrucciones y el aplicador estan en PARCHE-R2-REVERSION. No vuelvas a aplicar R2: ya esta aplicado.
+Para revertir, sigue LEEME-PARCHE-R2.md y arrastra la carpeta raiz del proyecto sobre REVERTIR.cmd. La reversion se niega si detecta cambios posteriores en archivos parcheados. Luego recompila.
+
+VALIDACION DE ESTA COPIA
+Verificacion del estado R2, npm run lint, npm run build, las 19 comprobaciones nuevas y las 10 suites de regresion: correctos. Los registros estan en PARCHE-R2-REVERSION/validacion-paquete-completo.
+No se probo la ejecucion en Windows, NSIS ni tu Ollama. No se garantiza acelerar la inferencia: R2 evita sobrescrituras de configuracion y mejora el diagnostico.

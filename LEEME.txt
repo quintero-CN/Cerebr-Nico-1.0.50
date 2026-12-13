@@ -1,0 +1,37 @@
+R3c — CORRECCION DEL ARNES Y DEL VEREDICTO — PCerebro 1.0.50
+
+Base: archivos actuales aportados, sobre R3b. No es un paquete general completo.
+Puede aplicarse con el FIX-TS7-COLAFONDO ya aplicado o sin aplicar.
+
+1. Cierra CerebroNico y conserva tu respaldo general.
+2. Extrae esta carpeta en una subcarpeta del proyecto, junto a package.json.
+3. Ejecuta APLICAR-R3c.bat.
+4. Ejecuta COMPROBAR-R3c.bat y comparte el ZIP DIAGNOSTICO-CORRECCION-R3c.
+
+Solo cambia dos archivos del proyecto:
+- tests/colaFondo.test.ts: incorpora exactamente las dos líneas de esbuild del fix recibido.
+- scripts/validar.mjs: registra colaFondo y trabajoFondo, y reconoce resúmenes
+  node:test oficiales tanto TAP (#) como spec (ℹ). Mantiene los 383 registros
+  previos; queda en 385. trabajoSeguro ya estaba registrado: no se duplica.
+
+No elimina pruebas, no cambia cola/servidor, no cambia modelo, num_predict,
+residencia de embeddings, permisos ni contrato de rutas.
+El comprobador adjunto reconoce ambas frases de suites incompletas y conserva
+códigos de error. Las suites canceladas/pendientes o con resumen inconsistente
+no conceden verde. Código de salida cero sigue siendo obligatorio.
+
+Aplicador: verifica hashes (acepta LF/CRLF), respalda, relee y revierte ante
+fallo de escritura. Rechaza archivos distintos antes de escribir.
+Para revertir, desde la raíz del proyecto ejecuta:
+node <carpeta-del-parche>/APLICAR-R3c.cjs --revertir
+La reversión rechaza cambios posteriores. No uses el aplicador de R3b para R3c.
+
+VERIFICACION LOCAL
+Cola: 21/21; fondo: 13/13; regresiones R3: 27/27; parser: 22 comprobaciones.
+Aplicación de dos archivos, idempotencia con el fix previo, reversión y rechazo
+de base distinta comprobados. Sintaxis de los scripts comprobada.
+Entorno local: Node 22.23.5, TypeScript 5.7.3, esbuild 0.28.2. No se comprobó
+una instalación TS 7.0.2 real ni ejecución BAT/Windows. El test corregido ya no
+usa la API de compilación de TypeScript.
+No se ejecutaron el build/veredicto completos ni trabajoSeguro: falta src
+completo y otros archivos requeridos. No hay aprobación global o funcional.

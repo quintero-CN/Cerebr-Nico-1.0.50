@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "grants": {
+    "cerebronico.panel-ejemplo": [
+      "chat.read",
+      "tools.register",
+      "workspace.read"
+    ],
+    "cn.aduana": [
+      "tools.register",
+      "workspace.read",
+      "workspace.write"
+    ],
+    "cn.critico": [
+      "tools.register",
+      "workspace.read"
+    ],
+    "cn.embudo": [
+      "tools.register",
+      "workspace.write"
+    ],
+    "cn.escriba": [
+      "tools.register",
+      "workspace.read",
+      "workspace.write"
+    ],
+    "cn.forjador": [
+      "tools.register",
+      "workspace.write"
+    ],
+    "cn.microcopy": [
+      "tools.register",
+      "workspace.read"
+    ],
+    "cn.microtest": [
+      "tools.register",
+      "workspace.exec",
+      "workspace.read",
+      "workspace.write"
+    ],
+    "cn.pintor": [
+      "tools.register",
+      "workspace.read",
+      "workspace.write"
+    ],
+    "cn.pliego": [
+      "tools.register",
+      "workspace.write"
+    ],
+    "cn.rutas": [
+      "tools.register",
+      "workspace.read",
+      "workspace.write"
+    ]
+  },
+  "known": [
+    "cerebronico.panel-ejemplo",
+    "cn.aduana",
+    "cn.critico",
+    "cn.embudo",
+    "cn.escriba",
+    "cn.forjador",
+    "cn.microcopy",
+    "cn.microtest",
+    "cn.pintor",
+    "cn.pliego",
+    "cn.rutas"
+  ]
+}

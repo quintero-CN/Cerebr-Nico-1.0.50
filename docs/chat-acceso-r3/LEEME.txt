@@ -1,0 +1,64 @@
+CHAT + PUENTE PC — ACCESO R3
+Acumulativo sobre PROYECTOS-CARPETA-EDITOR R2, CHAT-SIN-OBRA y PC-FLUIDO.
+No aplicar R1/R2 encima de R3. No trae binarios Windows ni un instalador.
+
+FALLO REPRODUCIDO
+La orden de la sesión era:
+hola, crea un archivo de texto vacío llamado herramientas-test en la carpeta C:\Cerebronico\test de herramientas
+El selector no la admitía como acción PC. El parser genérico podía tratar una
+orden de archivo que menciona una carpeta como una orden de crear carpeta.
+Además el caso especial del modelo cerebronico-pcerebro:0.8b se ejecutaba antes
+del despacho Chat-PC y exigía modo Agente. No bastaba encender el puente.
+
+CORRECCIÓN
+La orden explícita de archivo a carpeta absoluta se reconoce completa, incluidos
+espacios, saludo, nombre sin extensión y vacío solicitado. No se añade .txt.
+El despacho Chat-PC va ANTES del caso Agente nativo. El ejecutor toma esta acción
+explícita sin volver a reinterpretar la carpeta ni pagar una inferencia Ollama.
+Consulta información del puente, verifica la carpeta, escribe contenido="" y lee
+el archivo para verificarlo. No afirma creación sin lectura que coincida.
+No sobrescribe un archivo existente ni crea una carpeta de destino inexistente.
+Es acceso PC ya autorizado, NO adopción del directorio como obra interna.
+La raíz de datos sigue prohibida como destino de archivos sueltos.
+No se habilitan comandos libres, borrado global ni permisos nuevos del puente.
+
+ALCANCE
+Se corrige esta familia de órdenes inequívocas con carpeta absoluta, nombre y
+contenido literal o vacío explícito. No es comprensión universal de cualquier
+frase. Un saludo aislado sigue siendo conversación; el historial no se convierte
+en permiso nuevo. No se ejecuta texto sugerido por el modelo como si fuera orden.
+En PC OFF no se escribe en tu PC. Editor interno y acceso externo son distintos.
+No se reduce tu historial ni se desactiva embeddings ni se cambia el modelo.
+
+INSTALACIÓN
+1. Cerrá la IDE y sus servidores. Respaldá los archivos que vas a reemplazar.
+2. Pegá el contenido en la instalación que contiene package.json. Fusioná carpetas,
+   NO las borres. No lo pegues en C:\Cerebronico, tu raíz de datos.
+3. En esa instalación: npm run build. Si falla, no se considera instalado.
+4. Reiniciá servidor/puente y recargá la interfaz con Ctrl+F5.
+5. Confirmá el servidor NUEVO: en conversación aparece revision=CHAT-ACCESO-R3;
+   en la orden de archivo aparece:
+   [pc-chat] revision=CHAT-ACCESO-R3 pc=true via=accion-directa
+Sin esa marca de turno no se ha confirmado que esté ejecutándose R3. La revisión
+del indicador de salud es otro módulo y NO tiene por qué decir R3.
+
+PRUEBA WINDOWS REAL PENDIENTE
+Chat, Puente PC ON, carpeta existente C:\Cerebronico\test de herramientas.
+Enviar la orden exacta de arriba. Esperado: herramientas-test, sin extensión,
+0 bytes en esa carpeta, y registro /api/pc/info, /api/fs/list, /api/fs/write,
+/api/fs/read. Esta prueba no debe esperar una generación Ollama.
+Una segunda petición debe informar sobrescritura bloqueada, no reemplazarlo.
+Si el puente rechaza la ruta, el rechazo se informa: no se eluden sus permisos.
+
+ÁRBOL Y SERVIDOR COMPILADO
+El GET /api/fs/tree entregado en R2/R3 responde árbol vacío sin obra y captura
+fallos de resolución. El stack aportado atraviesa ese handler con excepción no
+capturada; no coincide con esta implementación entregada. No se puede determinar
+sólo por el log si fue copia incompleta, build antiguo u otro servidor activo.
+La marca de revisión permite distinguirlo sin adivinar ni borrar tu estado.
+
+PRUEBAS
+Los 10 casos de regresión nuevos están dentro de perfilLocal1050, suite YA
+registrada en el ritual. No se añade una suite extra sin registrar ni se sustituye
+scripts/validar.mjs de tu instalación. Los rojos previos del ritual completo
+siguen pendientes; no se declara Windows ni toda tu instalación verdes.

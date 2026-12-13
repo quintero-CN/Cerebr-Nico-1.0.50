@@ -1,0 +1,49 @@
+R5 — RESULTADOS VERIFICADOS LOCALMENTE
+
+VEREDICTO: TODO CORRECTO — 14191 comprobaciones, 0 fallos.
+Ritual final completo: exitCode=0. Duración: 518.5 s.
+El ritual anterior terminó con 2 fallos y 2 suites incompletas; NO se aprobó.
+Se corrigió la expectativa falsa de apagar PC del test de cabecera.
+Se corrigió importación con escritura lateral del exportador en producción.
+Inventario: se normalizan LF/CRLF, se exigen 543 rutas únicas y se excluye
+sólo bytecode Python regenerable, no fuentes.
+
+ZIP extraído y aplicado sobre base fuente PC 1.0.50:
+aplicar: salida 0
+aplicar-repetido: salida 0
+hibridoNativo: HIBRIDO NATIVO: 63 correctas · 0 fallos
+hindsightPresupuesto1050: # tests 1; # pass 1; # fail 0
+inventarioLimpieza1050: # tests 2; # pass 2; # fail 0
+rojosWindows1050: # tests 5; # pass 5; # fail 0
+resiliencia: ═══ RESULTADO: 38 correctas · 0 fallidas ═══
+censoSuites: censoSuites: 1/1 OK
+peluza: ═══ PELUZA (v1.99.0): 26 correctas · 0 fallidas ═══
+puertosCableados: PUERTOS CABLEADOS (v1.0.2): 98 correctas · 0 fallos
+cabeceraModoSinIdiomas1050: RESULTADO FINAL cabeceraModoSinIdiomas1050: 11 correctas · 0 fallos
+exportarContexto: ═══ exportarContexto: 24 correctas · 0 fallidas ═══
+colaErrorL2: # tests 7; # pass 7; # fail 0
+ejecucionFantasma: salida 0
+superficieRutas: ═══ CONTRATO DE SUPERFICIE (CN v1.11.0): 52 correctas · 0 fallidas ═══
+espejoDiscoReal: RESULTADO FINAL espejoDiscoReal: 24 correctas · 0 fallos
+cerebroDb: RESULTADO FINAL cerebroDb: 39 correctas · 0 fallos
+cambios1050: RESULTADO FINAL cambios1050: 55 correctas · 0 fallos
+pcerebro1050: salida 0
+perfilLocal1050: 41 correctas · 0 fallidas
+hindsightHibrido: 108 correctas · 0 fallidas
+hojaRutaPersistente1050: ═══ HOJA RUTA PERSISTENTE 1050: 69 correctas · 0 fallidas ═══
+pcerebroNativoIntegrado: # tests 8; # pass 8; # fail 0
+fluidezNativa: # tests 11; # pass 11; # fail 0
+build: salida 0
+tipos: salida 0
+
+Aplicador: modo diagnóstico sin escritura, registro sin duplicación,
+idempotencia, respaldo SHA-256 y rechazo de versión distinta comprobados.
+Se preservan obra de prueba y .cerebro-db; no se copia estado al ZIP.
+El primer montaje de ensayo estaba incompleto (faltaban archivos base);
+se reconstruyó la base fuente completa y se repitieron los casos afectados.
+No se cambió producto ni se quitaron assertions para esos archivos faltantes.
+
+NO VERIFICADO: Windows real, carga simultánea real de modelos, inferencia
+con el modelo del usuario y UI interactiva en navegador. Header se renderizó
+en sus tests, pero eso NO es revisión visual de la pantalla completa.
+No se reemplaza el censo del usuario ni se declara que su instalación esté verde.

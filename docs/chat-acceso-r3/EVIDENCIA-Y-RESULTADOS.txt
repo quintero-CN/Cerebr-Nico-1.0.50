@@ -1,0 +1,53 @@
+SESIÓN APORTADA 1796512270170
+16 mensajes, workspaceFiles=[], llamadasAHerramientas=false.
+Modelo seleccionado: cerebronico-pcerebro:0.8b, Ollama, temperatura 0.15.
+El modelo afirma "Creé" repetidamente sin eventos de ejecución. En respuestas
+sustituye la carpeta con espacios por C:\Cerebronico\test y confunde archivo
+vacío con un bloque de texto que contiene el nombre. Nada de esto prueba escritura.
+El log comienza con pc=false; más adelante pc=true sigue usando chat-ligero.
+Puente /api/health 200 sólo prueba respuesta de salud, no ejecución de archivos.
+
+LATENCIA
+Con pc=true: primer texto entre 8,476 y 29,332 s; turnos entre 21,006 y 62,702 s.
+Cola registrada: 0–1 ms. No se atribuye esa demora a la cola.
+Timeout de salud 1500 ms produce offline mientras el puente sigue respondiendo.
+No prueba descarga del modelo. Este paquete no declara resuelta esa medición
+ni la lentitud general de inferencia. La orden exacta corregida no usa inferencia.
+
+VALIDACIÓN LOCAL (no Windows, no puente real del usuario)
+20 suites específicas: salida 0. Build y TypeScript: salida 0.
+Regresión integrada perfilLocal1050: 10 casos nuevos. Se ejecuta la envoltura,
+el segmento real de despacho de server.ts y el ejecutor PCerebro real, con puente
+controlado. El doble del puente escribe un archivo físico de 0 bytes en una
+carpeta temporal y se verifica su lectura. No es una prueba de tu puente Windows.
+Se prueban carpeta inexistente, sobrescritura, contenido discrepante, cancelación,
+PC OFF, ausencia de raíz interna, espacios y respuesta del handler real de árbol.
+
+FALLO ENCONTRADO Y CORREGIDO DURANTE LA VALIDACIÓN
+superficieRutas detectó 43 guardas declaradas vs 45 menciones en el código.
+Había comprobaciones de autorización duplicadas en flatten y clear-all. Se quitó
+sólo la repetición: las primeras comprobaciones y el bloqueo global permanecen.
+El contrato queda idéntico; no se sube techo ni presupuesto ni se oculta la prueba.
+La última ejecución de superficieRutas tiene salida 0.
+
+SUITES EJECUTADAS
+accionesRapidas
+perfilLocal1050
+pcerebro1050
+pcerebroNativo
+pcerebroNativoIntegrado
+rutasAisladasDirectas
+raizDeObra
+raizUnicaPCerebro1050
+codeParser
+disciplinaChat
+sandboxContrato
+colaErrorL2
+esperaManual1050
+bajoConsumo
+puertosCableados
+hojaRutaPersistente1050
+pcerebroCerebro
+pcerebroEjecutor
+pcerebroSeleccionL2
+superficieRutas

@@ -1,0 +1,154 @@
+{
+  "HERRAMIENTAS": {
+    "fs_read": {
+      "description": "Leer archivo del PC",
+      "input": {
+        "path": "string"
+      },
+      "op": "_op_fs_read"
+    },
+    "fs_write": {
+      "description": "Escribir archivo de TEXTO en el PC (md, css, js, py, json, html). Para binarios —PDF, imágenes, ZIP, fuentes— USÁ fs_write_b64: acà el contenido se copia literal y un PDF escrito asì NO abre.",
+      "input": {
+        "path": "string",
+        "content": "string"
+      },
+      "op": "_op_fs_write"
+    },
+    "fs_write_b64": {
+      "description": "Escribir archivo BINARIO en el PC decodificando base64 (PDF, PNG, JPG, ZIP, WOFF2). data_b64 = el archivo entero en base64, sin saltos de línea. Devuelve los bytes reales written y, si es PDF, la cantidad de píginas leída del archivo.",
+      "input": {
+        "path": "string",
+        "data_b64": "string"
+      },
+      "op": "_op_fs_write_b64"
+    },
+    "fs_list": {
+      "description": "Listar directorio",
+      "input": {
+        "path": "string"
+      },
+      "op": "_op_fs_list"
+    },
+    "fs_delete": {
+      "description": "Eliminar UN archivo (no carpetas). No se destruye: se mueve a .cerebro-papelera/ del mismo directorio y la respuesta devuelve la ruta de la papelera, los bytes y recuperable:true.",
+      "input": {
+        "path": "string"
+      },
+      "op": "_op_fs_delete"
+    },
+    "fs_mkdir": {
+      "description": "Crear directorio",
+      "input": {
+        "path": "string"
+      },
+      "op": "_op_fs_mkdir"
+    },
+    "exec": {
+      "description": "Ejecutar comando permitido; cd navega dentro del proyecto y conserva la carpeta para exec de la sesión",
+      "input": {
+        "command": "string",
+        "cwd": "string",
+        "sessionId": "string"
+      },
+      "required": [
+        "command"
+      ],
+      "op": "_op_exec"
+    }
+  },
+  "TOOLS": [
+    {
+      "name": "fetch_url",
+      "description": "Obtiene el contenido de texto o HTML de una página web pública. El HTML se devuelve como texto legible (sin scripts ni estilos); JSON/texto va tal cual. Solo URLs http/https públicas — direcciones internas bloqueadas (guarda SSRF). No ejecuta scripts.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL completa a consultar"
+          },
+          "max_chars": {
+            "type": "number",
+            "description": "máximo de caracteres a devolver (por defecto 6000, tope 40000)"
+          },
+          "crudo": {
+            "type": "boolean",
+            "description": "true = devolver el HTML sin convertir a texto (por defecto false)"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "extraer_enlaces",
+      "description": "Descarga una página pública y lista sus enlaces <a href> (absolutos, deduplicados) para navegar de página en página. Complemento natural de fetch_url.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL completa de la página a explorar"
+          },
+          "max_enlaces": {
+            "type": "number",
+            "description": "máximo de enlaces a devolver (por defecto 60, tope 100)"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "buscar_web",
+      "description": "INVESTIGAR en internet: busca en la web (DuckDuckGo) y devuelve titulos, URLs y resumenes de los resultados. Requiere confirmar:true (accion de red bajo orden del usuario); sin confirmar responde REQUIERE_CONFIRMACION describiendo lo que haria. Sin clave; hosts publicos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "consulta": {
+            "type": "string",
+            "description": "que buscar en internet"
+          },
+          "max_resultados": {
+            "type": "number",
+            "description": "maximo de resultados (por defecto 8, tope 20)"
+          },
+          "confirmar": {
+            "type": "boolean",
+            "description": "true = el usuario YA autorizo esta busqueda de red (obligatorio para ejecutar)"
+          }
+        },
+        "required": [
+          "consulta"
+        ]
+      }
+    },
+    {
+      "name": "descargar_archivo",
+      "description": "DESCARGAR un recurso publico (http/https) y guardarlo en la carpeta contenida .mcp-descargas/ de la app (nombre saneado, sin salir de esa carpeta, tope 25 MB, guarda SSRF). Requiere confirmar:true (accion de red+disco bajo orden del usuario); sin confirmar responde REQUIERE_CONFIRMACION. Devuelve ruta, bytes y sha256.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL completa del recurso a descargar"
+          },
+          "nombre": {
+            "type": "string",
+            "description": "nombre de archivo deseado (opcional; se sanea a un basename seguro)"
+          },
+          "confirmar": {
+            "type": "boolean",
+            "description": "true = el usuario YA autorizo esta descarga (obligatorio para ejecutar)"
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ]
+}
