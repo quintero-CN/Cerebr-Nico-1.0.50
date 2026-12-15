@@ -3,7 +3,8 @@
 **Un entorno de desarrollo que vive en tu PC y trabaja con manos.**
 
 > CerebróNico no es un chat que sugiere código. Es un IDE con agente de IA que **lee y escribe archivos reales, ejecuta comandos reales y arranca servicios reales** en tu máquina — con permisos declarados por escrito y con evidencia de lo que hizo.
-
+> Vercio v1.0.49 https://cerebronico-v1-0-49.ai.studio/
+![version](https://cerebronico-v1-0-49.ai.studio/))
 ![version](https://img.shields.io/badge/version-1.0.50-blue)
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![node](https://img.shields.io/badge/node-%3E%3D22.12.0-brightgreen)
