@@ -37,7 +37,7 @@
 11. [Documentación](#11-documentación)
 12. [Licencia](#12-licencia)
 
----
+--- https://www.paypal.com/donate/?hosted_button_id=7VG4XZNH6VGYU
 
 ## 1. Qué es y qué no es
 
