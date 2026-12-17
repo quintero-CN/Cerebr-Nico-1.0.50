@@ -40,7 +40,7 @@
 12. [Licencia](#12-licencia)
 13. 
 
- https://www.paypal.com/donate/?hosted_button_id=7VG4XZNH6VGYU
+ Donaciones Tu aporte impulsa el desarrollo de herramientas libres, código abierto y nuevos proyectos. ¡Gracias por apoyar este trabajo!   https://www.paypal.com/donate/?hosted_button_id=7VG4XZNH6VGYU
 
 
 ## 1. Qué es y qué no es
