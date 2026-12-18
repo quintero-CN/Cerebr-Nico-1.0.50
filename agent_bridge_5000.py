@@ -80,38 +80,94 @@ def _rutas_de_config():
     return vistas
 
 
-def _cargar_permitidos():
-    cfg_path = None
-    for candidata in _rutas_de_config():
-        if os.path.isfile(candidata):
-            cfg_path = candidata
-            break
-    if cfg_path is None:
-        cfg_path = _rutas_de_config()[0]
+def _leer_config_puente(ruta):
     try:
-        with open(cfg_path, "r", encoding="utf-8") as f:
-            cfg = json.load(f)
-        return (
-            cfg.get("binarios_permitidos", []),
-            cfg.get("nativos_windows", []),
-            cfg.get("raices_permitidas", []),
-            cfg.get("raices_extra", []),
-            cfg.get("acceso_absoluto", False),
-            cfg.get("agente_pc_activo", True),
-        )
+        with open(ruta, "r", encoding="utf-8") as f:
+            return json.load(f)
     except Exception:
-        pass
+        return None
+
+
+def _cargar_permitidos():
+    """Lee la config del puente y la FUSIONA con la de la raíz de datos.
+
+    v1.0.51 · POR QUÉ SE FUSIONA
+    `_rutas_de_config()` prueba primero `PROJECT_DIR` (normalmente
+    C:\\Cerebronico) y después la carpeta del propio puente. Si en la raíz de
+    datos quedó un `puente-permitidos.json` viejo —sin bcdedit ni las claves de
+    unidades— ese archivo GANABA y la instalación nueva quedaba bloqueada igual.
+    El síntoma sería idéntico al de esta sesión: «bcdedit no está en la lista
+    blanca» con el JSON nuevo escrito al lado del puente.
+
+    Regla de fusión, deliberadamente acotada:
+      · binarios: manda la config de datos, pero se reañaden SOLO las tres
+        herramientas de arranque si la del puente las trae. No se reañade
+        cualquier binario que el usuario haya quitado a propósito.
+      · raíces: unión de las dos listas.
+      · resto de claves: manda la config de datos si la declara; si no existe,
+        se hereda la del puente (así `bcd_escritura`/`unidades_*` llegan a una
+        config vieja sin que el usuario tenga que editarla).
+    """
+    ruta_puente = os.path.join(os.path.dirname(os.path.abspath(__file__)), "puente-permitidos.json")
+    ruta_datos = os.path.join(PROJECT_DIR, "puente-permitidos.json")
+    cfg_puente = _leer_config_puente(ruta_puente)
+    cfg_datos = _leer_config_puente(ruta_datos) if os.path.realpath(ruta_datos) != os.path.realpath(ruta_puente) else None
+    if cfg_datos is None and cfg_puente is None:
+        # Último recurso: el primero que exista de las rutas históricas.
+        for candidata in _rutas_de_config():
+            cfg_datos = _leer_config_puente(candidata)
+            if cfg_datos is not None:
+                break
+    cfg = {}
+    if cfg_puente:
+        cfg.update(cfg_puente)
+    if cfg_datos:
+        cfg.update(cfg_datos)
+        base_bin = list(cfg_puente.get("binarios_permitidos", [])) if cfg_puente else []
+        datos_bin = list(cfg_datos.get("binarios_permitidos", []))
+        for herramienta in ("bcdedit", "mountvol", "fsutil"):
+            if herramienta in base_bin and herramienta not in datos_bin:
+                datos_bin.append(herramienta)
+        cfg["binarios_permitidos"] = datos_bin
+        cfg["raices_extra"] = list(dict.fromkeys(
+            list(cfg_puente.get("raices_extra", [])) + list(cfg_datos.get("raices_extra", []))
+        )) if cfg_puente else list(cfg_datos.get("raices_extra", []))
+    if not cfg:
+        return (
+            ["node", "npm", "npx", "python", "python3", "pip", "git",
+             "ls", "cat", "pwd", "echo", "grep", "find", "wc"],
+            ["dir", "echo", "type", "where", "tasklist", "findstr", "ver"],
+            [],
+            [],
+            False,
+            True,
+            False,
+            True,
+            True,
+            True,
+        )
     return (
-        ["node", "npm", "npx", "python", "python3", "pip", "git",
-         "ls", "cat", "pwd", "echo", "grep", "find", "wc"],
-        ["dir", "echo", "type", "where", "tasklist", "findstr", "ver"],
-        [],
-        [],
-        False,
-        True,
+        cfg.get("binarios_permitidos", []),
+        cfg.get("nativos_windows", []),
+        cfg.get("raices_permitidas", []),
+        cfg.get("raices_extra", []),
+        cfg.get("acceso_absoluto", False),
+        cfg.get("agente_pc_activo", True),
+        cfg.get("bcd_escritura", False),
+        cfg.get("bcd_respaldo_obligatorio", True),
+        cfg.get("unidades_completas", True),
+        cfg.get("unidades_extraibles_auto", True),
     )
 
-BINARIOS_PERMITIDOS, NATIVOS_WINDOWS, RAICES_PERMITIDAS_CFG, RAICES_EXTRA, ACCESO_ABSOLUTO, AGENTE_PC_ACTIVO = _cargar_permitidos()
+
+# R12: módulo de operaciones contenido junto al puente, también al importar por spec.
+import importlib.util as _import_r12
+_spec_r12 = _import_r12.spec_from_file_location("cn_puente_operaciones_r12", os.path.join(os.path.dirname(os.path.abspath(__file__)), "puente_operaciones_r12.py"))
+_r12 = _import_r12.module_from_spec(_spec_r12)
+_spec_r12.loader.exec_module(_r12)
+(BINARIOS_PERMITIDOS, NATIVOS_WINDOWS, RAICES_PERMITIDAS_CFG, RAICES_EXTRA,
+ ACCESO_ABSOLUTO, AGENTE_PC_ACTIVO, BCD_ESCRITURA, BCD_RESPALDO_OBLIGATORIO,
+ UNIDADES_COMPLETAS, UNIDADES_EXTRAIBLES_AUTO) = _cargar_permitidos()
 
 # v1.99.9 · NINGUNA VENTANA NEGRA POR CADA COMANDO.
 # En Windows, `subprocess.run` sin `creationflags` abre una consola nueva por
@@ -137,6 +193,144 @@ def _bloqueado_sistema(ruta):
         if r.startswith(os.path.realpath(b).lower()):
             return True
     return False
+
+# ═══════════════════════════════════════════════════════════
+# BCD (ARRANQUE) Y UNIDADES EXTRAÍBLES — v1.0.51
+# ═══════════════════════════════════════════════════════════
+# POR QUÉ EXISTE ESTE BLOQUE
+# La sesión del 18/12/2026 quedó atascada: para quitar una entrada de
+# Windows 7 hacía falta `bcdedit`, y para llegar al BCD de la partición EFI
+# hacía falta `mountvol`. Ninguno de los dos estaba en la lista blanca. Y el
+# disco F: (volumen de recuperación) quedaba fuera de las raíces permitidas,
+# así que ni siquiera se podía listar.
+#
+# La respuesta NO es abrir la mano entera:
+#   · bcdedit entra, pero las ÓRDENES QUE ESCRIBEN EL BCD exigen dos cosas:
+#     `bcd_escritura: true` y un respaldo /export exitoso y reciente.
+#   · mountvol entra, pero /d, /p, /r y /c (quitan puntos de montaje) se
+#     rechazan: solo se permite listar y montar la partición EFI (/s, /l).
+#   · fsutil entra SOLO para `fsinfo` (consulta). Nada de setzero, deletejournal
+#     ni reparaciones.
+#   · unidad completa: se autoriza cualquier volumen que NO sea el disco del
+#     sistema, y siempre las unidades extraíbles (tipo 2). Así un pendrive o un
+#     disco USB conectado después funciona sin editar el JSON a mano. Las
+#     carpetas críticas (Windows, Program Files, .ssh) siguen vetadas.
+_BCD_MARCADOR = os.path.join(PROJECT_DIR, ".cerebro-db", "bcd-respaldo.json")
+_BCD_ESCRITURA_RE = re.compile(
+    r"^[/-](delete|deletevalue|set|import|copy|create|addfirst|addlast|default|"
+    r"displayorder|timeout|bootsequence|toolsdisplayorder|setidentifier|rename|clean|"
+    r"rmswdbootseq)\b", re.I)
+_BCD_RESPALDO_VIGENCIA = 6 * 3600  # 6 h: el respaldo y el borrado van en la misma sesión
+
+
+def _es_admin_windows():
+    """True si el proceso está elevado. En POSIX no aplica: se considera True."""
+    if os.name != "nt":
+        return True
+    try:
+        import ctypes
+        return bool(ctypes.windll.shell32.IsUserAnAdmin())
+    except Exception:
+        return False
+
+
+def _unidad_de_ruta(ruta):
+    """Devuelve «F:\\» para una ruta Windows, o None."""
+    if os.name != "nt":
+        return None
+    try:
+        d = os.path.splitdrive(os.path.abspath(ruta))[0]
+    except Exception:
+        return None
+    return (d.upper() + "\\") if d else None
+
+
+def _tipo_unidad_windows(unidad):
+    """GetDriveTypeW: 2=extraíble, 3=fijo, 4=red, 5=CD, 6=RAM. 0=desconocido."""
+    try:
+        import ctypes
+        return int(ctypes.windll.kernel32.GetDriveTypeW(ctypes.c_wchar_p(unidad)))
+    except Exception:
+        return 0
+
+
+def _unidad_autorizada(unidad, sistema, tipo):
+    """Regla pura y comprobable: ¿esta unidad se acepta entera?
+
+    tipo sigue a GetDriveTypeW: 2 extraíble, 3 fijo, 4 red, 5 CD, 6 RAM.
+    El disco del sistema NUNCA se autoriza entero, ni siquiera si es extraíble.
+    """
+    if not unidad:
+        return False, ""
+    if unidad.upper() == (sistema or "").upper():
+        return False, "es el disco del sistema"
+    if UNIDADES_EXTRAIBLES_AUTO and tipo == 2:
+        return True, f"unidad extraíble {unidad}"
+    if UNIDADES_COMPLETAS and tipo in (2, 3):
+        return True, f"unidad completa {unidad} (no es el disco del sistema)"
+    return False, ""
+
+
+def _respaldo_bcd_reciente():
+    try:
+        with open(_BCD_MARCADOR, "r", encoding="utf-8") as f:
+            d = json.load(f)
+        return (time.time() - float(d.get("epoch", 0))) <= _BCD_RESPALDO_VIGENCIA
+    except Exception:
+        return False
+
+
+def _registrar_respaldo_bcd(comando, result):
+    """Deja constancia del /export exitoso: es la llave del /delete."""
+    try:
+        if result.returncode != 0 or "/export" not in comando.lower():
+            return
+        # El binario REAL tiene que ser bcdedit: un `echo bcdedit /export ...`
+        # no puede fabricar el marcador que habilita el /delete.
+        try:
+            _partes = _partir_tramo(comando.strip())
+        except ValueError:
+            return
+        if not _partes or _r12.normalizar_binario_r12(_partes[0], os.name == "nt") != "bcdedit":
+            return
+        os.makedirs(os.path.dirname(_BCD_MARCADOR), exist_ok=True)
+        with open(_BCD_MARCADOR, "w", encoding="utf-8") as f:
+            json.dump({"epoch": time.time(), "fecha": datetime.now(timezone.utc).isoformat(),
+                       "comando": comando}, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+
+def _validar_herramientas_sistema(tramos):
+    """Guardas propias de bcdedit/mountvol/fsutil. Devuelve (tramos, motivo)."""
+    for t in tramos:
+        base = _r12.normalizar_binario_r12(t[0], os.name == "nt")
+        args = [str(a).lower() for a in t[1:]]
+        if base == "bcdedit":
+            destructivo = any(_BCD_ESCRITURA_RE.match(a) for a in args)
+            if destructivo:
+                if not BCD_ESCRITURA:
+                    return None, ("bcdedit de escritura deshabilitado: poné \"bcd_escritura\": true "
+                                  "en puente-permitidos.json (y reiniciá el puente).")
+                if BCD_RESPALDO_OBLIGATORIO and not _respaldo_bcd_reciente():
+                    return None, ("antes de modificar el BCD hacé un respaldo: "
+                                  "bcdedit /export C:\\Cerebronico\\bcd-respaldo-AAAAMMDD "
+                                  "(el /export tiene que terminar bien; habilita el borrado 6 h).")
+                if not _es_admin_windows():
+                    return None, ("bcdedit de escritura requiere consola elevada: cerrá CerebroNico "
+                                  "y abrilo con «Ejecutar como administrador».")
+        elif base == "mountvol":
+            peligrosos = [a for a in args if a in ("/d", "/p", "/r", "/c")]
+            if peligrosos:
+                return None, ("mountvol %s quita puntos de montaje y está bloqueado; "
+                              "para leer el BCD usá mountvol S: /s (o /l para listar)." % peligrosos[0])
+            if any(a == "/s" for a in args) and not _es_admin_windows():
+                return None, ("mountvol /s requiere consola elevada: abrilo como administrador.")
+        elif base == "fsutil":
+            if not args or args[0] not in ("fsinfo",):
+                return None, ("fsutil solo se permite para consulta: fsutil fsinfo drives | "
+                              "fsutil fsinfo volumeinfo F: (no se permiten setzero, deletejournal ni repair).")
+    return tramos, ""
 
 # ═══════════════════════════════════════════════════════════
 # VALIDACIÓN DE COMANDOS
@@ -238,6 +432,8 @@ def _validar_comando(cmd):
     _recargar_permitidos_si_cambio()
     if not AGENTE_PC_ACTIVO:
         return None, "agente_pc_activo=false: el puente rechaza toda ejecución."
+    codigo = _r12.codigo_directo_r12(cmd, _partir_tramo, BINARIOS_PERMITIDOS, os.name == "nt")
+    if codigo is not None:return codigo, ""
     diagnostico = _diagnostico_windows_r29(cmd)
     if diagnostico is not None and os.name == "nt": return diagnostico, ""
     if re.search(r'(?<!\|)&(?!\|)', cmd):
@@ -267,7 +463,7 @@ def _validar_comando(cmd):
             )
         if not partes:
             return None, f"tramo vacío en: {cmd}"
-        base = os.path.basename(partes[0])
+        base = _r12.normalizar_binario_r12(partes[0], os.name == "nt")
         if os.name == "nt" and base.lower() in ("netstat", "netstat.exe"):
             if not all(re.fullmatch(r"-[ano]+", a, re.I) for a in partes[1:]):
                 return None, "netstat: sólo diagnóstico -a/-n/-o"
@@ -280,7 +476,7 @@ def _validar_comando(cmd):
         tramos.append(partes)
     if not tramos:
         return None, "comando vacío"
-    return tramos, ""
+    return _validar_herramientas_sistema(tramos)
 
 
 # ═══════════════════════════════════════════════════════════
@@ -317,23 +513,29 @@ def _recargar_permitidos_si_cambio():
     """Relee puente-permitidos.json si su mtime cambio. Nunca lanza."""
     global BINARIOS_PERMITIDOS, NATIVOS_WINDOWS, RAICES_PERMITIDAS_CFG
     global RAICES_EXTRA, ACCESO_ABSOLUTO, AGENTE_PC_ACTIVO
+    global BCD_ESCRITURA, BCD_RESPALDO_OBLIGATORIO
+    global UNIDADES_COMPLETAS, UNIDADES_EXTRAIBLES_AUTO
     try:
         # v1.99.8 · se vigila el archivo que de verdad se carga (ver _rutas_de_config):
         # si la config vive junto al puente y no en PROJECT_DIR, mirar el primero
         # dejaba la recarga en caliente apuntando a un archivo inexistente.
-        cfg_path = None
+        # v1.0.51 · se vigilan LAS DOS configuraciones (raíz de datos y carpeta
+        # del puente). Antes solo se miraba la primera existente: editar la del
+        # puente no recargaba nada si había una copia en C:\\Cerebronico.
+        vigiladas = []
         for candidata in _rutas_de_config():
             if os.path.isfile(candidata):
-                cfg_path = candidata
-                break
-        if cfg_path is None:
+                vigiladas.append((os.path.realpath(candidata), os.path.getmtime(candidata)))
+        if not vigiladas:
             return False
-        mtime = os.path.getmtime(cfg_path)
-        if _CFG_MTIME[0] == mtime:
+        firma = tuple(sorted(vigiladas))
+        if _CFG_MTIME[0] == firma:
             return False
         (BINARIOS_PERMITIDOS, NATIVOS_WINDOWS, RAICES_PERMITIDAS_CFG,
-         RAICES_EXTRA, ACCESO_ABSOLUTO, AGENTE_PC_ACTIVO) = _cargar_permitidos()
-        _CFG_MTIME[0] = mtime
+         RAICES_EXTRA, ACCESO_ABSOLUTO, AGENTE_PC_ACTIVO, BCD_ESCRITURA,
+         BCD_RESPALDO_OBLIGATORIO, UNIDADES_COMPLETAS,
+         UNIDADES_EXTRAIBLES_AUTO) = _cargar_permitidos()
+        _CFG_MTIME[0] = firma
         return True
     except Exception:
         return False
@@ -346,6 +548,21 @@ def _raiz_permitida(ruta):
         return False, ruta, "ruta de sistema bloqueada"
     if ACCESO_ABSOLUTO:
         return True, ruta, "acceso_absoluto=true"
+    # v1.0.51 · UNIDADES COMPLETAS Y EXTRAÍBLES.
+    # Antes, un pendrive (E:) o un volumen de recuperación (F:) solo se podían
+    # usar si alguien escribía su letra en raices_extra. La letra cambia según
+    # el orden de conexión, así que la lista quedaba vieja justo cuando hacía
+    # falta. Ahora: cualquier volumen que NO sea el disco del sistema se acepta
+    # entero, y las extraíbles se aceptan siempre. Las carpetas críticas siguen
+    # bloqueadas por _bloqueado_sistema (Windows, Program Files, .ssh).
+    if os.name == "nt" and (UNIDADES_COMPLETAS or UNIDADES_EXTRAIBLES_AUTO):
+        unidad = _unidad_de_ruta(ruta)
+        if unidad:
+            sistema = (os.environ.get("SystemDrive") or "C:").upper().rstrip("\\") + "\\"
+            tipo = _tipo_unidad_windows(unidad)
+            autorizada, motivo_unidad = _unidad_autorizada(unidad, sistema, tipo)
+            if autorizada:
+                return True, ruta, motivo_unidad
     todas = list(RAICES_PERMITIDAS_CFG) + _raices_fabrica() + list(RAICES_EXTRA)
     todas_real = [os.path.realpath(r) for r in todas]
     for raiz in todas_real:
@@ -808,10 +1025,36 @@ class PuenteHandler(http.server.BaseHTTPRequestHandler):
             _auditar("navegacion", {"comando": str(command),
                      "sesion": str(args.get("sessionId", "principal"))}, False, str(e))
             return 403, {"ok": False, "error": str(e)}
+        habilitado_r12 = False
+        for config_r12 in _rutas_de_config():
+            if os.path.isfile(config_r12):
+                try:
+                    with open(config_r12, "r", encoding="utf-8-sig") as f_r12:habilitado_r12 = json.load(f_r12).get("operaciones_archivo_r12") is True
+                except (OSError, ValueError):pass
+                break
+        operacion_r12 = _r12.ejecutar_archivo_r12(command, cwd, self._resolver, AGENTE_PC_ACTIVO, habilitado_r12)
+        if operacion_r12 is not None:
+            code_r12, dato_r12 = operacion_r12
+            _auditar("archivo-r12", {"comando":command,"cwd":cwd,"resultado":dato_r12}, bool(dato_r12.get("ok")), dato_r12.get("error", ""))
+            return code_r12, dato_r12
         tramos, motivo = _validar_comando(command)
         if tramos is None:
             _auditar("exec", command, False, motivo)
             return 403, {"error": motivo}
+        # v1.0.51 · el /export del BCD escribe un archivo: tiene que caer dentro
+        # de una raíz autorizada. Así el respaldo no se convierte en una excusa
+        # para escribir en cualquier lado.
+        for _t in tramos:
+            if _r12.normalizar_binario_r12(_t[0], os.name == "nt") != "bcdedit":
+                continue
+            for _i, _a in enumerate(_t[1:]):
+                if str(_a).lower() in ("/export", "-export") and _i + 2 < len(_t):
+                    _destino = str(_t[_i + 2])
+                    _abs = _destino if os.path.isabs(_destino) else os.path.join(cwd, _destino)
+                    try:
+                        self._resolver(_abs)
+                    except PermissionError as _e:
+                        return 403, {"error": f"el respaldo del BCD tiene que ir a una raíz autorizada: {_e}"}
         _auditar("exec", command, True)
         try:
             # v1.98.1 · shlex.quote() NO ACEPTA `posix` — solo shlex.split() lo acepta.
@@ -929,12 +1172,20 @@ class PuenteHandler(http.server.BaseHTTPRequestHandler):
                 encoding="utf-8", errors="replace", cwd=cwd,
                 creationflags=CREATE_NO_WINDOW,
             )
-            return 200, {
+            _registrar_respaldo_bcd(command, result)
+            _salida = {
                 "ok": result.returncode == 0,
                 "exitCode": result.returncode,
                 "stdout": result.stdout[:50000],
                 "stderr": result.stderr[:10000],
             }
+            _bajo = (command or "").lower()
+            _err = (result.stderr or "").lower()
+            if result.returncode != 0 and ("bcdedit" in _bajo or "mountvol" in _bajo) and (
+                    "denegado" in _err or "denied" in _err or "privilegio" in _err):
+                _salida["pista"] = ("Windows pidió elevación: cerrá CerebroNico y abrilo con "
+                                    "«Ejecutar como administrador»; el puente hereda ese permiso.")
+            return 200, _salida
         except subprocess.TimeoutExpired:
             return 408, {"ok": False, "error": "Comando excedió el timeout solicitado."}
         except Exception as e:

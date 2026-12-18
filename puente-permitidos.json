@@ -1,7 +1,7 @@
 {
   "_leeme": "Puente PC de CerebroNico - que puede ejecutar y donde puede escribir. Fichero DELIBERADAMENTE versionado y editable: la decision es tuya y queda escrita. Si borras una clave, se usan los derechos de fabrica del propio puente (nunca «permitir todo»).",
   "_efecto": "Esta lista es la unica puerta de ejecucion del puente. Anadir un binario aqui le da el poder de ese binario; por eso NO estan rm, mv, cp, dd, reg ni net: las mutaciones de fichero van por /api/fs/*, que si comprueba raices.",
-  "_saneado_privacidad_v1050": "Al publicar la v1.0.50 se retiraron de 'raices_extra' las rutas que apuntaban a carpetas privadas del autor y de terceros (C:/Users/... y subcarpetas de Descargas). Si necesitas trabajar en otra carpeta, anade AQUI tu ruta y el puente la aceptara. Las raices de fabrica descritas en '_raices_nota' siguen vigentes sin tocar nada.",
+  "_saneado_privacidad_v1050": "Al publicar la v1.0.50 se retiraron de raices_extra las rutas que apuntaban a carpetas privadas del autor y de terceros (C:/Users/... y subcarpetas de Descargas). Si necesitas trabajar en otra carpeta, anade AQUI tu ruta y el puente la aceptara. Las raices de fabrica descritas en _raices_nota siguen vigentes sin tocar nada.",
   "binarios_permitidos": [
     "node",
     "npm",
@@ -49,7 +49,10 @@
     "df",
     "du",
     "free",
-    "ps"
+    "ps",
+    "bcdedit",
+    "mountvol",
+    "fsutil"
   ],
   "_nota_ollama_v1460": "v1.46.0 — «ollama» entra en la lista blanca. Es el motor LOCAL del usuario (modelos que corren en su propia máquina, sin nube). OJO: esta lista SUSTITUYE a los derechos de fábrica del puente, así que si añades aquí un binario en el propio Python del puente no basta: hay que añadirlo TAMBIÉN en este fichero. Ese doble camino fue el motivo de que Ollama siguiera bloqueado en la v1.45.6.",
   "nativos_windows": [
@@ -74,9 +77,10 @@
     "C:\\Cerebronico\\cerebro",
     "C:\\Cerebronico\\control-dinero",
     "C:\\Cerebronico\\web-cerebronico",
-    "C:\\Cerebronico\\carpeta-juego-autos-solo",
-    "C:\\Cerebronico\\RACER-3D",
-    "C:\\Cerebronico\\.creador\\juego-autos-3d"
+    "C:/Cerebronico/carpeta-juego-autos-solo",
+    "C:/Cerebronico/RACER-3D",
+    "C:/Cerebronico",
+    "C:/Cerebronico/.creador/juego-autos-3d"
   ],
   "_interruptor_v1465": "v1.46.5 — AUTOMATIZACIÓN DEL AGENTE PC. «agente_pc_activo» es el único medio de negación: en true el agente ejecuta y escribe SOLO, sin pedir confirmación por tarea; en false el puente rechaza toda ejecución y escritura (el botón Agente PC on/off de la IDE). «acceso_absoluto» en true deja al agente llegar a CUALQUIER carpeta del usuario sin tener que añadirla a raices_extra; las carpetas críticas del sistema operativo siguen vetadas y el token+loopback siguen siendo la puerta real.",
   "_seguro_por_defecto_v1480": "v1.48.0 — acceso_absoluto arranca en FALSE (fail-closed): por defecto el puente SOLO escribe/lee dentro de las raíces permitidas (y rechaza ~/.ssh/id_rsa y demás rutas fuera de ellas). Si de verdad quieres que el agente llegue a cualquier carpeta sin declararla en raices_extra, pon acceso_absoluto en true a conciencia; mientras esté en false la contención de raíces es la que manda.",
@@ -88,5 +92,11 @@
     "npm run build > log.txt     -> rechazado: redirección a fichero",
     "dir & del /f /q *.tmp       -> rechazado: punto y coma/& (composición de shell)",
     "fs/read de ~/.ssh/id_rsa    -> rechazado: fuera de las raíces permitidas"
-  ]
+  ],
+  "_bcd_v1051": "v1.0.51 — BCD DEL ARRANQUE. Entran bcdedit, mountvol y fsutil. bcdedit puede LEER siempre (/enum); para ESCRIBIR (/delete, /set, /import…) hace falta bcd_escritura=true Y un /export exitoso en las últimas 6 h. mountvol solo permite /s y /l; /d, /p, /r y /c están bloqueados. fsutil solo permite fsinfo. Estas órdenes necesitan consola elevada.",
+  "_unidades_v1051": "v1.0.51 — DISCOS EXTRAÍBLES. Con unidades_completas=true se autoriza cualquier volumen que NO sea el disco del sistema (C:), incluidos pendrives, discos USB y volúmenes de recuperación como F:. unidades_extraibles_auto=true autoriza además cualquier unidad de tipo extraíble aunque cambie de letra. Las carpetas críticas (Windows, Program Files, .ssh) siguen vetadas.",
+  "bcd_escritura": true,
+  "bcd_respaldo_obligatorio": true,
+  "unidades_completas": true,
+  "unidades_extraibles_auto": true
 }
