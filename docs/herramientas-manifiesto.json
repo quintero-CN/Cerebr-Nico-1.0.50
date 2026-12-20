@@ -1,0 +1,836 @@
+{
+  "patch": "R22",
+  "generada": "2026-12-19T03:09:40.702Z",
+  "herramientas": [
+    {
+      "nombre": "motor_estado",
+      "descripcion": "Qué puede hacer este entorno HOY: ffmpeg y sus filtros, voces SAPI, Gemini TTS, disco. Pedilo antes de prometer un render.",
+      "entrada": {
+        "tipo": "object",
+        "properties": {
+          "ping": {
+            "tipo": "boolean",
+            "description": "probar también el endpoint /api/tts/gemini (lento 2 s)"
+          }
+        }
+      },
+      "ejemplo": {}
+    },
+    {
+      "nombre": "video_guion_validar",
+      "descripcion": "Lee un guion del formato R21 (TITULO/PERSONAJE/ESCENA) y devuelve errores con línea, duración estimada, reparto de voces y presupuesto de trabajo. No crea nada.",
+      "entrada": {
+        "tipo": "object",
+        "properties": {
+          "guion": {
+            "tipo": "string",
+            "description": "el texto del guion"
+          },
+          "archivo": {
+            "tipo": "string",
+            "description": "o la ruta del .txt"
+          }
+        }
+      },
+      "ejemplo": {
+        "guion": "# TITULO: Demo\n# PERSONAJE: narrador | Narrador | sapi:Microsoft Sabina Desktop\n# ESCENA: mesa con harina\nnarrador: Hola."
+      }
+    },
+    {
+      "nombre": "video_pista_crear",
+      "descripcion": "De un guion a una PISTA guardada (plan de clips y tiempos, audio ESTIMADO). No sintetiza ni renderiza: planificar cuesta milisegundos y se puede iterar.",
+      "entrada": {
+        "tipo": "object",
+        "properties": {
+          "guion": {
+            "tipo": "string"
+          },
+          "archivo": {
+            "tipo": "string"
+          },
+          "opciones": {
+            "tipo": "object",
+            "properties": {
+              "fps": {
+                "tipo": "number",
+                "minimo": 1,
+                "maximo": 120,
+                "description": "default 30"
+              },
+              "ancho": {
+                "tipo": "number"
+              },
+              "alto": {
+                "tipo": "number"
+              },
+              "musica": {
+                "tipo": "string",
+                "description": "ruta de música de fondo (loop)"
+              },
+              "segundos_mudos": {
+                "tipo": "number",
+                "description": "duración default de escena muda (3)"
+              }
+            }
+          }
+        }
+      },
+      "ejemplo": {
+        "guion": "# TITULO: Demo\n# ESCENA: algo\nnarrador: hola."
+      }
+    },
+    {
+      "nombre": "video_pista_ver",
+      "descripcion": "Cómo está una pista guardada: vista de líneas por clip, duraciones, historial de ediciones y renders previos. `completo:true` devuelve el JSON de la pista.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "tipo": "string"
+          },
+          "completo": {
+            "tipo": "boolean"
+          }
+        }
+      },
+      "ejemplo": {
+        "id": "p-20251219-101500-ab12"
+      }
+    },
+    {
+      "nombre": "video_pista_listar",
+      "descripcion": "Todas las pistas guardadas en el workspace, con estado.",
+      "entrada": {
+        "tipo": "object"
+      },
+      "ejemplo": {}
+    },
+    {
+      "nombre": "video_pista_ajustar",
+      "descripcion": "Edita una pista con OPERACIONES nombradas (mover_clip, quitar_clip, reordenar, insertar_escena, recortar_silencio, cambiar_movimiento, cambiar_fuente, poner_pausa, reemplazar_linea, extender_escena, snap_a_marcas, fijar_fps). Devuelve la pista nueva; la anterior queda en el historial.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "id",
+          "operaciones"
+        ],
+        "properties": {
+          "id": {
+            "tipo": "string"
+          },
+          "operaciones": {
+            "tipo": "array",
+            "items": {
+              "tipo": "object",
+              "required": [
+                "tipo"
+              ],
+              "properties": {
+                "tipo": {
+                  "tipo": "string",
+                  "enum": [
+                    "quitar_clip",
+                    "mover_clip",
+                    "reordenar",
+                    "insertar_escena",
+                    "recortar_silencio",
+                    "cambiar_movimiento",
+                    "cambiar_fuente",
+                    "poner_pausa",
+                    "reemplazar_linea",
+                    "extender_escena",
+                    "snap_a_marcas",
+                    "fijar_fps"
+                  ]
+                }
+              }
+            },
+            "description": "ver docs: cada tipo pide sus propios campos (clip, a, fuente, segundos...)"
+          }
+        }
+      },
+      "ejemplo": {
+        "id": "p-...",
+        "operaciones": [
+          {
+            "tipo": "cambiar_movimiento",
+            "clip": "clip-2",
+            "movimiento": true
+          }
+        ]
+      }
+    },
+    {
+      "nombre": "video_pista_borrar",
+      "descripcion": "Borra una pista guardada. destructivo: pide confirmar:'si'. Con borrar_trabajo también la carpeta de materiales.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "id",
+          "confirmar"
+        ],
+        "properties": {
+          "id": {
+            "tipo": "string"
+          },
+          "confirmar": {
+            "tipo": "string",
+            "enum": [
+              "si"
+            ]
+          },
+          "borrar_trabajo": {
+            "tipo": "boolean"
+          }
+        }
+      },
+      "ejemplo": {
+        "id": "p-...",
+        "confirmar": "si"
+      }
+    },
+    {
+      "nombre": "audio_marcas",
+      "descripcion": "Los instantes que importan de un audio: cortes de frase (silencios reales) o grilla de golpes por BPM. Salida: lista de marcas + resumen, para snap_a_marcas o para cortar en ideas.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "modo": {
+            "tipo": "string",
+            "enum": [
+              "frase",
+              "silencios",
+              "golpes",
+              "todas"
+            ],
+            "description": "default frase"
+          },
+          "bpm": {
+            "tipo": "number",
+            "minimo": 30,
+            "maximo": 240,
+            "description": "para golpes (grilla declarada, no detectada)"
+          },
+          "min_pausa": {
+            "tipo": "number",
+            "minimo": 0.05,
+            "maximo": 5,
+            "description": "umbral de pausa que corta frase, default 0.25 s"
+          },
+          "cada": {
+            "tipo": "number",
+            "minimo": 1,
+            "maximo": 16,
+            "description": "un corte cada N negras (golpes)"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "musica.mp3",
+        "modo": "golpes",
+        "bpm": 120
+      }
+    },
+    {
+      "nombre": "audio_medir",
+      "descripcion": "Mide un archivo de audio o video: duración, LUFS integrado, true peak, rango, pico y veredicto contra objetivo de plataforma. Todo medido, nada declarado.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "objetivo_lufs": {
+            "tipo": "number",
+            "minimo": -30,
+            "maximo": 0,
+            "description": "default -14 (YouTube); podcast -16"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "salidas/pan.mp4"
+      }
+    },
+    {
+      "nombre": "audio_procesar",
+      "descripcion": "Aplica una cadena de efectos de audio a un archivo: filtra, ecualiza, comprime, cambia tono (sin tocar la duración) o velocidad (declarando el cambio). Devuelve el archivo nuevo medido antes/después.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "salida": {
+            "tipo": "string",
+            "description": "default: mismo nombre + .fx.wav bajo ./salidas/"
+          },
+          "fx": {
+            "tipo": "object",
+            "description": "cadena: altaPasada, bajaPasada, ecualizacion[], compresor{umbralDb,ratio}, puerta{umbralDb}, eco{retardosMs[]}, reverberacion 0..1, tono ±12 semitonos, velocidad 0.5..4, gananciaDb, radio, normalizacion{iLufs}, fundidoEntrada, fundidoSalida"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "voz.wav",
+        "fx": {
+          "altaPasada": 90,
+          "compresor": {
+            "umbralDb": -18,
+            "ratio": 4
+          },
+          "normalizacion": {
+            "iLufs": -16
+          }
+        }
+      }
+    },
+    {
+      "nombre": "audio_extraer",
+      "descripcion": "Saca el audio de un video (wav para medir/editar, mp3 para entregar).",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "video"
+        ],
+        "properties": {
+          "video": {
+            "tipo": "string"
+          },
+          "salida": {
+            "tipo": "string"
+          },
+          "formato": {
+            "tipo": "string",
+            "enum": [
+              "wav",
+              "mp3"
+            ],
+            "description": "default wav"
+          }
+        }
+      },
+      "ejemplo": {
+        "video": "salidas/pan.mp4"
+      }
+    },
+    {
+      "nombre": "voz_sintetizar",
+      "descripcion": "Sintetiza UN texto con UNA voz y devuelve el wav con duración MEDIDA. SAPI (Windows, gratis, offline) o Gemini (necesita CerebroNico arriba y GEMINI_API_KEY).",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "texto"
+        ],
+        "properties": {
+          "texto": {
+            "tipo": "string"
+          },
+          "motor": {
+            "tipo": "string",
+            "enum": [
+              "sapi",
+              "gemini"
+            ],
+            "description": "default sapi en Windows, gemini si hay clave"
+          },
+          "voz": {
+            "tipo": "string",
+            "description": "nombre SAPI o id Gemini (Kore, Puck…)"
+          },
+          "velocidad": {
+            "tipo": "number",
+            "minimo": -10,
+            "maximo": 10
+          },
+          "tono": {
+            "tipo": "number",
+            "minimo": -50,
+            "maximo": 50
+          },
+          "salida": {
+            "tipo": "string"
+          }
+        }
+      },
+      "ejemplo": {
+        "texto": "Buenas noches.",
+        "voz": "Microsoft Sabina Desktop"
+      }
+    },
+    {
+      "nombre": "voces_listar",
+      "descripcion": "Las voces de Windows (SAPI) realmente instaladas. En no-Windows dice qué usar.",
+      "entrada": {
+        "tipo": "object"
+      },
+      "ejemplo": {}
+    },
+    {
+      "nombre": "imagen_obtener",
+      "descripcion": "Consigue una imagen para una escena: la genera (pollinations, sin clave, con seed estable) o copia/toma un archivo tuyo, y la VALIDA como imagen legible. Cachea: la misma escena no se paga dos veces.",
+      "entrada": {
+        "tipo": "object",
+        "required": [],
+        "properties": {
+          "prompt": {
+            "tipo": "string",
+            "description": "para generar"
+          },
+          "archivo": {
+            "tipo": "string",
+            "description": "o para usar un archivo propio"
+          },
+          "salida": {
+            "tipo": "string",
+            "description": "default ./salidas/imagenes/<nombre o hash>.png"
+          },
+          "ancho": {
+            "tipo": "number",
+            "minimo": 128,
+            "maximo": 4096
+          },
+          "alto": {
+            "tipo": "number",
+            "minimo": 128,
+            "maximo": 4096
+          },
+          "seed": {
+            "tipo": "number",
+            "description": "misma seed → misma imagen al reintentar"
+          }
+        }
+      },
+      "ejemplo": {
+        "prompt": "mesa de madera con harina, luz de tarde",
+        "ancho": 1920,
+        "alto": 1080,
+        "seed": 42
+      }
+    },
+    {
+      "nombre": "video_render",
+      "descripcion": "Renderiza una pista guardada a MP4 VERIFICADO: baja/valda imágenes, sintetiza lo que falte (voz_automatica), reajusta la pista al audio medido, aplica transiciones pagadas con silencio, sfx, música con ducking, efectos y subtítulos; al final ffprobe manda: verificado o HAY FALLAS, nunca 'parece que anda'. Caché idempotente: misma pista + mismas opciones no vuelve a gastar CPU.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "pista_id"
+        ],
+        "properties": {
+          "pista_id": {
+            "tipo": "string"
+          },
+          "salida": {
+            "tipo": "string",
+            "description": "default ./salidas/video-<id>.mp4"
+          },
+          "calidad": {
+            "tipo": "string",
+            "enum": [
+              "final",
+              "proxy"
+            ],
+            "description": "proxy = 854x480 crf28, para iterar"
+          },
+          "formato": {
+            "tipo": "string",
+            "enum": [
+              "youtube",
+              "youtube-720",
+              "short",
+              "cuadrado",
+              "vertical-hd"
+            ],
+            "description": "reencuadra al formato del destino (crop centro)"
+          },
+          "voz_automatica": {
+            "tipo": "boolean",
+            "description": "default true: sintetiza las líneas que no tengan wav"
+          },
+          "motor_voz": {
+            "tipo": "string",
+            "enum": [
+              "sapi",
+              "gemini"
+            ]
+          },
+          "audio_dir": {
+            "tipo": "string",
+            "description": "carpeta con wavs por clave de línea (e01-l01.wav)"
+          },
+          "transicion": {
+            "tipo": "object",
+            "properties": {
+              "nombre": {
+                "tipo": "string"
+              },
+              "duracion": {
+                "tipo": "number",
+                "minimo": 0.03,
+                "maximo": 3
+              },
+              "modo": {
+                "tipo": "string",
+                "enum": [
+                  "auto",
+                  "estricto"
+                ]
+              },
+              "fronteras": {
+                "tipo": "array"
+              }
+            }
+          },
+          "musica": {
+            "tipo": "object",
+            "properties": {
+              "archivo": {
+                "tipo": "string"
+              },
+              "volumen": {
+                "tipo": "number",
+                "minimo": 0,
+                "maximo": 1
+              },
+              "ducking": {
+                "tipo": "object"
+              }
+            }
+          },
+          "sfx": {
+            "tipo": "array",
+            "items": {
+              "tipo": "object",
+              "required": [
+                "archivo",
+                "desde"
+              ],
+              "properties": {
+                "archivo": {
+                  "tipo": "string"
+                },
+                "desde": {
+                  "tipo": "number"
+                },
+                "gananciaDb": {
+                  "tipo": "number"
+                }
+              }
+            }
+          },
+          "efectos": {
+            "tipo": "object",
+            "description": "fundidoEntrada/fundidoSalida, brillo/contraste/saturacion/gamma, vineta, recuadro{grosor,color}, marcaDeAgua{archivo|texto,fuente,posicion,opacidad,tamano}"
+          },
+          "subtitulos": {
+            "tipo": "object",
+            "properties": {
+              "modo": {
+                "tipo": "string",
+                "enum": [
+                  "quemar",
+                  "mux",
+                  "no"
+                ]
+              },
+              "estilo": {
+                "tipo": "object",
+                "description": "{tamano,color,fuente,contorno,margenVertical,alineacion} → quema con ASS"
+              }
+            }
+          },
+          "sin_movimiento": {
+            "tipo": "boolean"
+          },
+          "forzar": {
+            "tipo": "boolean",
+            "description": "ignora el caché"
+          }
+        }
+      },
+      "ejemplo": {
+        "pista_id": "p-…",
+        "calidad": "proxy",
+        "transicion": {
+          "nombre": "fade",
+          "duracion": 0.4
+        }
+      }
+    },
+    {
+      "nombre": "video_verificar",
+      "descripcion": "Mide un MP4 (o compara contra una pista guardada) con ffprobe: duración, cuadro, fps, pistas, y —si se pasó la pista— veredicto ±1,5 frames. Verde leído, no declarado.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "pista_id": {
+            "tipo": "string",
+            "description": "contra qué pista se verifica (si no, chequeo estructural)"
+          },
+          "medir_audio": {
+            "tipo": "boolean",
+            "description": "agrega loudness/veredicto (ebur128, lento)"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "salidas/video-p-….mp4",
+        "pista_id": "p-…"
+      }
+    },
+    {
+      "nombre": "video_preview",
+      "descripcion": "Artefactos para MIRAR sin reproducir: hoja de contacto (un frame por clip) y onda de audio PNG. Con pista_id usa los cortes reales; sin ella, 8 tiempos parejos.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "pista_id": {
+            "tipo": "string"
+          },
+          "t": {
+            "tipo": "array",
+            "items": {
+              "tipo": "number"
+            },
+            "description": "instantes propios (opcional)"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "salidas/video-p-….mp4"
+      }
+    },
+    {
+      "nombre": "video_adaptar",
+      "descripcion": "Reencuadra un video terminado al formato de otra plataforma (16:9 → 9:16 para reels, 1:1 para feed, etc.). Modos: recortar al centro, barras, o la misma imagen desenfocada de fondo. Verifica resolución y duración después.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo",
+          "formato"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "formato": {
+            "tipo": "string",
+            "enum": [
+              "youtube",
+              "youtube-720",
+              "short",
+              "cuadrado",
+              "vertical-hd"
+            ]
+          },
+          "fit": {
+            "tipo": "string",
+            "enum": [
+              "recortar",
+              "barras",
+              "desenfoque"
+            ],
+            "description": "default: recortar si recorta poco, desenfoque si el cambio de relación es grande"
+          },
+          "salida": {
+            "tipo": "string"
+          },
+          "calidad": {
+            "tipo": "string",
+            "enum": [
+              "final",
+              "proxy"
+            ]
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "salidas/video-p-….mp4",
+        "formato": "short",
+        "fit": "desenfoque"
+      }
+    },
+    {
+      "nombre": "video_recortar",
+      "descripcion": "Corta un segmento frame-exacto [desde,hasta) de un video. Re-encodea por default: el corte con -c copy cae al keyframe más cercano y 'robá' medio segundo; acá se mide el resultado.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo",
+          "desde",
+          "hasta"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "desde": {
+            "tipo": "number",
+            "minimo": 0
+          },
+          "hasta": {
+            "tipo": "number",
+            "minimo": 0.1
+          },
+          "salida": {
+            "tipo": "string"
+          },
+          "rapido": {
+            "tipo": "boolean",
+            "description": "true = -c copy (corte en keyframe, sin reencodear; impreciso a propósito)"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "salidas/video-p-….mp4",
+        "desde": 4.2,
+        "hasta": 9.8
+      }
+    },
+    {
+      "nombre": "video_gif",
+      "descripcion": "GIF con paleta propia (palettegen/paletteuse, no el GIF lavado de default), duración exacta vía -t y fps bajo para que pese poco. El error del filtro GIF de R21 (-vf junto a -filter_complex) no existe acá: un solo grafo.",
+      "entrada": {
+        "tipo": "object",
+        "required": [
+          "archivo"
+        ],
+        "properties": {
+          "archivo": {
+            "tipo": "string"
+          },
+          "desde": {
+            "tipo": "number",
+            "minimo": 0
+          },
+          "duracion": {
+            "tipo": "number",
+            "minimo": 0.2,
+            "maximo": 30
+          },
+          "ancho": {
+            "tipo": "number",
+            "minimo": 80,
+            "maximo": 1280
+          },
+          "fps": {
+            "tipo": "number",
+            "minimo": 5,
+            "maximo": 30
+          },
+          "salida": {
+            "tipo": "string"
+          }
+        }
+      },
+      "ejemplo": {
+        "archivo": "salidas/video-p-….mp4",
+        "desde": 2,
+        "duracion": 4,
+        "ancho": 480,
+        "fps": 12
+      }
+    },
+    {
+      "nombre": "subtitulos_transformar",
+      "descripcion": "Subtítulos: SRT→VTT, SRT→ASS con estilo para quemar (tamaño/color/posición), desplazar tiempos, fusionar cue pegadas, reenvolver líneas largas. Los tiempos de la pista mandan; esto los da vuelta sin moverlos salvo que se pida.",
+      "entrada": {
+        "tipo": "object",
+        "properties": {
+          "archivo": {
+            "tipo": "string",
+            "description": "SRT de entrada (o pista_id para tomarlos de la pista)"
+          },
+          "pista_id": {
+            "tipo": "string"
+          },
+          "a": {
+            "tipo": "string",
+            "enum": [
+              "srt",
+              "vtt",
+              "ass"
+            ],
+            "description": "formato de salida, default vtt"
+          },
+          "salida": {
+            "tipo": "string"
+          },
+          "desplazar": {
+            "tipo": "number",
+            "minimo": -600,
+            "maximo": 600,
+            "description": "segundos (puede ser negativo)"
+          },
+          "fusionar_gap": {
+            "tipo": "number",
+            "minimo": 0,
+            "maximo": 2,
+            "description": "une cue separadas menos de N s"
+          },
+          "max_chars": {
+            "tipo": "number",
+            "minimo": 16,
+            "maximo": 120,
+            "description": "reenvuelve a este ancho"
+          },
+          "estilo": {
+            "tipo": "object",
+            "description": "para ASS: {tamano,color,fuente,contorno,margenVertical,alineacion}"
+          },
+          "cuadro": {
+            "tipo": "object",
+            "properties": {
+              "ancho": {
+                "tipo": "number"
+              },
+              "alto": {
+                "tipo": "number"
+              }
+            },
+            "description": "cuadro del video para ASS (default 1920x1080)"
+          }
+        }
+      },
+      "ejemplo": {
+        "pista_id": "p-…",
+        "a": "ass",
+        "estilo": {
+          "tamano": 56,
+          "color": "yellow"
+        },
+        "cuadro": {
+          "ancho": 1080,
+          "alto": 1920
+        }
+      }
+    }
+  ]
+}

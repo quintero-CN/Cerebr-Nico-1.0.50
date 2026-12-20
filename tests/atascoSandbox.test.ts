@@ -128,7 +128,7 @@ seccion("4 · El puente contesta POST, que es como lo llama la IDE");
 
 seccion("5 · La IDE sigue llamando por POST (el contrato que causó el 404)");
 {
-  comprobar("bridgeFetch manda POST en cuanto hay cuerpo", /method: body !== undefined \? "POST" : "GET"/.test(servidor));
+  comprobar("bridgeFetch manda POST en cuanto hay cuerpo", /method:\s*o\.body !== undefined \? ['"]POST['"] : ['"]GET['"]/.test(fs.readFileSync(path.join(RAIZ,"server","puenteCliente.ts"),"utf8")));
   const inicio=servidor.indexOf('       case "pc_read_file": {');
   const fin=servidor.indexOf('       case "pc_delete": {',inicio);
   const codigo=transformSync('async function llamada(name,args){switch(name){'+servidor.slice(inicio,fin)+'}}',{loader:'ts',target:'es2022'}).code;

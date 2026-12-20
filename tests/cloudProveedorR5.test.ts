@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import {esRemotoVerificadoR5,opcionesRemotasR5} from '../src/engine/opcionesRemotasR5';
 import {buildOllamaOptions,buildChatOllamaOptions,fijarPreferenciaMotor,resetearPreferenciaMotor} from '../src/engine/modelTiers';
 import {esInferenciaSinPlazo} from '../server/fetchEsperaManual';
+import {controlPensamientoOllama} from '../src/engine/pensamientoOllama';
 import {comprobarPresupuestoPCerebro,VerificacionPCerebro} from '../server/pcerebroVerificacion';
 test('perfil cloud no envía ventanas/salidas locales, incluso con diales guardados',()=>{
  try{fijarPreferenciaMotor({numCtx:8192,numPredict:4096});
@@ -46,7 +47,17 @@ test('cableado real no deja timers ni max_tokens en fondo; conserva guards local
 test('conductor real de alias cloud envía historia/tools íntegros y sin ventana/salida ni timers',async()=>{
  const source=fs.readFileSync(new URL('../server.ts',import.meta.url),'utf8'),a=source.indexOf('async function callOllamaNonStreaming('),b=source.indexOf('\n// ============================================================================',a);
  const {code}=await transform(source.slice(a,b),{loader:'ts'});let enviado:any;
- const deps={opcionesRemotasR5,esRemotoVerificadoR5,consolidarSystemAlInicio:(m:any)=>m,turnoPCerebro:()=>({localVerificado:false}),
+ // R19-COLGADO: el vigilante de cancelación y el control de pensamiento son
+ // piezas REALES del camino, no adornos: si el banco no las inyecta, el código
+ // evaluado las busca en su ámbito y lanza ReferenceError. Y si el intervalo
+ // del vigilante es el `setInterval` del proceso, un fallo antes del `try`
+ // deja un temporizador vivo: el hijo termina de probar y NUNCA sale (así se
+ // colgaba `npm run validar` en cloudProveedorR5). Por eso se inyectan y se
+ // comprueba que se limpian.
+ let vigilante:{fn:()=>void;ms:number}|null=null;const limpiados:any[]=[];
+ const deps={controlPensamientoOllama,
+ setInterval:(fn:()=>void,ms:number)=>{vigilante={fn,ms};return 7 as any;},clearInterval:(id:any)=>{limpiados.push(id);},clearTimeout:()=>{},
+ opcionesRemotasR5,esRemotoVerificadoR5,consolidarSystemAlInicio:(m:any)=>m,turnoPCerebro:()=>({localVerificado:false}),
  buildOllamaOptions:()=>({num_ctx:4096,num_predict:512,temperature:0.5}),getProfile:()=>({remote:false,keepAlive:'5m'}),
  crearFetchLocal:(f:any)=>f,sanearYVentana:()=>assert.fail('no clamp cloud'),comprobarPresupuestoOllama:()=>assert.fail('no presupuesto cloud'),prepararCatalogoLocal:()=>assert.fail('no catálogo local cloud'),
  TOPE_CTX_RAM:8192,CPU_CORES:4,RAM_GB:16,RETRYABLE_HTTP_STATUS:new Set(),sleepMs:async()=>{},setTimeout:()=>assert.fail('no plazo cloud')};
@@ -54,4 +65,7 @@ test('conductor real de alias cloud envía historia/tools íntegros y sin ventan
  const messages=[{role:'system',content:'sistema'},{role:'user',content:'texto'.repeat(100000)}],tools=[{type:'function',function:{name:'read_file'}}];
  const r=await fn('http://127.0.0.1:11434','alias-personal',messages,.5,()=>false,tools,async(_u:any,i:any)=>{enviado=JSON.parse(i.body);assert(!i.signal.aborted);return new Response('{"message":{"content":"respuesta"}}');});
  assert.equal(r.message.content,'respuesta');assert.deepEqual(enviado.messages,messages);assert.deepEqual(enviado.tools,tools);assert(!('num_ctx' in enviado.options));assert(!('num_predict' in enviado.options));
+ assert(!('think' in enviado),'un alias sin interruptor declarado no fuerza think');
+ assert.equal(vigilante?.ms,100,'el vigilante de Detener late cada 100 ms');
+ assert.deepEqual(limpiados,[7],'el vigilante queda apagado al terminar el intento');
 });

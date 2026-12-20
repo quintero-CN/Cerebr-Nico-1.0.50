@@ -1,5 +1,5 @@
 {
-  "actualizadoEn": 1796439212762,
+  "actualizadoEn": 1797662551142,
   "servidores": {
     "context7": {
       "cuenta": 2,
@@ -58,7 +58,7 @@
     },
     "web": {
       "cuenta": 4,
-      "guardadoEn": 1796439211231,
+      "guardadoEn": 1797662549478,
       "herramientas": [
         {
           "description": "Obtiene el contenido de texto o HTML de una página web pública. El HTML se devuelve como texto legible (sin scripts ni estilos); JSON/texto va tal cual. Solo URLs http/https públicas — direcciones internas bloqueadas (guarda SSRF). No ejecuta scripts.",

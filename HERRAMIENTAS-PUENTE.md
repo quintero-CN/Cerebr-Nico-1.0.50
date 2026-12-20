@@ -1,8 +1,8 @@
-# HERRAMIENTAS-PUENTE.md — Catálogo de las 105 herramientas del motor
+# HERRAMIENTAS-PUENTE.md — Catálogo de las 126 herramientas del motor
 
 > **Aviso de fuente (v1.0.31).** Este documento es la ficha LEGIBLE, no la lista
 > autoritativa. La lista autoritativa es el registro en ejecución
-> (`toolRegistry` + packs: 46 herramientas en proceso) y, para las externas, los
+> (`toolRegistry` + packs: 67 herramientas en proceso) y, para las externas, los
 > servicios del puente. El 11-nov se detectó que este catálogo decía 104 cuando
 > había 105 (faltaba `abrir_red`, y `tests/catalogoHerramientas.test.ts` lo
 > vigila). Si discrepancia: gana el registro, y este archivo se corrige.
@@ -288,6 +288,39 @@
 
 ---
 
+## Familia 34 — Video y audio: taller R22 nativo (21)
+
+Estas 21 viven EN PROCESO (`src/engine/packVideo.ts`, pack «video») y trabajan
+sobre la obra confirmada de la sesión. Responden SIEMPRE un JSON
+`{ok:true,…}` o `{ok:false,error,causa?}`; `verificado:false` es una falla, no
+un consejo. El ciclo es: estado → guion → pista → medir → render → mirar.
+
+| # | Herramienta | Qué hace | Comando puente válido | Estado |
+|---|---|---|---|---|
+| 106 | `motor_estado` | ffmpeg/ffprobe, filtros, voces y disco | `motor_estado({ping})` | verificada |
+| 107 | `video_guion_validar` | Valida el guion con línea y duración | `video_guion_validar({guion\|archivo})` | verificada |
+| 108 | `video_pista_crear` | Guion → pista guardada (plan y tiempos) | `video_pista_crear({guion,opciones})` | verificada |
+| 109 | `video_pista_ver` | Devuelve una pista por id | `video_pista_ver({id,completo})` | verificada |
+| 110 | `video_pista_listar` | Lista las pistas de la obra | `video_pista_listar({})` | verificada |
+| 111 | `video_pista_ajustar` | Edita la pista con operaciones | `video_pista_ajustar({id,operaciones})` | verificada |
+| 112 | `video_pista_borrar` | Borra una pista | `video_pista_borrar({id,confirmar})` — **destructiva** | verificada |
+| 113 | `audio_marcas` | Silencios, frases y grilla de golpes | `audio_marcas({archivo,modo})` | verificada |
+| 114 | `audio_medir` | LUFS, true peak y veredicto | `audio_medir({archivo,objetivo_lufs})` | verificada |
+| 115 | `audio_procesar` | Tono, velocidad, EQ, compresor, radio | `audio_procesar({archivo,fx})` | verificada |
+| 116 | `audio_extraer` | Saca el audio de un video | `audio_extraer({video,salida})` | verificada |
+| 117 | `voz_sintetizar` | Texto → voz (SAPI o Gemini) | `voz_sintetizar({texto,motor,voz})` | verificada |
+| 118 | `voces_listar` | Voces SAPI instaladas de verdad | `voces_listar({})` | verificada |
+| 119 | `imagen_obtener` | Baja/genera una imagen local | `imagen_obtener({prompt,ancho,alto})` | verificada |
+| 120 | `video_render` | Render + verificación ffprobe | `video_render({pista_id,calidad})` | verificada |
+| 121 | `video_verificar` | Resolución, duración, sincronía y audio | `video_verificar({archivo,medir_audio})` | verificada |
+| 122 | `video_preview` | Hoja de contacto y onda | `video_preview({archivo,t})` | verificada |
+| 123 | `video_adaptar` | Reencuadre 9:16, 1:1, 4:5, 16:9 | `video_adaptar({archivo,formato,fit})` | verificada |
+| 124 | `video_recortar` | Corta un tramo exacto | `video_recortar({archivo,desde,hasta})` | verificada |
+| 125 | `video_gif` | Tramo corto a GIF | `video_gif({archivo,desde,duracion})` | verificada |
+| 126 | `subtitulos_transformar` | srt/vtt/ass, desplazar, reenvolver | `subtitulos_transformar({archivo,a})` | verificada |
+
+---
+
 ## Lecciones del puente :5000 (comandos válidos y bloqueados)
 
 ### [puente] Metacaracteres rechazados
@@ -333,5 +366,5 @@ Este defecto se repitió en `arraigo.test.ts` y `poderes-espejos.ts`.
 
 ---
 
-> **Total: 105 herramientas** en 33 familias (46 en proceso + 59 externas del puente).
-> Actualizado: 2026-11-19 · v1.0.31 (añadida `abrir_red`; antes decía 104)
+> **Total: 126 herramientas** en 34 familias (67 en proceso + 59 externas del puente).
+> Actualizado: 2026-12-19 · R22-NATIVO (añadidas las 21 de video y audio, en proceso; antes 105)

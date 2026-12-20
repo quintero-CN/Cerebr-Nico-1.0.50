@@ -1,0 +1,22 @@
+PASS  bcdedit entra en la lista blanca
+PASS  mountvol entra en la lista blanca
+PASS  fsutil entra en la lista blanca
+PASS  bcd_escritura llega desde la config del puente
+PASS  el respaldo del BCD es obligatorio
+PASS  unidades completas habilitadas
+PASS  unidades extraíbles automáticas
+PASS  la config vieja de datos se fusionó
+PASS  bcdedit /enum all se permite (lectura)
+PASS  bcdedit /delete se bloquea sin respaldo
+PASS  el marcador de respaldo se reconoce
+PASS  con respaldo reciente, /delete se permite
+PASS  mountvol /d se bloquea
+PASS  mountvol /s se permite
+PASS  fsutil setzero se bloquea
+PASS  fsutil fsinfo se permite
+PASS  unidad extraíble E: se autoriza
+PASS  el disco del sistema C: NO se autoriza entero
+PASS  un disco fijo secundario D: se autoriza
+PASS  una unidad de red Z: no se autoriza sola
+
+RESULTADO: 20 comprobaciones OK, 0 fallo(s)

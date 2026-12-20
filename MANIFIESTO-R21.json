@@ -1,0 +1,134 @@
+{
+  "parche": "R21",
+  "nombre": "Motor de Video Agentico",
+  "base": "CerebroNico-PC v1.0.50 (BCD-EXTERNOS)",
+  "fecha": "2026-12-19",
+  "tipo": "aditivo",
+  "instalacion": "Extraer el ZIP sobre la raiz de la instalacion y correr APLICAR-R21.cmd",
+  "ruta_esperada": "C:\\Users\\nicolas\\Downloads\\CerebroNico-PC-v1.0.50-BCD-EXTERNOS\\CerebroNico-PC-v1.0.50-BCD-EXTERNOS",
+  "no_modifica": [
+    "server.ts",
+    "src/engine/videoGen.ts",
+    "validar.mjs",
+    "package.json",
+    "tests/*"
+  ],
+  "requiere": {
+    "node": ">=18",
+    "tsx": "en node_modules",
+    "ffmpeg": "en PATH",
+    "ffprobe": "en PATH",
+    "opcional": "GEMINI_API_KEY para --tts gemini"
+  },
+  "archivos": [
+    {
+      "ruta": "APLICAR-R21.cmd",
+      "bytes": 2605,
+      "sha256": "64ac02d831524012b0dc030e452aa358e3e94bc62145ef673e9aff47712006ad"
+    },
+    {
+      "ruta": "LEEME-R21.md",
+      "bytes": 4358,
+      "sha256": "ceccfbf7b2b950f2d6ee9d8e5b9d7d7b1e0c646f05b967cef8376db32e671d0d"
+    },
+    {
+      "ruta": "PROBAR-R21.cmd",
+      "bytes": 1521,
+      "sha256": "693cd6f90e6087973749fc61d3fcedb14a0201f8b43a15df872df20b6af47047"
+    },
+    {
+      "ruta": "docs/R21-MOTOR-VIDEO-AGENTICO.md",
+      "bytes": 17022,
+      "sha256": "70f10f0b21c7f804ec0d2e6165cbe5c21dc78489560b14173197b2a754031d30"
+    },
+    {
+      "ruta": "docs/evidencia-sincronia.mp4",
+      "bytes": 48311,
+      "sha256": "a74a04c61e37b177fd9c23677f4f2e93a62a01f0d4524b0aa815e239ce25dd86"
+    },
+    {
+      "ruta": "guion-ejemplo.txt",
+      "bytes": 659,
+      "sha256": "28fcf01cc08bf63a72915eef25a3200a71aba01eedf7d993feed83733b9cff90"
+    },
+    {
+      "ruta": "scripts/probar-render-r21.ts",
+      "bytes": 6333,
+      "sha256": "fe379fcd75795a0a8643beccab8872fd544fc54570c31152c97f3cfb12bd4b29"
+    },
+    {
+      "ruta": "scripts/probar-video-r21.ts",
+      "bytes": 18120,
+      "sha256": "482ceb69378f302fabcbbfae38b43686e0510a444db153eed2ed896436e1468d"
+    },
+    {
+      "ruta": "scripts/video-agente.ts",
+      "bytes": 18303,
+      "sha256": "d446703c148f091430b0a8be1ce42a5476aedece7a036e27f5f8673dfa677276"
+    },
+    {
+      "ruta": "src/engine/video/guion.ts",
+      "bytes": 12572,
+      "sha256": "eb6a169d889318d1984f582cfde513054a8689b44827f8c1cc306ba1b6ee811b"
+    },
+    {
+      "ruta": "src/engine/video/marcas.ts",
+      "bytes": 5394,
+      "sha256": "fbd61727d5f18aa5931e2585b2e608eda1d3bdc26a2f009bfc43131a66346e15"
+    },
+    {
+      "ruta": "src/engine/video/pista.ts",
+      "bytes": 12361,
+      "sha256": "531fd6e87abd4c6fc36564af8e041cf3d34f76e095afb5bf3869645c67aa5b1a"
+    },
+    {
+      "ruta": "src/engine/video/render.ts",
+      "bytes": 9603,
+      "sha256": "08de5672bb8e9d1393e36c690b3477ff0f41515efbdffd0cc9331373cbd9584e"
+    },
+    {
+      "ruta": "src/engine/video/verificar.ts",
+      "bytes": 6124,
+      "sha256": "5970a7170b469f38bc24ba11979fd1250adc8e8d2795dfdf7f3be4b27e85c470"
+    },
+    {
+      "ruta": "src/engine/video/voces.ts",
+      "bytes": 9453,
+      "sha256": "1028250264855fe5d55304cd979fd137ce062287997abdfff15fff163018cdc2"
+    }
+  ],
+  "conteo": {
+    "archivos": 15,
+    "bytes": 172739
+  },
+  "pruebas": [
+    {
+      "comando": "npx tsx scripts/probar-video-r21.ts",
+      "que": "criterio puro",
+      "resultado": "77/77 verde (Linux, Node 22)"
+    },
+    {
+      "comando": "npx tsx scripts/probar-render-r21.ts",
+      "que": "sincronia real medida con ffprobe",
+      "resultado": "10/10 verde (ffmpeg 4.4)"
+    }
+  ],
+  "verificado": [
+    "pista de frames enteros",
+    "guion con escenas y personajes",
+    "voces con herencia y SSML",
+    "marcas por frase y BPM",
+    "linea de ffmpeg sin -shortest",
+    "verificacion por ffprobe",
+    "render real 6,5 s con musica y sidechain",
+    "silencio 0.999979-2.000040 vs objetivo 1-2"
+  ],
+  "no_verificado": [
+    "SAPI en Windows",
+    "Gemini TTS contra clave real",
+    "Pollinations desde la red del usuario",
+    "ffmpeg 6/7 de Windows (hay reintento por zoompan)"
+  ],
+  "desinstalar": "Borrar src/engine/video/, scripts/video-agente.ts, scripts/probar-video-r21.ts, scripts/probar-render-r21.ts, docs/R21-MOTOR-VIDEO-AGENTICO.md, docs/evidencia-sincronia.mp4, guion-ejemplo.txt y la carpeta .r21-trabajo/",
+  "revierte": "No toca archivos existentes: borrar lo agregado deja la instalacion como estaba."
+}

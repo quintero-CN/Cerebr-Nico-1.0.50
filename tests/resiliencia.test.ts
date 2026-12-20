@@ -127,13 +127,39 @@ function exportadosDelMotor(): Set<string> {
 }
 
 /** Nombres que el fichero USA como función pero NI importa NI declara. */
+// Quita comentarios RESPETANDO cadenas y plantillas. El reemplazo por regex que
+// había antes borraba media entrada: un `/*` dentro de una cadena (una ruta glob,
+// un ejemplo de CSS) abría un bloque que se comía 300 KB y con ellos los imports,
+// así que la guarda acusaba de «usado sin importar» a medio motor. Un detector que
+// miente en verde es peor que no tenerlo; uno que miente en rojo, también.
+function sinComentariosDe(fuente: string): string {
+  let out = "";
+  for (let i = 0; i < fuente.length; i++) {
+    const c = fuente[i], d = fuente[i + 1];
+    if (c === "/" && d === "/") { while (i < fuente.length && fuente[i] !== "\n") i++; out += "\n"; continue; }
+    if (c === "/" && d === "*") { i += 2; while (i < fuente.length && !(fuente[i] === "*" && fuente[i + 1] === "/")) i++; i++; out += " "; continue; }
+    if (c === '"' || c === "'" || c === "`") {
+      out += c; const q = c; i++;
+      while (i < fuente.length) {
+        if (fuente[i] === "\\") { out += fuente[i] + (fuente[i + 1] ?? ""); i += 2; continue; }
+        out += fuente[i];
+        if (fuente[i] === q) break;
+        i++;
+      }
+      continue;
+    }
+    out += c;
+  }
+  return out;
+}
+
 function sinImportar(fuente: string, exportados: Set<string>): string[] {
   const importados = new Set<string>();
   // Los comentarios dentro de un bloque de importación pueden contener `}` o
   // texto que confunda el parser deliberadamente sencillo de esta guarda.
   // Para comprobar imports reales, quitamos comentarios antes de analizarlos.
-  const sinComentarios = fuente.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\n)\s*\/\/.*(?=\n|$)/g, "$1");
-  for (const m of sinComentarios.matchAll(/import\s*\{([^}]*)\}\s*from/gs)) {
+  const sinComentarios = sinComentariosDe(fuente);
+  for (const m of sinComentarios.matchAll(/import\s*\{([\s\S]*?)\}\s*from/gs)) {
     for (const parte of m[1].split(",")) {
       const n = parte.trim().replace(/^type\s+/, "").split(/\s+as\s+/).pop()?.trim();
       if (n) importados.add(n);
@@ -171,7 +197,13 @@ function sinImportar(fuente: string, exportados: Set<string>): string[] {
 // ════════════════════════════════════════════════════════════════════════════
 function suitesRegistradas(): string[] {
   const v = leer(path.join(RAIZ, "scripts", "validar.mjs"));
-  return [...v.matchAll(/archivo:\s*"(tests\/[^"]+)"/g)].map((m) => m[1]).sort();
+  // Una entrada con `siExiste: true` se declara OPCIONAL a propósito (vive en la
+  // instalación del usuario y no en este árbol, ver el comentario de SUITES en
+  // validar.mjs). Contarla como fantasma era marcar en rojo una decisión escrita.
+  return [...v.matchAll(/archivo:\s*"(tests\/[^"]+)"/g)]
+    .filter((m) => !/siExiste:\s*true/.test((v.slice(m.index).split("\n")[0])))
+    .map((m) => m[1])
+    .sort();
 }
 
 function suitesEnDisco(): string[] {

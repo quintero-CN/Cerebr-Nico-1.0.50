@@ -4,7 +4,7 @@
  * POR QUÉ EXISTE
  * --------------
  * La v2.1.1 se empaquetó con un script que vivía SOLO en la instalación
- * (`C:\Users\usuario\Downloads\CerebroNico-IDE-v2.0.0\app\scripts\empaquetar.mjs`),
+ * (`C:\Users\BirdBox\Downloads\CerebroNico-IDE-v2.0.0\app\scripts\empaquetar.mjs`),
  * fuera del árbol que se versiona. Consecuencia medida: dos pipelines distintos
  * firmaron la MISMA versión con hashes distintos (5a266196… con 2176 entradas
  * frente a 49c0530e… con 2161), y ninguno de los dos pudo ver el defecto del otro

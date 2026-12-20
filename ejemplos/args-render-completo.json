@@ -1,0 +1,19 @@
+{
+  "pista_id": "p-AAAAMMDD-HHMMSS-xxxx",
+  "salida": "salidas/video-final.mp4",
+  "calidad": "final",
+  "transicion": { "nombre": "fade", "duracion": 0.4, "modo": "auto" },
+  "musica": { "archivo": "assets/fondo.mp3", "volumen": 0.22, "ducking": { "umbral": 0.03, "ratio": 8, "ataqueMs": 20, "releaseMs": 400 } },
+  "sfx": [
+    { "archivo": "assets/ding.wav", "desde": 2.6, "gananciaDb": -3 },
+    { "archivo": "assets/whoosh.wav", "desde": 7.1, "gananciaDb": -6 }
+  ],
+  "subtitulos": { "modo": "quemar", "estilo": { "tamano": 54, "color": "white", "contorno": 4, "alineacion": 2 } },
+  "efectos": {
+    "fundidoEntrada": 0.4,
+    "fundidoSalida": 0.6,
+    "contraste": 1.05,
+    "saturacion": 1.08,
+    "marcaDeAgua": { "archivo": "assets/logo.png", "tamano": 140, "posicion": "abajo-derecha", "margen": 28, "opacidad": 0.8 }
+  }
+}

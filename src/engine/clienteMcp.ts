@@ -19,7 +19,7 @@ import {normalizarEsquemaRemoto} from './esquemasHerramientasR48';
  *
  * DECISIONES QUE ESTE MÓDULO TOMA (y por qué):
  *   · `spawn` SIN shell. En Windows, `shell: true` con una ruta que tiene
- *     espacios («C:\Users\usuario\Downloads\…») parte el comando por la mitad y
+ *     espacios («C:\Users\BirdBox\Downloads\…») parte el comando por la mitad y
  *     el error que aparece no se parece a la causa. Sin shell, los argumentos
  *     viajan como array y nada se reinterpreta.
  *   · Proceso PEREZOSO: se arranca en el primer `tools/list`, no al importar.

@@ -1,7 +1,6 @@
 {
   "_leeme": "Puente PC de CerebroNico - que puede ejecutar y donde puede escribir. Fichero DELIBERADAMENTE versionado y editable: la decision es tuya y queda escrita. Si borras una clave, se usan los derechos de fabrica del propio puente (nunca «permitir todo»).",
   "_efecto": "Esta lista es la unica puerta de ejecucion del puente. Anadir un binario aqui le da el poder de ese binario; por eso NO estan rm, mv, cp, dd, reg ni net: las mutaciones de fichero van por /api/fs/*, que si comprueba raices.",
-  "_saneado_privacidad_v1050": "Al publicar la v1.0.50 se retiraron de raices_extra las rutas que apuntaban a carpetas privadas del autor y de terceros (C:/Users/... y subcarpetas de Descargas). Si necesitas trabajar en otra carpeta, anade AQUI tu ruta y el puente la aceptara. Las raices de fabrica descritas en _raices_nota siguen vigentes sin tocar nada.",
   "binarios_permitidos": [
     "node",
     "npm",
@@ -77,10 +76,18 @@
     "C:\\Cerebronico\\cerebro",
     "C:\\Cerebronico\\control-dinero",
     "C:\\Cerebronico\\web-cerebronico",
+    "C:/Users",
+    "C:/Users/BirdBox/Downloads",
+    "C:/Users/BirdBox/Downloads/cerebronico 3-11-2026",
+    "C:/Users/BirdBox/Downloads/cerebronico 3-11-2026/CerebroNico-IDE-v2.3.8",
     "C:/Cerebronico/carpeta-juego-autos-solo",
     "C:/Cerebronico/RACER-3D",
     "C:/Cerebronico",
-    "C:/Cerebronico/.creador/juego-autos-3d"
+    "C:/Cerebronico/.creador/juego-autos-3d",
+    "C:/Users/nicolas/Downloads/CerebroNico-PC-v1.0.50-LIMPIO-L2 -/CerebroNico-PC-v1.0.50-LIMPIO-L2",
+    "C:/Users/nicolas/Downloads/CerebroNico-PC-v1.0.50-LIMPIO-L2/RESGUARDO-ARBOL-R10-mSCOll",
+    "C:/Cerebronico/.creador/video-deepseek-cerebronico",
+    "C:/Users/nicolas/Downloads/CerebroNico-R22-VIDEO-NATIVO/CN1050"
   ],
   "_interruptor_v1465": "v1.46.5 — AUTOMATIZACIÓN DEL AGENTE PC. «agente_pc_activo» es el único medio de negación: en true el agente ejecuta y escribe SOLO, sin pedir confirmación por tarea; en false el puente rechaza toda ejecución y escritura (el botón Agente PC on/off de la IDE). «acceso_absoluto» en true deja al agente llegar a CUALQUIER carpeta del usuario sin tener que añadirla a raices_extra; las carpetas críticas del sistema operativo siguen vetadas y el token+loopback siguen siendo la puerta real.",
   "_seguro_por_defecto_v1480": "v1.48.0 — acceso_absoluto arranca en FALSE (fail-closed): por defecto el puente SOLO escribe/lee dentro de las raíces permitidas (y rechaza ~/.ssh/id_rsa y demás rutas fuera de ellas). Si de verdad quieres que el agente llegue a cualquier carpeta sin declararla en raices_extra, pon acceso_absoluto en true a conciencia; mientras esté en false la contención de raíces es la que manda.",

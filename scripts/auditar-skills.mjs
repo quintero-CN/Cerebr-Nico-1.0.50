@@ -24,7 +24,7 @@
  *
  * Uso:
  *   node scripts/auditar-skills.mjs                       # audita ./skills
- *   node scripts/auditar-skills.mjs --raiz "C:\\Users\\usuario\\.agents\\.zcode\\skills"
+ *   node scripts/auditar-skills.mjs --raiz "C:\\Users\\BirdBox\\.agents\\.zcode\\skills"
  *   node scripts/auditar-skills.mjs --json                # para el acta de validar
  *   node scripts/auditar-skills.mjs --tolerancia 0        # rojo si hay ALGUNA rot
  */
@@ -208,7 +208,7 @@ if (process.argv[1] && process.argv[1].endsWith("auditar-skills.mjs")) {
     process.stdout.write([
       "auditar-skills.mjs — FASE 15. Lee un catálogo de skills y nombrá las rotas.",
       "  --raiz <dir>   carpeta a auditar (defecto: ./skills; en tu PC:",
-      "                 C:\\Users\\usuario\\.agents\\.zcode\\skills)",
+      "                 C:\\Users\\BirdBox\\.agents\\.zcode\\skills)",
       "  --json         volcar el acta completa en JSON",
       "  --tolerancia N código de salida 1 si hay más de N rotas (defecto 0)",
       "",

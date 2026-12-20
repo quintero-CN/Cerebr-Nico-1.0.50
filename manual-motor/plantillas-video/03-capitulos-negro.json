@@ -1,0 +1,17 @@
+{
+  "id": "03-capitulos-negro",
+  "herramienta": "video_render",
+  "cuando": "Cerrar un bloque temático y abrir otro. El negro da permiso al ojo para descansar.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "final",
+    "transicion": {
+      "nombre": "fadeblack",
+      "duracion": 0.8,
+      "fronteras": [
+        3
+      ]
+    }
+  },
+  "mirar": "Duración final: si la pista tenía 8 s y hay un cruce de 0,8 s, el MP4 debe dar ~7,2 s."
+}

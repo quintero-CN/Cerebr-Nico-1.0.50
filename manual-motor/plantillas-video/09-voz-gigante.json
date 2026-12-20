@@ -1,0 +1,17 @@
+{
+  "id": "09-voz-gigante",
+  "herramienta": "audio_procesar",
+  "cuando": "Personaje grande, narrador ominoso. Baja el tono sin arrastrar el tiempo.",
+  "argumentos": {
+    "archivo": "voz/e02-l03.wav",
+    "fx": {
+      "tono": -4,
+      "reverberacion": 0.18,
+      "compresor": {
+        "umbralDb": -22,
+        "ratio": 3
+      }
+    }
+  },
+  "mirar": "La duración tiene que quedar igual (±1 frame). Si cambió, se usó `velocidad` en vez de `tono`."
+}

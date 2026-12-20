@@ -76,7 +76,7 @@ Ventaja: no depende de `tar`, `zip`, `powershell` ni de la lista blanca.
 ### 4.2 PowerShell `Compress-Archive` — funciona pero es lento
 
 ```powershell
-$e='C:\Users\usuario\Downloads\CerebroNico-IDE-v2.0.0\app'
+$e='C:\Users\BirdBox\Downloads\CerebroNico-IDE-v2.0.0\app'
 $x=@('.cerebro-db','.cerebro-papelera','.proyectos','.vigilante','dist','node_modules',
      '__pycache__','_respaldo-v2.0.0-20261101-160119')
 $f=Get-ChildItem $e -Force | Where-Object {
@@ -107,7 +107,7 @@ bloqueado en la v1.45.6.
 ```js
 import { statSync, readFileSync, writeFileSync } from 'node:fs';
 
-const zip = 'C:/Users/usuario/Downloads/CN-v2.1.0/CerebroNico-IDE-v2.1.0.zip';
+const zip = 'C:/Users/BirdBox/Downloads/CN-v2.1.0/CerebroNico-IDE-v2.1.0.zip';
 const s = statSync(zip);
 const b = readFileSync(zip);
 console.log('zip bytes:', s.size);
@@ -119,7 +119,7 @@ let suma = 0;
 for (let i = 0; i < n; i++) {
   const st = i * sz;
   const len = Math.min(sz, s.size - st);
-  writeFileSync(`C:/Users/usuario/Downloads/CN-v2.1.0/parte0${i + 1}.bin`,
+  writeFileSync(`C:/Users/BirdBox/Downloads/CN-v2.1.0/parte0${i + 1}.bin`,
                 b.subarray(st, st + len));
   suma += len;
   console.log(`parte0${i + 1}.bin = ${len} bytes`);
@@ -146,7 +146,7 @@ copy /b parte01.bin+parte02.bin+parte03.bin+parte04.bin CerebroNico-IDE-v2.1.0.z
 puede generarlos. El usuario sí:
 
 ```
-cd /d "C:\Users\usuario\Downloads"
+cd /d "C:\Users\BirdBox\Downloads"
 certutil -hashfile CerebroNico-IDE-v2.1.0-parte1-de-4.zip SHA256
 certutil -hashfile CerebroNico-IDE-v2.1.0-parte2-de-4.zip SHA256
 certutil -hashfile CerebroNico-IDE-v2.1.0-parte3-de-4.zip SHA256

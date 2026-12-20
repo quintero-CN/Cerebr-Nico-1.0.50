@@ -7,7 +7,7 @@ import {simular} from './soporteOllama1050';
 import {ProgresoOllama} from '../server/protocoloOllama';
 
 test('cmd.exe rechaza cat/ls y cd Unix con explicación; no reescribe comandos',()=>{
- for(const cmd of ['cd /Cerebronico/RACER-3D && cat index.html','cd C:/Users/usuario/Documents/ && ls -la','CAT index.html','ls -la'])assert.match(validarComandoWindows(cmd,'win32')||'',/Windows/);
+ for(const cmd of ['cd /Cerebronico/RACER-3D && cat index.html','cd C:/Users/BirdBox/Documents/ && ls -la','CAT index.html','ls -la'])assert.match(validarComandoWindows(cmd,'win32')||'',/Windows/);
  for(const cmd of ['cd /d "C:\\Cerebronico\\RACER-3D" && dir','type index.html','node -e "console.log(\'cat\')"','echo "texto && ls -la"','powershell -Command "Get-ChildItem"'])assert.equal(validarComandoWindows(cmd,'win32'),null);
  assert.equal(validarComandoWindows('ls -la','linux'),null);
  const source=fs.readFileSync('server.ts','utf8');const a=source.indexOf('async function runCommand('),b=source.indexOf('// Determina la ventana',a);const cuerpo=source.slice(a,b);

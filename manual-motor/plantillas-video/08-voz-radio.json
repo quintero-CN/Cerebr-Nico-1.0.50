@@ -1,0 +1,19 @@
+{
+  "id": "08-voz-radio",
+  "herramienta": "audio_procesar",
+  "cuando": "Voz de radio AM, walkie, grabación antigua. Efecto de carácter, no de reparación.",
+  "argumentos": {
+    "archivo": "voz/e01-l01.wav",
+    "fx": {
+      "altaPasada": 320,
+      "bajaPasada": 3200,
+      "radio": true,
+      "compresor": {
+        "umbralDb": -20,
+        "ratio": 4
+      },
+      "gananciaDb": 2
+    }
+  },
+  "mirar": "Que la duración no cambie: `radio` no toca el tiempo, la velocidad sí."
+}

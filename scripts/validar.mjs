@@ -22,6 +22,10 @@ const RAIZ = path.resolve(AQUI, "..");
 
 /** Las suites y qué comprueba cada una. */
 const SUITES = [
+  {id:"plantillasComplejasR14",archivo:"tests/plantillasComplejasR14.test.ts",que:"R14: 5 webs complejas + 5 juegos 3D con mallas/texturas, CSP, sin assets remotos y herramientas registradas"},
+  {id:"validacionPortatilR13",archivo:"tests/validacionPortatilR13.test.ts",que:"R13: sintaxis autocorrector, sondas aisladas, hallazgos reales no borrados y contención portable"},
+  {id:"herramientasEvidenciaR12",archivo:"tests/herramientasEvidenciaR12.test.ts",que:"R12: evidencia compuesta, identidad de tarea, revisión, fallos y cierre persistente"},
+  {id:"puenteAmpliadoR12",archivo:"tests/puenteAmpliadoR12.test.ts",que:"R12: lista blanca ampliada, copia binaria verificada, contención y código directo sin shell"},
   {id:"aclaracionesIntegracionR10",archivo:"tests/aclaracionesIntegracionR10.test.ts",que:"R11: validación integrada de parches y regresiones"},
   {id:"aclaracionesR10",archivo:"tests/aclaracionesR10.test.ts",que:"R11: validación integrada de parches y regresiones"},
   {id:"cloudProveedorR5",archivo:"tests/cloudProveedorR5.test.ts",que:"R11: validación integrada de parches y regresiones"},
@@ -69,6 +73,7 @@ const SUITES = [
   {id:"pedidoDirectoR17",archivo:"tests/pedidoDirectoR17.test.ts",que:"Reproducción conmanos, carpeta/archivo vacío, continuidad, destino explícito y OFF sin inferencia"},
   {id:"hindsightResolucionR16",archivo:"tests/hindsightResolucionR16.test.ts",que:"Carga del SDK real desde vendor sin enlace npm; ausencia no produce manifiesto falso"},
   {id:"pcerebroRapidezR15",archivo:"tests/pcerebroRapidezR15.test.ts",que:"OFF antes de inferir, parser literal, logs no autorizan, hilos reversibles y contexto íntegro"},
+  {id:"canalLocalR15",archivo:"tests/canalLocalR15.test.ts",que:"R15-CANAL: solo loopback, inventario acotado, precalentado con el mismo contexto, cola y TTFT real leído del stream"},
   {id:"pedidoEditorR14",archivo:"tests/pedidoEditorR14.test.ts",que:"Pedido interrogativo explícito del editor: preparación y entrega sin tools"},
   {id:"editorEntregaR13",archivo:"tests/editorEntregaR13.test.ts",que:"Creación Chat por bloques al editor sin herramientas, ON/OFF y sin regresión externa"},
   {id:"editorInternoR12",archivo:"tests/editorInternoR12.test.ts",que:"OFF autoritativo y creación local con catálogo interno ampliado sin PC/red"},
@@ -110,6 +115,7 @@ const SUITES = [
   { id:"planRelevo1050", archivo:"tests/planRelevo1050.test.ts", que:"Relevo sin cambiar identidad ni evidencia, conservación íntegra al reiniciar y hoja leída por el motor" },
   { id:"planRelevoRouter1050", archivo:"tests/planRelevoRouter1050.test.ts", que:"Router real con inferencia inyectada: local/cloud/puente, mismo ID, rechazo de duplicados y checkpoint en disco" },
   { id: "perfilLocal1050", archivo: "tests/perfilLocal1050.test.ts", que: "Chat ligero local, inferencia serial y prioridad, pausa segura y cancelación aislada" },
+  { id: "puentePersistenteR20", archivo: "tests/puentePersistenteR20.test.ts", que: "puente 5000 persistente: keep-alive HTTP/1.1, reintento solo de lo repetible y reparación única" },
   { id: "hibridoCloudCd1050", archivo: "tests/hibridoCloudCd1050.test.ts", que: "cd confinado por sesión, conexión cloud fijada, contexto de dependencias y evidencia antes de HECHO" },
   { id: "planAutomaticoPleno1050", archivo: "tests/planAutomaticoPleno1050.test.ts", que: "Plan sin cabecera de regulación, máximo seguro permanente en servidor, límites medidos y ejecución solo por orden" },
   { id: "focoProxy1050", archivo: "tests/focoProxy1050.test.ts", que: "Registro ejecutable de continuidad, catálogo por proxy y streaming sin cuadros de pantalla" },
@@ -318,11 +324,13 @@ const SUITES = [
   { id: "manualesCobertura", archivo: "tests/manualesCobertura.test.ts", que: "v1.0.31 · LOS 16 MANUALES QUE FALTABAN (P1a): el registro tenía 46 herramientas y TOOL_MANUALS 30; las 16 sin ficha (pc_write_file, pc_list_dir, pc_delete, git_diff, git_commit, convertir_formato, ollama_estado, ollama_expulsar, recursos_maquina, cerebro_recordar, cerebro_consultar y las cinco terminal_*) no se nombraban NUNCA. Los 16 se derivaron de los esquemas REALES del registro, no de la prosa de la propuesta: se comprueba que el nombre del manual casa con la clave, que el texto no está vacío y que cada parámetro obligatorio aparece nombrado. Se quitaron además las cuatro contradicciones que la ficha arrastraba (XML que no existe, escritura a disco en sandbox, memoria «de corto plazo» para una tabla de largo plazo, y un «no exige tests verdes» que contradecía la ley del veredicto)" },
   { id: "cacheEsquemasV2", archivo: "tests/cacheEsquemasV2.test.ts", que: "v1.0.31 · LA CACHÉ QUE NO PUEDE CORROMPERSE A SÍ MISMA (P2): la escritura era directa y un corte a mitad dejaba un JSON truncado que la lectura siguiente tomaba por «sin caché» con suerte, o por basura con mala suerte. Ahora se escribe a un temporal en el MISMO directorio con pid+aleatorio y se renombra (atómico en el mismo volumen, con reintentos), lo corrupto se aparta como .corrupto-<pid>-<ts>.json en vez de borrarse, el archivo lleva versión 2 (envoltorio con servidores) y se lee también el mapa plano v1 para no invalidar lo que ya funcionaba; el TTL se calcula con el entorno inyectado y una entrada truncada se rechaza en vez de servir definiciones a medias" },
   { id: "bancoHerramientas", archivo: "tests/bancoHerramientas.test.ts", que: "v1.0.31 · EL BANCO DE ELECCIÓN, CON LA CUENTA HONESTA (P0): 47 casos reales contra las 46 herramientas del registro, validados de verdad (ids únicos, esperada y aceptables existentes, 12 categorías, sin prompts repetidos). La métrica principal es el acierto@1 CONDICIONAL a visibilidad — un caso cuya herramienta no estaba en el turno es IMPOSIBLE y se cuenta aparte, no dentro del porcentaje (el absoluto se informa al lado). Cuenta las llamadas escritas en TEXTO (los modelos sin function-calling no son «no eligió»), no cuenta como fallo el turno sin respuesta, suma tokens y TTFT mediana, y separa por categoría y por perfil" },
-  { id: "catalogoHerramientas", archivo: "tests/catalogoHerramientas.test.ts", que: "v1.0.31 · LA FICHA NO MANDA, MANDA EL REGISTRO: HERRAMIENTAS-PUENTE.md decía 104 herramientas y había 105 (faltaba abrir_red) y nadie lo comprobaba. La suite fija que las 46 del registro aparecen en la ficha, que la ficha declara 105 y tiene 105 filas (46 en proceso + 59 externas), que ninguna herramienta queda sin manual y los manuales no inventan nombres. El censo se prueba con una tabla sintética: solo cuentan las filas numeradas, no el código en prosa, y no se repiten nombres" },
+  { id: "catalogoHerramientas", archivo: "tests/catalogoHerramientas.test.ts", que: "v1.0.31 · LA FICHA NO MANDA, MANDA EL REGISTRO: HERRAMIENTAS-PUENTE.md decía 104 herramientas y había 105 (faltaba abrir_red) y nadie lo comprobaba. La suite fija que las 67 del registro aparecen en la ficha, que la ficha declara 126 y tiene 126 filas (67 en proceso + 59 externas), que ninguna herramienta queda sin manual y los manuales no inventan nombres. El censo se prueba con una tabla sintética: solo cuentan las filas numeradas, no el código en prosa, y no se repiten nombres" },
+  { id: "videoNativo", archivo: "tests/videoNativo.test.ts", que: "R22-NATIVO · EL TALLER DE VIDEO ES DEL MOTOR: 21 herramientas registradas con esquema JSON real, traducción sin pérdida, validación antes de ffmpeg, sin obra no se escribe y con obra corre en proceso; cada una con manual y el cableado de server.ts comprobado" },
+  { id: "plantillasVideo", archivo: "tests/plantillasVideo.test.ts", que: "MANUAL DE TRANSICIONES Y EFECTOS · cada plantilla de manual-motor/plantillas-video se cruza contra el motor real: la herramienta existe, los argumentos pasan el validador del despacho, las transiciones están en la lista blanca y en rango, el plan paga el cruce con silencio, los efectos de imagen producen filtros y los de audio respetan tono/velocidad; además el manual tiene que nombrar las 31 transiciones y todos los campos" },
   { id: "estadoPacksMcp", archivo: "tests/estadoPacksMcp.test.ts", que: "v1.0.28 · EL CUADRO DE MANDO DE PACKS Y MCP: un añadido apagado solo es honesto si se puede AUDITAR. GET /api/tools/packs/estado devuelve cada pack HTTP con sus nombres y un bloque `mcp` que SIEMPRE viene (vacío, no ausente: «no hay» no puede confundirse con «no me lo contaron»), con vivos, cargados, fallidos, apagados y descartados por motivo. POST /api/mcp/recargar relee y devuelve los vivos REALES después de la recarga (no los que se pidió cargar), y un fallo responde 500 con el motivo en vez de reventar. Vivía dentro de server.ts y se extrajo a server/routers/estadoPacksMcp.ts para no inflar el monolito" },
   { id: "inventarioHerramientas", archivo: "tests/inventarioHerramientas.test.ts", que: "v1.46.2: LA VALLA DEL INVENTARIO — de donde sale cada cifra del arranque. Fija los 3 packs base (puente-mcp :5000, creador-web :5102, memoria-hindsight :5100), POR QUE puente-mcp son 4 herramientas (scripts/mcp_fetch.py declara exactamente fetch_url/extraer_enlaces/buscar_web/descargar_archivo, y son de RED, no las pc_*), que buscar_web y descargar_archivo exigen confirmacion, que el arranque IMPRIME los nombres (lo que se perdio al agrupar avisos en v1.46.0 y provoco el «noto menos herramientas»), que el fallo de arranque dice que reintenta en vez de anunciarse como definitivo, y que existe GET /api/tools/packs/estado para auditarlo en vivo" },
   { id: "concienciaCache", archivo: "tests/concienciaCache.test.ts", que: "v1.48.0 · CACHÉ DE LA .CON-CIENCIA EN TIEMPO REAL: el caché del indice.json nunca miente (clon por entrega, aislamiento ante mutación), aprender se ve en la siguiente consulta sin reiniciar, una edición externa del indice.json se detecta por stat (mtime+tamaño) y recarga, la 2ª carga seguida es golpe de caché (no re-lee disco), el refuerzo sube peso sin duplicar, y cerebro vacío responde vacío sin romper" },
-  { id: "sinClaves", archivo: "tests/sinClaves.test.ts", que: "v1.48.1 · EL GUARDIÁN ANTI-CLAVES, CABLEADO AL VEREDICTO: comprueba que scripts/sin-claves.mjs existe y que `npm run sin-claves` lo arranca, que SOLO lee (no muta nada), que ignora node_modules/.git y excluye tests/skills, y que .gitignore blinda .env/*.key/*.pem/secrets.json/*.cn/sesion-*.json dejando .env.example versionable. Y sobre todo prueba que MIDE: sobre el repo real termina LIMPIO (exit 0), DETECTA una clave Gemini sembrada en una sonda temporal de la raíz (exit 1, borrada siempre con try/finally) y PERDONA un placeholder con XXXX (lista blanca viva). Un guardián que nadie ejecuta no protege: aquí deja de vivir fuera del veredicto" },
+  { id: "sinClaves", archivo: "tests/sinClaves.test.ts", que: "v1.48.1 · EL GUARDIÁN ANTI-CLAVES, CABLEADO AL VEREDICTO: comprueba que scripts/sin-claves.mjs existe y que `npm run sin-claves` lo arranca, que SOLO lee (no muta nada), que ignora node_modules/.git y excluye tests/skills, y que .gitignore blinda .env/*.key/*.pem/secrets.json/*.cn/sesion-*.json dejando .env.example versionable. Y sobre todo prueba que MIDE: sobre el repo real termina LIMPIO (exit 0), DETECTA una clave Gemini sembrada en un repositorio temporal aislado (exit 1, limpieza del fixture con try/finally) y PERDONA un placeholder con XXXX (lista blanca viva). Un guardián que nadie ejecuta no protege: aquí deja de vivir fuera del veredicto" },
   { id: "presupuestoHuerfanos", archivo: "tests/presupuestoHuerfanos.test.mjs", que: "v1.67.0 · ★ LA VALLA (HOJA DE RUTA-HUERFANOS, PRIORIDAD 0): descubrimiento automático del censo (src/ + server/, ya no los 19 del mapa FASES) + PRESUPUESTO_HUERFANOS=24 como TECHO + PERMITIDOS_HUERFANOS con motivo y versión de destino por módulo. Bloquea en las dos direcciones: un huérfano nuevo sin declarar pone rojo `npm run validar`, y una fila cuyo módulo ya fue cableado tampoco puede quedarse (la lista sólo se achica) — el mismo patrón del trinquete de server_lineas, que sí funciona porque sí bloquea. Incluye CONTROL DE FALSO POSITIVO con fixture: `import \"./x\"` de puro efecto cuenta como cable (el punto ciego que hizo creer muerta toda la carpeta extensiones/) y suelo de censo ≥250 para que un descubrimiento roto no se disfrace de deuda pagada. Ítem 0.2 (importado ≠ usado) se INFORMA sin bloquear: 1 caso real, src/engine/extensiones/index.ts" },
   { id: "contratoAccion", archivo: "tests/contratoAccion.test.ts", que: "v1.67.0 · EL ESTÁNDAR DE ACCIÓN QUE TODOS LOS MODELOS PUEDEN USAR CON CERTEZA. Cierra el «unos modelos sí y otros no saben usar el motor»: getToolsForModel devuelve [] si el perfil no es toolCapable y el manual se inyectaba tras `if (herramientasV8.length > 0)` — el que actúa escribiendo la llamada en el TEXTO no recibía manual NI leyes (viajaban dentro), y la docencia llegaba sólo después de fallar. DEFECTO SEMBRADO: el turno sin canal nativo sí recibe el contrato, las leyes completas y su inventario. CONTROL DE FALSO POSITIVO: en ollama/gemini sin tools devuelve cadena vacía, porque allí nadie ejecuta texto y prometer una mano que no existe fabrica el ✔ inventado (eso lo decide guardaSinHerramientas). ★ EL VIAJE DE IDA Y VUELTA: cada formato enseñado se parsea de verdad contra extraerLlamadasEnTexto y sus claves llegan intactas — un manual desincronizado de su parser es peor que ninguno. Ningún nombre ni alias en español del contrato es un fantasma (verificado contra ALIAS_NOMBRE_HERRAMIENTA y normalizarArgsAlias). Un solo estándar: byte-a-byte idéntico entre zai/groq/openrouter/custom, mismas leyes con canal nativo y de texto. Techo duradero: nunca devuelve más de max(presupuesto, 1450); lo que recorta es el inventario, con aviso completo, jamás la cláusula 4 («si no recibiste resultado, NO la hiciste»), que es la que impide mentir" },
   { id: "abordaje", archivo: "tests/abordaje.test.ts", que: "v1.68.0 · EL MANUAL INFALIBLE — EL CATÁLOGO ES P0. Medido en v1.67.0 con los presupuestos reales de server.ts: el modelo recibía 6 de 37 herramientas nombradas (nube rápida y local ≤8B) o 10 de 37 (grande), y 16 herramientas sin entrada en TOOL_MANUALS no se nombraban NUNCA — el filtro `.filter(n => TOOL_MANUALS[n])` las borraba incluso con presupuesto ilimitado; entre ellas `revisar_cambios` y `deshacer_cambios`, que son HUESO_DE_OBRA y se ofrecen siempre. Raíz medida de «algunos proveedores encuentran las rutas y herramientas y otros no»: no era el proveedor, era el corte. INVARIANTE: herramientasEnIndice === herramientasTotales SIEMPRE — con presupuesto 800, y con presupuesto 10 (ahí `excedido === true` y el exceso se cuantifica: nunca se oculta). Las 16 sin manual sacan su nota de la `description` del registro (cero documentación nueva). MCP en tres estados honestos: cargado y en el catálogo → se nombra; cargado pero fuera del catálogo del turno → se le dice que no la llame; ausente → se dice que no hay (y se le prohíbe inventar). Y el manual nombra EXACTAMENTE el conjunto enviado: el defecto 4 era que el manual se armaba con `model` mientras cada rama recalculaba con modeloOR / modeloCustom / targetModel. El presupuesto pasa a DERIVARSE del catálogo real (`presupuestoAbordaje`), no a ser un literal por tramo" },
@@ -502,6 +510,14 @@ const SUITES = [
   { id: "multipartZip", archivo: "tests/multipartZip.test.ts", que: "v1.0.40 · ZIP MULTIVOLUMEN EN MEMORIA: detecta partes (.bin/.zip.001/.part01/.001), valida huecos/duplicados/fragmentos solos, reensambla en orden byte a byte (verificado reabriendo con JSZip) y exime partes del bloqueo .bin en ChatCenter" },
   { id: "contextTelemetry", archivo: "tests/contextTelemetry.test.ts", que: "v1.0.40 · TELEMETRÍA EN VIVO Y COMPACTACIÓN SEGURA: invariante sistema+workspace+mensajes===total, umbrales 45/65/80 de contextoMedido, ventana 1M de Gemini 4, procedencia 'estimado' honesta y compactarHistorialSeguro preservando últimos turnos y rutas" },
   { id: "persistenciaHibrida", archivo: "tests/persistenciaHibrida.test.ts", que: "v1.0.41 · GEMINI 4 POR DEFECTO, RAG/TTS CON CLAVE DEL SERVIDOR Y PERSISTENCIA HÍBRIDA: saneamiento anti-secretos y merge determinista en persistenciaHibrida.ts, rutas atómicas /api/persistencia/* con cuarentena ante JSON corrupto, bandera geminiServidorDisponible en /api/system/stats sin filtrar clave, respaldo gemini-embedding en LocalRAG y MODELOS_GEMINI actualizado" },
+  // R20 · cinco suites que viven en la instalación del usuario (rama Doctor).
+  // Se ejecutan si están; si no están, no finge verde ni rojo: no existen acá.
+  { id: "cadenaModelos", archivo: "tests/cadenaModelos.test.ts", que: "cadena de modelos: respaldo y selección (si existe)", siExiste: true },
+  { id: "doctorPuertos", archivo: "tests/doctorPuertos.test.ts", que: "doctor de puertos: diagnóstico de :3000/:5000/:11434 (si existe)", siExiste: true },
+  { id: "limitesTurno", archivo: "tests/limitesTurno.test.ts", que: "límites del turno (si existe)", siExiste: true },
+  { id: "slotsSeguridad", archivo: "tests/slotsSeguridad.test.ts", que: "slots de seguridad (si existe)", siExiste: true },
+  { id: "sobreNoConfiable", archivo: "tests/sobreNoConfiable.test.ts", que: "sobre no confiable (si existe)", siExiste: true },
+
 ];
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -541,7 +557,15 @@ const descubiertas = descubrirSuites();
 /** Están en disco y NO en el catálogo: corren igual, con ficha de emergencia. */
 const noDeclaradas = descubiertas.filter((a) => !declaradas.has(a));
 /** Están en el catálogo y NO en disco: alguien las borró o renombró. */
-const desaparecidas = SUITES.filter((s) => !descubiertas.includes(s.archivo));
+// R20 · SUITES DE OTRA RAMA, DECLARADAS SIN MENTIR.
+// Hay cinco suites (cadenaModelos, doctorPuertos, limitesTurno, slotsSeguridad,
+// sobreNoConfiable) que existen en la instalación del usuario y no en este árbol.
+// Estaban en disco y fuera del catálogo: corrían con ficha de emergencia y las
+// suites que auditan el catálogo las contaban como huérfanas (resiliencia,
+// validacionIntegradaR11, presupuestoHuerfanos). Declararlas con `siExiste:true`
+// las mete al catálogo cuando están y NO inventa un rojo cuando no están — pero
+// solo para ellas: una suite normal borrada sigue siendo rojo.
+const desaparecidas = SUITES.filter((s) => !descubiertas.includes(s.archivo) && s.siExiste !== true);
 
 const PLAN = [
   ...SUITES.filter((s) => descubiertas.includes(s.archivo)),
@@ -585,14 +609,39 @@ function limpiar(s) {
   return s.replace(/\x1b\[[0-9;]*m/g, "");
 }
 
+/**
+ * R19-COLGADO · UNA SUITE QUE NO TERMINA NO PUEDE COLGAR EL VEREDICTO.
+ * --------------------------------------------------------------------
+ * El 19-dic-2026 `npm run validar` se quedó parado para siempre en
+ * `cloudProveedorR5`: la suite imprimía sus resultados y el proceso hijo no
+ * moría (un `setInterval` de 100 ms quedaba vivo porque el código lanzaba
+ * antes del `try` que lo apaga). `spawnSync` sin plazo espera ETERNAMENTE a un
+ * hijo que ya no está probando nada, así que el guardián del proyecto se
+ * convirtió en una pantalla congelada: ni verde, ni rojo, ni una palabra.
+ *
+ * Un veredicto que puede no llegar nunca no es un veredicto. Ahora cada suite
+ * tiene plazo, y la que se pasa se NOMBRA con su motivo en vez de dejar la
+ * consola trabada. El plazo se puede subir sin tocar código:
+ *     set CN_PLAZO_SUITE_MS=600000     (Windows)
+ *     CN_PLAZO_SUITE_MS=600000 npm run validar   (Linux/macOS)
+ */
+const PLAZO_SUITE_MS = Number(process.env.CN_PLAZO_SUITE_MS || 180000);
+const PLAZO_TIPOS_MS = Number(process.env.CN_PLAZO_TIPOS_MS || 300000);
+
 function correr(cli, suite) {
   const r = spawnSync(process.execPath, [cli, path.join(RAIZ, suite.archivo)], {
     cwd: RAIZ,
     encoding: "utf-8",
     env: { ...process.env, FORCE_COLOR: "1" },
+    timeout: PLAZO_SUITE_MS,
+    killSignal: "SIGKILL",
+    windowsHide: true,
   });
   const salida = limpiar(`${r.stdout || ""}\n${r.stderr || ""}`);
-  return { salida, code: r.status === null ? 1 : r.status };
+  // ETIMEDOUT es «lo maté yo por plazo», no un fallo de la suite: se informa
+  // aparte para que nadie lo confunda con un rojo de comprobaciones.
+  const vencida = Boolean(r.error && (r.error.code === "ETIMEDOUT" || /timed out/i.test(String(r.error.message || ""))));
+  return { salida, code: vencida ? 124 : r.status === null ? 1 : r.status, vencida };
 }
 
 function extraer(salida, suites) {
@@ -715,6 +764,8 @@ let totalOk = 0;
 let totalMal = 0;
 /** Suites que no llegaron a ejecutarse (import roto, fichero que no está). */
 let suitesEnRojo = 0;
+/** Suites que arrancaron y no devolvieron el control: se nombran, no se confunden con «no corrieron». */
+let suitesVencidas = 0;
 const fallos = [];
 /** Suites verdes que imprimen marcas ✗ no contabilizadas: se avisa, no se falla. */
 const marcasSueltas = [];
@@ -745,11 +796,15 @@ let erroresTipos = 0;
     process.exit(1);
   }
   process.stdout.write(`  ${"tipos".padEnd(11)} ${GRIS}el comprobador de TypeScript (tsc --noEmit)${FIN} … `);
-  const r = spawnSync(process.execPath, [cliTsc, "--noEmit"], { cwd: RAIZ, encoding: "utf-8" });
+  const r = spawnSync(process.execPath, [cliTsc, "--noEmit"], { cwd: RAIZ, encoding: "utf-8", timeout: PLAZO_TIPOS_MS, killSignal: "SIGKILL", windowsHide: true });
   const salida = limpiar(`${r.stdout || ""}\n${r.stderr || ""}`);
   const lista = salida.split("\n").filter((l) => /error TS/.test(l));
-  erroresTipos = lista.length;
-  if (erroresTipos === 0) {
+  const tiposVencido = Boolean(r.error && (r.error.code === "ETIMEDOUT" || /timed out/i.test(String(r.error.message || ""))));
+  erroresTipos = tiposVencido ? 1 : lista.length;
+  if (tiposVencido) {
+    console.log(`${ROJO}PLAZO AGOTADO (${Math.round(PLAZO_TIPOS_MS / 1000)} s)${FIN}`);
+    fallos.push({ suite: "tipos", archivo: "npm run lint", salida, pistas: [`tsc --noEmit no terminó en ${Math.round(PLAZO_TIPOS_MS / 1000)} s: no se declara verde sin comprobador.`] });
+  } else if (erroresTipos === 0) {
     console.log(`${VERDE}0 errores${FIN}`);
   } else {
     console.log(`${ROJO}${erroresTipos} ERRORES${FIN}`);
@@ -770,7 +825,25 @@ if (noDeclaradas.length > 0 || desaparecidas.length > 0) console.log("─".repea
 
 for (const suite of PLAN) {
   process.stdout.write(`  ${suite.id.padEnd(11)} ${GRIS}${suite.que}${FIN} … `);
-  const { salida, code } = correr(cli, suite);
+  const { salida, code, vencida } = correr(cli, suite);
+  if (vencida) {
+    // No entró en el conteo ni se la llama «correcta»: se nombra y tumba el veredicto.
+    suitesVencidas += 1;
+    console.log(`${ROJO}PLAZO AGOTADO (${Math.round(PLAZO_SUITE_MS / 1000)} s) — la suite no termina${FIN}`);
+    const cola = salida.split("\n").map((l) => l.trim()).filter(Boolean).slice(-8);
+    fallos.push({
+      suite: suite.id,
+      archivo: suite.archivo,
+      salida,
+      pistas: [
+        `La suite no devolvió el control en ${Math.round(PLAZO_SUITE_MS / 1000)} s. No es «lenta»: es un hijo que no muere.`,
+        "Causa típica: intervalo/temporizador o servidor abierto que nadie cierra, o una espera sin plazo. Un proceso que termina de probar y sigue vivo cuelga el veredicto.",
+        `Para verla correr suelta: npx tsx ${suite.archivo}`,
+        ...cola,
+      ],
+    });
+    continue;
+  }
   const { ok, mal } = extraer(salida, suite.id);
   totalOk += ok;
   totalMal += mal;
@@ -828,6 +901,8 @@ for (const suite of PLAN) {
     const detalles = [];
     for (let i = 0; i < lineas.length; i++) {
       if (/AssertionError|not ok|FALLO/.test(lineas[i])) detalles.push(...lineas.slice(i, i + 14));
+      // R13: un TransformError necesita archivo/línea y mensaje del parser.
+      if (/Transform failed|TransformError/.test(lineas[i])) detalles.push(...lineas.slice(Math.max(0,i-2),i+18));
     }
     const pistas = [...new Set([...detalles, ...marcadas, ...(marcadas.length ? [] : cola)])].slice(0, 48);
     // Y si sobra hueco, en qué sección estaba la suite: sirve para ubicarse, no para
@@ -847,7 +922,7 @@ console.log("─".repeat(74));
 // v1.7.0 — la cuarta condición: una suite declarada que ya no está en disco es
 // un rojo, no un silencio. Si el fichero desaparece, la puerta lo dice.
 const todoBien =
-  erroresTipos === 0 && totalMal === 0 && suitesEnRojo === 0 && desaparecidas.length === 0;
+  erroresTipos === 0 && totalMal === 0 && suitesEnRojo === 0 && suitesVencidas === 0 && desaparecidas.length === 0;
 
 if (todoBien) {
   console.log(`  ${VERDE}VEREDICTO: TODO CORRECTO${FIN} — ${totalOk} comprobaciones, 0 fallos.`);
@@ -867,6 +942,7 @@ if (todoBien) {
   if (erroresTipos > 0) partes.push(`${erroresTipos} error(es) de tipos`);
   if (totalMal > 0) partes.push(`${totalMal} fallo(s) sobre ${totalOk + totalMal} comprobaciones`);
   if (suitesEnRojo > 0) partes.push(`${suitesEnRojo} suite(s) que NO llegaron a ejecutarse`);
+  if (suitesVencidas > 0) partes.push(`${suitesVencidas} suite(s) que no terminan (plazo agotado)`);
   if (desaparecidas.length > 0) partes.push(`${desaparecidas.length} suite(s) del catálogo que YA NO están en disco`);
   console.log(`  ${ROJO}VEREDICTO: HAY FALLOS${FIN} — ${partes.join(" y ")}.`);
   for (const f of fallos) {

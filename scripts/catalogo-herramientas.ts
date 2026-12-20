@@ -15,6 +15,7 @@ import { fileURLToPath } from "node:url";
 import { registerBuiltinPacks, getAllToolNames } from "../src/engine/toolRegistry";
 import { registrarPackDocumentos } from "../src/engine/packDocumentos";
 import { registrarPackTerminal } from "../src/engine/packTerminal";
+import { registrarPackVideo } from "../src/engine/packVideo";
 
 export const CATALOGO = "HERRAMIENTAS-PUENTE.md";
 
@@ -30,6 +31,8 @@ function main(): void {
   registerBuiltinPacks();
   registrarPackDocumentos();
   registrarPackTerminal();
+  // R22-NATIVO · las 21 de video y audio viven en proceso: el censo las cuenta.
+  registrarPackVideo();
   const enProceso = getAllToolNames();
   const aqui = path.dirname(fileURLToPath(import.meta.url));
   const ruta = path.join(aqui, "..", CATALOGO);

@@ -20,7 +20,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 
-const CACHE = "C:\\Users\\usuario\\AppData\\Local\\npm-cache\\_npx\\eea2bd7412d4593b\\node_modules\\@upstash\\context7-mcp\\dist\\index.js";
+const CACHE = "C:\\Users\\BirdBox\\AppData\\Local\\npm-cache\\_npx\\eea2bd7412d4593b\\node_modules\\@upstash\\context7-mcp\\dist\\index.js";
 const TIMEOUT_MS = 45000;
 
 if (!fs.existsSync(CACHE)) {

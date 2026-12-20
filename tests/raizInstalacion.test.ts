@@ -61,7 +61,7 @@ const disco = (...casas: string[]) => (ruta: string) =>
 console.log("\n1) La casa se reconoce por sus marcas, no por el cwd\n");
 
 {
-  const APP = "C:\\Users\\usuario\\Downloads\\CerebroNico-IDE-v1.60.18";
+  const APP = "C:\\Users\\BirdBox\\Downloads\\CerebroNico-IDE-v1.60.18";
   const d = decidirRaizInstalacion(
     { cwd: "C:\\Windows\\System32", plataforma: "win32", modo: "empaquetado", carpetaDelModulo: APP + "\\dist" },
     disco(APP),

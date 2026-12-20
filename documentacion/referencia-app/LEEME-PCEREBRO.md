@@ -5,7 +5,7 @@ Edición PC **1.0.50**, sin subida de versión. Un solo paquete incorpora el par
 ## Aplicar en Windows
 
 1. Detén la IDE y sus tareas. Conserva tus archivos y respaldos.
-2. Extrae la carpeta `PCEREBRO-R31R4-RAIZ` dentro de la raíz completa de tu instalación: `C:\Users\usuario\Downloads\CNpc 1050\CerebroNico-PC-v1.0.50-COMPLETO`.
+2. Extrae la carpeta `PCEREBRO-R31R4-RAIZ` dentro de la raíz completa de tu instalación: `C:\Users\BirdBox\Downloads\CNpc 1050\CerebroNico-PC-v1.0.50-COMPLETO`.
 3. Ejecuta `APLICAR-PCEREBRO.cmd` dentro de esa carpeta. También puedes hacerlo desde la raíz de la IDE:
 
 ```cmd

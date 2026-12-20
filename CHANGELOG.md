@@ -1,3 +1,34 @@
+## v1.0.50-r2 — Lo que la validación de Windows cazó (19/12/2026)
+
+Ocho rojos, dos de ellos míos y seis que ya venían rojos en el ZIP base. Todos cerrados y comprobados con el mismo criterio: reproducir, arreglar, repetir.
+
+- **`temp/` vuelve al paquete.** El ZIP anterior salió sin esa carpeta y cuatro suites que hacen `mkdtemp('temp\...')` daban ENOENT (`plantillasComplejasR14`, `previewR50`, `previewR51`, `previewR52`).
+- **`man-video_pista_borrar` deja de pisar la regla del motor.** Su manual competía en puntuación con la regla destructiva y le robaba el primer puesto en `motor-datos` y `motor-estructura`. Reescrito: sigue declarando que es destructivo y sin papelera, pero no desplaza a `rule-destructive`.
+- **`/api/health` vuelve a estar exento del freno del modo PC.** `bridgeFetch` devolvía bloqueo también para el saludo del puente, así que un puente vivo se leía como caído (`chatLibreR24`).
+- **El detector de imports de `resiliencia` ya no borra media entrada.** El quitador de comentarios se comía 300 KB de `server.ts` cuando aparecía un `/*` dentro de una cadena, y acusaba de «usado sin importar» a medio motor. Ahora respeta cadenas y plantillas.
+- **Ternario no-op eliminado** en `src/engine/modelTiers.ts` (`x ? kept : kept`).
+- **El techo de 800 archivos del motor de contexto ya no elige qué código se mira:** prioriza `src/`, `server/`, `scripts/` y `tests/` antes de cortar, para que un archivo nuevo en `docs/` no deje fuera `src/main.tsx` (`motorContexto`).
+- **`validacionIntegradaR11`, `censoSuites` y `resiliencia` respetan `siExiste: true`:** las cinco suites opcionales (cadenaModelos, doctorPuertos, limitesTurno, slotsSeguridad, sobreNoConfiable) están declaradas como opcionales a propósito; contarlas como fantasmas era marcar en rojo una decisión escrita. Una suite normal borrada sigue siendo rojo.
+- **Vallas alineadas con el código real:** `accesoHarnessR6` cuenta la llamada de red que `bridgeFetch` hace hoy (`pedirAlPuente`) y `atascoSandbox` busca el POST en `server/puenteCliente.ts`, que es donde vive la decisión.
+- **Evidencia:** `tsc --noEmit` 0 errores; `npm run build` OK; **466 suites ejecutadas una por una: 464 verdes, 2 rojas por entorno** (`hindsightResolucionR16` y `hindsightHibrido` necesitan `vendor/hindsight-agent-sdk/dist/index.js`, que no viaja en el paquete y falta también en el ZIP base original). Windows/SAPI/EXE siguen sin verificar acá.
+
+## Manual de transiciones y efectos (2026-12-19)
+
+- `manual-motor/MANUAL-VIDEO-TRANSICIONES-Y-EFECTOS.md`: tutorial de las 31 transiciones, los efectos de imagen y la cadena de audio, con la regla del silencio explicada y 10 plantillas.
+- `manual-motor/plantillas-video/`: 10 JSON listos (`herramienta`, `argumentos`, `cuando`, `mirar`), pensados para copiar y pegar.
+- `tests/plantillasVideo.test.ts`: cruza cada plantilla contra el motor (herramienta real, esquema real, transición en lista blanca, plan que paga con silencio, efectos que producen filtros, audio que respeta tono/velocidad). 111 comprobaciones.
+- `PROBAR-PLANTILLAS-VIDEO.cmd`: tipos + plantillas + censo de suites, en un doble clic.
+
+## v1.0.50 — R22-NATIVO: video y audio dentro del motor (19/12/2026)
+
+- **Las 21 herramientas de R22 son del motor, no de un CLI.** Pack builtin `video` (`src/engine/packVideo.ts`) registrado en `server.ts` y despachado antes del switch del núcleo; ya no se necesita `npx tsx scripts/video-herramientas.ts` ni pegar un bloque en el registro. El modelo las ve en su catálogo como cualquier otra.
+- **Esquema traducido, no recortado.** `src/engine/video/esquemaNativo.ts` convierte `{tipo, minimo, maximo, enum}` a JSON Schema y valida con el mismo criterio que el CLI, con la causa por parámetro (`$.opciones.fps`). Sin esta traducción las 21 quedaban con `properties: {}` (el defecto H-16/H-17 del puente MCP).
+- **Una sola raíz.** La escritura va a la obra confirmada de la sesión (`resolveSafePath(".")`, la misma de `write_file`); sin obra devuelve `{ok:false}` y no escribe en la instalación. `scripts/video-mundo.ts` gana `fijarRaiz()` y restaura la raíz en `finally`.
+- **Catálogo y presupuesto coherentes.** `"video"` es pack builtin (no gasta huecos MCP), 21 manuales nuevos, `HERRAMIENTAS-PUENTE.md` pasa a 126 (67 en proceso + 59 externas) y el techo de detalle de la nube rápida se deriva del catálogo (~100 chars/herramienta) en vez del 2400 fijo, que dejaba sin detalle a media lista.
+- **Vallas actualizadas sin aflojarlas:** `catalogoHerramientas` (67/126), `manualesCobertura` (techo proporcional al catálogo), `contratoAccion` (cuenta dinámica), `contrato-rutas.json` regenerado con `scripts/superficie.mjs` (11782 líneas, techo absoluto 13300).
+- **Evidencia:** `tsc --noEmit` 0 errores; `npm run build` OK (`dist/server.mjs` con el pack, `node --check` OK); motor 265/265; `tests/videoNativo.test.ts` 77/77; 16 suites afectadas verdes.
+- **Límite declarado:** ffmpeg corre con `spawnSync` (herencia de R21): el proceso queda ocupado durante un render. Windows, SAPI real, instalador/EXE y la corrida integral de `npm run validar` quedan para la máquina del usuario.
+
 ## v1.0.50 — Mesa de trabajo, editor ampliado y control del preview
 
 ### Corrección acumulativa Ollama nativo y Editor → Previsualizar (30/11/2026)
@@ -9,7 +40,6 @@
 - Ctrl+Alt+E abre Editor; Ctrl+Alt+P publica/verifica el proyecto; Ctrl+Alt+C vuelve al Chat. No cambian ni cancelan la selección del modelo.
 - Inferencia real Cloud/Windows, instalador y ACL siguen pendientes del usuario. No se sube versión.
 
-
 ### Cierre de empaquetado PC 1.0.50 (misma versión)
 
 - Botón Cerebro DB en Opciones → Motor, ruta confirmada por /health de :5103, censo y apertura autorizada sin shell; motor apagado no se declara sincronizado.
@@ -18,7 +48,6 @@
 - Resumen en limpio editable del hilo, archivo previo confirmado, interruptor del creador persistente y medición de frames sin prometer FPS.
 - Pruebas temporales portables mediante os.tmpdir; paquete fuente conserva build/icon.ico y excluye memoria_history y pin de proyecto de sesión.
 - No se sube versión. Instalador/EXE, ACL e inferencia en Windows pendientes del usuario; contexto/Gemini no se declaran resueltos.
-
 
 ### Ajuste en curso — PC 1.0.50: texturas y raíz de obra coherente
 
@@ -29,7 +58,6 @@
 - Sospecha DB: se sembró `.cerebro-db` en raíz/subcarpeta y no entró al censo ni al empaque. No reproduce el síntoma de Windows ni demuestra todos los caminos de arranque.
 - Rojos detectados al ejecutar el ritual: rutas nuevas sin contrato y cabecera provisional antes del asiento vigente del CHANGELOG. Se registraron las rutas y se dejó v1.0.50 como primer asiento; sin subir versión. Validación integral posterior: 13.142 comprobaciones, 351 suites, 0 fallos y 0 errores de tipos. Las huellas globales no fueron idénticas durante el ritual; no se declara estabilidad byte a byte. Se recompila y comprueba la fuente final por separado.
 
-
 - `list_files` y `/api/fs/tree` comparten el censo relativo a la misma autoridad que lectura y escritura; no recorren enlaces ni dependencias/estado interno.
 - La sincronización conserva su raíz durante el lote, mantiene un manifiesto de retiro por obra y verifica imports sin duplicar el prefijo del proyecto.
 - Una entrega por herramientas sin vallas puede poblar el editor vacío, exclusivamente tras confirmar proyecto abierto y coincidencia con la raíz del árbol. No reescribe el disco para hacerlo.
@@ -37,8 +65,6 @@
 - El preview rechaza otra raíz/hash y no usa un título coincidente como prueba de identidad. Sin acta exige index HTTP idéntico; servidores que transforman HTML sin acta quedan sin verificación, con explicación.
 - Verificación local definitiva: 13.102 comprobaciones, 350 suites, 0 fallos y 0 errores de tipos. Build completado; huellas de las fuentes comprobadas sin cambios durante el ritual. Mesa 10/10; generación con vallas 5/5; cuatro escenarios nativos 14/14. Prueba separada de módulos con disco y plantilla HTTP reales 7/7 (arranque IDE simulado).
 - No equivale a prueba del servidor monolítico completo, inferencia real, EXE, instalador ni ACL Windows. Puerta de empaquetado aún bloqueada por estado vivo `.cerebro-db` en instalación y ausencia del binario Electron Windows. No se ha entregado.
-
-
 
 - Editor en vista amplia dentro de la app, sin perder el chat.
 - Editor vacío al abrir, incluso restaurando el chat; archivos anteriores recuperables manualmente.
@@ -1910,7 +1936,6 @@ Consumidores del manual, todos verdes despues de la tanda: `abordaje` **57 · 0*
 `skillsPropias` **24 · 0**, `capasSkills` **25 · 0**, `bajoConsumo` **84 · 0**, `derivaDocumental`
 **38 · 0**, `rutasSistema` **137 · 0**.
 
-
 ### Medido en este árbol
 
 `escena3dCableada` **31 · 0** · `skillsPropias` **24 · 0** · `capasSkills` **25 · 0** ·
@@ -2289,29 +2314,21 @@ Cierre de la **FASE 16** (skills en tres capas con criterio de uso = F6 real). O
 ---
 ## v2.3.18 · 2026-11-06 · FASE 15: EL VIGILANTE DE SKILLS AHORA SE PUEDE CORRER
 
-
 Saneamiento del catálogo (F5 real). El plano decía que la herramienta «ya está escrita» señalando `skills/cn-vigilante-de-skills/SKILL.md`: **prosa dirigiendo a un agente**. Contra eso, dos objeciones y las dos se cierran acá: una revisión que no devuelve un número comparable entre corridas no es una revisión, y una revisión que no se puede vallar no existe. Este repo ya contó **cinco** casos de «escrito, verde y nunca registrado».
-
 
 - **`scripts/auditar-skills.mjs`**, y **`npm run skills:auditar`** / `skills:auditar:pc` (esta última apunta a `<pc>/.agents/.zcode/skills`). Caza `name != carpeta` —el defecto que deja media biblioteca inabarcable para quien indexa por ruta—, frente roto o ausente, nombre inválido o faltante, descripción ausente, cuerpo útilmente vacío, `SKILL.md` inexistente. **BOM y CRLF son ruido, no rojo**: un falso rojo enseña a ignorar los rojos.
 - **No arregla nada, y es deliberado.** El plano es literal: «la herramienta de auditoría sirve, el catálogo se arregla con ella, **el orden se decide con él delante**». La suite lo fija con la **huella sha256 del árbol antes y después de correrlo**: idéntica. Un script que renombrara 78 skills por su cuenta sería exactamente el cambio silencioso que este repo persigue desde la FASE 11.
 - **Lo que encontré al correrlo sobre el propio repo (y es el hallazgo del turno): 15 de las 200 skills eran de este proyecto y tenían el frente YAML ILEGIBLE.** La causa estaba en `generar-skills-cn.mjs:58`, que escribía `description: <texto>` **sin comillar**, y las descripciones dicen cosas como «…al proyecto android/ que compila: SDK piso…» — un escalar llano con «: » adentro no parsea (`bad indentation of a mapping entry`). Quince skills propias que cualquier consumidor que lea YAML simplemente **no ve**. Reparadas las quince y comillado el generador: `frontmatter_roto` pasó de **15 a 0**. El generador no se auditaba contra sí mismo; ahora sí.
-
 
 **Medido en `./skills` (200 skills):** antes 94 rotas (47 %) · ahora **79 rotas (40 %)**, con `nombre_distinto 78`, `nombre_invalido 13`, `sin_frontmatter 1`, `sin_descripcion 1`. Las 79 restantes son del catálogo de terceros (`ak-*`): se **informan**, no se toca una coma. Y **0 con `capa:` / 0 con `cuando_no_usar:`** — la FASE 16 arranca literalmente de cero, dato que valía la pena tener escrito antes de prometer capas.
 
-
-
 - **La segunda mitad del hallazgo, y la que duele más: `skillsPropias.test.ts`比对aba el frente contra el contrato con un regex de prefijo (`^description:\s*(.+)## v2.3.18 · 2026-11-06 · FASE 15: EL VIGILANTE DE SKILLS AHORA SE PUEDE CORRER
 
-
 Saneamiento del catálogo (F5 real). El plano decía que la herramienta «ya está escrita» señalando `skills/cn-vigilante-de-skills/SKILL.md`: **prosa dirigiendo a un agente**. Contra eso, dos objeciones y las dos se cierran acá: una revisión que no devuelve un número comparable entre corridas no es una revisión, y una revisión que no se puede vallar no existe. Este repo ya contó **cinco** casos de «escrito, verde y nunca registrado».
-
 
 - **`scripts/auditar-skills.mjs`**, y **`npm run skills:auditar`** / `skills:auditar:pc` (esta última apunta a `<pc>/.agents/.zcode/skills`). Caza `name != carpeta` —el defecto que deja media biblioteca inabarcable para quien indexa por ruta—, frente roto o ausente, nombre inválido o faltante, descripción ausente, cuerpo útilmente vacío, `SKILL.md` inexistente. **BOM y CRLF son ruido, no rojo**: un falso rojo enseña a ignorar los rojos.
 - **No arregla nada, y es deliberado.** El plano es literal: «la herramienta de auditoría sirve, el catálogo se arregla con ella, **el orden se decide con él delante**». La suite lo fija con la **huella sha256 del árbol antes y después de correrlo**: idéntica. Un script que renombrara 78 skills por su cuenta sería exactamente el cambio silencioso que este repo persigue desde la FASE 11.
 - **Lo que encontré al correrlo sobre el propio repo (y es el hallazgo del turno): 15 de las 200 skills eran de este proyecto y tenían el frente YAML ILEGIBLE.** La causa estaba en `generar-skills-cn.mjs:58`, que escribía `description: <texto>` **sin comillar**, y las descripciones dicen cosas como «…al proyecto android/ que compila: SDK piso…» — un escalar llano con «: » adentro no parsea (`bad indentation of a mapping entry`). Quince skills propias que cualquier consumidor que lea YAML simplemente **no ve**. Reparadas las quince y comillado el generador: `frontmatter_roto` pasó de **15 a 0**. El generador no se auditaba contra sí mismo; ahora sí.
-
 
 **Medido en `./skills` (200 skills):** antes 94 rotas (47 %) · ahora **79 rotas (40 %)**, con `nombre_distinto 78`, `nombre_invalido 13`, `sin_frontmatter 1`, `sin_descripcion 1`. Las 79 restantes son del catálogo de terceros (`ak-*`): se **informan**, no se toca una coma. Y **0 con `capa:` / 0 con `cuando_no_usar:`** — la FASE 16 arranca literalmente de cero, dato que valía la pena tener escrito antes de prometer capas.
 
@@ -2319,15 +2336,11 @@ Saneamiento del catálogo (F5 real). El plano decía que la herramienta «ya est
 
 **Vallas.** `auditoriaSkills` **27/27**, **registrada** en `validar.mjs` (catálogo 291). Se prueba corriéndola con `execFileSync` contra árboles sintéticos (cada defecto con su nombre) y contra el catálogo real, donde solo se exige sobre lo que el repo genera (`cn-*`: 0 rotas). Dos fallos míos que la suite cazó antes de salir: los retornos tempranos del auditor omitían `nombreCarpeta` (el defecto existía pero nadie podía nombrarlo) y una propiedad que llamé `salida` y leí como `stdout`.
 
-
 ### lo que este asiento NO dice
-
-
 
 - **No sé cómo está tu catálogo real.** El plano midió 229 skills / 36 rotas en `<pc>/.agents/.zcode/skills` el 06/11; ese árbol no está en el paquete. Corré `npm run skills:auditar:pc` y el acta te da los nombres, uno por línea, con qué dice cada `name:`.
 - No fusioné, no borré y no renombré ninguna skill, incluida ninguna de las 78 con `name != carpeta`: esa es la decisión que el plano reserva para Mario, delante del listado.
 - FASES 16, 17, 18 sin empezar; FASE 10 la inicia Mario; la UI sigue sin ofrecer los presets de permisos.
-
 
 ---
 ## v2.3.17 · 2026-11-06 · EL CHAT VUELVE A ACOMPAÑAR EL TEXTO (2 causas, las dos mías por accidente)
@@ -2956,7 +2969,6 @@ Tres frenos nuevos, todos con la evidencia nombrada:
 - embalaje: `_q.ts` (rascle de una corrida) había viajado en el ZIP de v2.3.0 y
   prendía rojo `resiliencia`. Salió del árbol.
 
-
  - Capturas 20:32 y 20:38: cabecera «servidor local caido» y espina «no contesta el
    SERVIDOR LOCAL» **junto a** «44 detectados en Ollama». Imposible si el 3000 estuviera
    muerto: los 44 los contesto el 3000. El servidor estaba sano; la interfaz mentia.
@@ -3195,7 +3207,6 @@ que el botón Reconectar esté y App se lo pase (leyendo el bloque JSX, no el or
 props), que `haceTexto` tenga una sola definición, que el `:3500` no se haya perdido, que
 `useLatido` haya salido del panel, y que **nadie tocó `index.css`, `ChatCenter.tsx`,
 `hormaChat.ts` ni `goteo.ts`**.
-
 
 ---
 ## v1.0.0 — 6 de noviembre de 2026 · LÍNEA BASE

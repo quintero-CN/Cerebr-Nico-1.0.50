@@ -141,7 +141,7 @@ Se agrupan por subsistema. "Estado" = qué pasó en la sesión (cerrado / propue
 |---|---|---|
 | `C:\Cerebronico` | **Raíz de datos** y, a la vez, **raíz servida por el sandbox `:3500`** | `[LOG:1]` "Raiz de datos: C:\Cerebronico"; `[LOG:69]` "Raíz de datos: C:\Cerebronico (la raíz no ha cambiado)"; `[M093]` `raizEfectiva: C:\Cerebronico` |
 | `C:\Cerebronico\<proyecto>\` (p. ej. `juego-autos\`) | Donde el agente *creía* que debía escribir | `[M094]`: "Yo estuve editando `juego-autos/` y el sandbox sirve la raíz"; `[M034]`: "El juego está en `juego-autos/`" |
-| `C:\Users\usuario\Downloads\v1.09\CerebroNico-IDE-v1.0.9\` | **Instalación del IDE**: `src/`, `dist/`, tests, `runtime\python-embed` | `[LOG:21]`, `[LOG:67]` "run node dist/server.mjs"; `[M116]`, `[M135]` editan `src/engine/...` ahí |
+| `C:\Users\BirdBox\Downloads\v1.09\CerebroNico-IDE-v1.0.9\` | **Instalación del IDE**: `src/`, `dist/`, tests, `runtime\python-embed` | `[LOG:21]`, `[LOG:67]` "run node dist/server.mjs"; `[M116]`, `[M135]` editan `src/engine/...` ahí |
 | `dist/` vs `/src/*` del propio IDE | `:3000` sirve `dist/` en modo producción y **Vite sirve `/src/*` en desarrollo** | `[LOG:66]` "Si cambiaste codigo, recompila el frente con npm run build - aca se sirve dist/"; `[LOG:76]` "Cliente: Vite en modo DESARROLLO (NODE_ENV=development). Vite transforma y sirve /src/*" |
 
 Es decir: **no es principalmente "absolutas vs relativas"**. Es **raíz de datos vs subcarpeta del proyecto** (el sandbox no baja de nivel), y encima **confusión de nivel de profundidad en los `src`**: el mismo `index.html` es correcto con `../vendor/three/three.module.js` dentro de `juego-autos/` y **roto** al copiarlo a la raíz, donde debe ser `./vendor/three/three.module.js`. Las absolutas y los `../` que escapan de la raíz sí existen como causa, pero producen **403** (no 404) por el guardia de L329.
@@ -199,7 +199,7 @@ El modelo cerró el caso como "era yo editando la carpeta equivocada" (`[M094]`)
 
 ### C.1 Versión exacta
 
-- **IDE: `v1.0.9`** — `appVersion: "1.0.9"` en el export; instalación en `C:\Users\usuario\Downloads\v1.09\CerebroNico-IDE-v1.0.9` (`[LOG:21]`, `[LOG:67]`, `[LOG:325]` prompt final: `C:\Users\usuario\Downloads\v1.09\CerebroNico-IDE-v1.0.9>`); `npm run cerebronico-ide@1.0.9` (`[LOG:67]`).
+- **IDE: `v1.0.9`** — `appVersion: "1.0.9"` en el export; instalación en `C:\Users\BirdBox\Downloads\v1.09\CerebroNico-IDE-v1.0.9` (`[LOG:21]`, `[LOG:67]`, `[LOG:325]` prompt final: `C:\Users\BirdBox\Downloads\v1.09\CerebroNico-IDE-v1.0.9>`); `npm run cerebronico-ide@1.0.9` (`[LOG:67]`).
 - **Componente de chat**: el modelo describe reescrituras del autoscroll en **v1.67.1, v2.3.2, v2.3.9, v2.3.12, v2.3.17** y un contrato roto en **v1.98.0** (`[M118]`: "El autoscroll ya se reescribió varias veces (v1.67.1, v2.3.2, v2.3.9, v2.3.12, v2.3.17) y **el defecto sigue**"; `[M135]`: "Ese contrato existe porque el teletransporte por gota **fue el defecto original de v1.98.0**"). Son **numeraciones internas del componente**, no del producto: conviven con `1.0.9`. **No hay una versión de release nueva al cierre**: los cinco parches quedaron en el árbol de `src/` sin bump ni build publicado.
 - **Modelo activo al exportar**: `deepseek-v4-1-flash-1017` (provider `mistral`); durante la sesión hubo relevos automáticos a `openrouter/auto`, `mistral-code-latest`, `mistral-code-fim-latest`, `glm-4.5-flash` (`[M121]`–`[M123]`).
 - **Export**: `2026-11-08T06:53:44Z`. Última actividad del resguardo: `06:53:54Z`, 27 archivos (`[LOG:882]`).

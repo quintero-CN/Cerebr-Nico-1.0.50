@@ -61,7 +61,7 @@ for(const persistir of ['0','1']) test('selector humano abre fuentes IDE sin cop
 });
 
 test('permisos nuevos del puente: barras Windows y POSIX sin ampliar la autorización',()=>{
- const ideWin=String.raw`C:\Users\usuario\Downloads\IDE con espacios`;
+ const ideWin=String.raw`C:\Users\BirdBox\Downloads\IDE con espacios`;
  const externaWin=String.raw`D:\proyecto externo`;
  const permisos=[externaWin,ideWin.replace(/\\/g,'/')];
  // Reproduce la comparación anterior que fallaba sólo en Windows.
@@ -69,7 +69,7 @@ test('permisos nuevos del puente: barras Windows y POSIX sin ampliar la autoriza
  assert(tieneRaizPuente(permisos,ideWin));
  assert(tieneRaizPuente(permisos,ideWin.replace(/\\/g,'/')));
  assert(permisos.includes(externaWin)); // La entrada previa no se reescribe.
- for(const noAutorizada of [String.raw`C:\Users\usuario\Downloads`,ideWin+'-hermana',ideWin+String.raw`\server`,'C:\\',String.raw`C:\Users\usuario`]){
+ for(const noAutorizada of [String.raw`C:\Users\BirdBox\Downloads`,ideWin+'-hermana',ideWin+String.raw`\server`,'C:\\',String.raw`C:\Users\BirdBox`]){
   assert.equal(tieneRaizPuente(permisos,noAutorizada),false,noAutorizada);
  }
  assert(tieneRaizPuente(['/tmp/IDE con espacios'],'/tmp/IDE con espacios'));

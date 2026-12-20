@@ -153,9 +153,9 @@ seccion("\n── 9 · LAS FRASES TEXTUALES DEL USUARIO (v1.99.1) ────�
   afirmar("y ahi sí corrige `codigo`, que no es forma válida", r.texto.includes("código"), r.texto);
 }
 {
-  const r = corregirLinea("ruta: C:\\Users\usuario\Downloads\Nueva carpeta\app.py y pyton javascrip", "auto");
+  const r = corregirLinea(String.raw`ruta: C:\Users\BirdBox\Downloads\Nueva carpeta\app.py y pyton javascrip`, "auto");
   afirmar("★ la ruta con espacios sigue intacta (era el error que hacía concluir «no existe»)",
-    r.texto.includes("C:\\Users\usuario\Downloads\Nueva carpeta\app.py"), r.texto);
+    r.texto.includes(String.raw`C:\Users\BirdBox\Downloads\Nueva carpeta\app.py`), r.texto);
   afirmar("y los tecnicismos mal escritos se corrigen", r.texto.includes("python") && r.texto.includes("javascript"), r.texto);
 }
 {

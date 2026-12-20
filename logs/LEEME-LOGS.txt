@@ -1,0 +1,1 @@
+Carpeta de logs del puente y del arranque. Se crea vacía; el puente escribe aquí.

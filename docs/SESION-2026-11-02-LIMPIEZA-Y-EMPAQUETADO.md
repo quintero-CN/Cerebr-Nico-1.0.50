@@ -82,7 +82,7 @@ los 6 de `fondos/`, `favicon.ico`, `icon.png`, `icono-cerebronico.png`,
 
 **Comando seguro (borra y reconstruye sin ventana de caída):**
 ```
-cd /d "C:\Users\usuario\Downloads\CerebroNico-IDE-v2.0.0\app" && rmdir /s /q dist && npm run build
+cd /d "C:\Users\BirdBox\Downloads\CerebroNico-IDE-v2.0.0\app" && rmdir /s /q dist && npm run build
 ```
 
 ---
@@ -125,7 +125,7 @@ sitios. Ese doble camino es el mismo que dejó a Ollama bloqueado en la v1.45.6 
 
 ### 6.1 Paquete existente (01/11 02:44) — VERIFICADO
 
-En `C:\Users\usuario\Downloads\`:
+En `C:\Users\BirdBox\Downloads\`:
 
 | Archivo | Bytes |
 |---|---:|
@@ -146,14 +146,14 @@ copy /b parte1-de-4.zip+parte2-de-4.zip+parte3-de-4.zip+parte4-de-4.zip CerebroN
 
 ### 6.2 Paquete nuevo (02/11) — EN CURSO / FALLIDO
 
-`C:\Users\usuario\Downloads\CN-v2.1.0\CerebroNico-IDE-v2.1.0.zip` → **0 bytes** al
+`C:\Users\BirdBox\Downloads\CN-v2.1.0\CerebroNico-IDE-v2.1.0.zip` → **0 bytes** al
 momento de la verificación. Un `powershell.exe` (PID 11204) seguía vivo comprimiendo.
 `Compress-Archive` crea el fichero al empezar y escribe al final, así que 0 bytes durante
 el proceso es esperado — pero **no está confirmado que termine bien**.
 
-**Script de partición listo:** `C:\Users\usuario\Downloads\CN-v2.1.0\partir.js` — parte el
+**Script de partición listo:** `C:\Users\BirdBox\Downloads\CN-v2.1.0\partir.js` — parte el
 zip en 4 trozos iguales y verifica que la suma coincida con el original. Ejecutar con
-`node C:\Users\usuario\Downloads\CN-v2.1.0\partir.js` **después** de que el zip tenga
+`node C:\Users\BirdBox\Downloads\CN-v2.1.0\partir.js` **después** de que el zip tenga
 tamaño > 0.
 
 ### 6.3 Qué excluye el empaquetado (criterio de `package.json` → `build.files`)
@@ -216,7 +216,7 @@ Verificado en el listado de `app/`:
 |---|---|
 | `C:\Cerebronico\.cerebronico\espejos` | **existe, VACÍA** (0 entradas) |
 | `C:\Cerebronico\.cerebro-db\espejos` | **no existe** |
-| `C:\Users\usuario\.cerebronico\espejos` | **no existe** (ni siquiera existe `.cerebronico` en el home) |
+| `C:\Users\BirdBox\.cerebronico\espejos` | **no existe** (ni siquiera existe `.cerebronico` en el home) |
 
 **Por qué está vacía:** los 8 espejos que funcionan (`matematicos`, `artes`, `codigos`,
 `lenguajes`, `planificadores`, `disenios`, `cientificos`, `cuantico`) son **código interno

@@ -16,12 +16,12 @@ Romper con el corporativismo aburrido de las landing pages de IA. Diseño brutal
 - **`herramientas.html` (Matriz de las 97 Herramientas):**
   - Buscador filtrable de las 97 capacidades deterministas (creación web, auditorías WCAG/rendimiento, memoria híbrida, git).
 - **`galeria.html` (El Laboratorio Visual):**
-  - Exposición de las fotos del directorio `C:\Users\usuario\Downloads\cerebro fotos` integradas mediante `insertar_imagen`.
+  - Exposición de las fotos del directorio `C:\Users\BirdBox\Downloads\cerebro fotos` integradas mediante `insertar_imagen`.
 
 ---
 
 ### 3. Inventario de Herramientas del Creador a Utilizar
-1. **`ingresar_archivo_workspace` / `insertar_imagen`**: Procesamiento e incorporación segura de las fotos desde `C:\Users\usuario\Downloads\cerebro fotos` a `assets/`.
+1. **`ingresar_archivo_workspace` / `insertar_imagen`**: Procesamiento e incorporación segura de las fotos desde `C:\Users\BirdBox\Downloads\cerebro fotos` a `assets/`.
 2. **`crear_sitio_multipagina`**: Generación inicial de la estructura con paleta oscura (`noche`) y tipografía de sistema/mono.
 3. **`crear_pwa`**: Conversión a aplicación web progresiva con caché offline (Service Worker).
 4. **`generar_schema_jsonld`**: Inyección de metadatos estructurados (SoftwareApplication / Organization).
@@ -46,7 +46,7 @@ Romper con el corporativismo aburrido de las landing pages de IA. Diseño brutal
 
 ```cerebronico:plan
 {"tasks":[
-{"id":"t1","description":"Analizar archivos de imagen en C:\\Users\\usuario\\Downloads\\cerebro fotos para catálogo.","tipo":"investigar"},
+{"id":"t1","description":"Analizar archivos de imagen en C:\\Users\\BirdBox\\Downloads\\cerebro fotos para catálogo.","tipo":"investigar"},
 {"id":"t2","description":"Definir estructura de datos del sitio y esquema JSON-LD.","tipo":"crear"},
 {"id":"t3","description":"Forjar esqueleto del sitio multipágina con paleta 'noche'.","tipo":"crear"},
 {"id":"t4","description":"Integrar imágenes y configurar PWA.","tipo":"modificar"},
@@ -56,11 +56,11 @@ Romper con el corporativismo aburrido de las landing pages de IA. Diseño brutal
 
 ### Aduana del Árbol: Autorización de Activos
 
-He detectado fotos en `C:\Users\usuario\Downloads\cerebro fotos`. Para proceder, necesito listar los archivos encontrados y obtener tu consentimiento para añadirlos al proyecto, ya que no son código fuente y entran bajo las reglas de protección.
+He detectado fotos en `C:\Users\BirdBox\Downloads\cerebro fotos`. Para proceder, necesito listar los archivos encontrados y obtener tu consentimiento para añadirlos al proyecto, ya que no son código fuente y entran bajo las reglas de protección.
 
-¿Deseas que liste el contenido de dicha carpeta para que selecciones cuáles añadir al sitio, o prefieres continuar sin activos gráficos por ahora?Listando archivos en C:\Users\usuario\Downloads\cerebro fotos para evaluar activos antes de integrar, paso único.
+¿Deseas que liste el contenido de dicha carpeta para que selecciones cuáles añadir al sitio, o prefieres continuar sin activos gráficos por ahora?Listando archivos en C:\Users\BirdBox\Downloads\cerebro fotos para evaluar activos antes de integrar, paso único.
 
-Analizando error de ruta: intentaré listar `C:\Users\usuario` para verificar permisos y formato de acceso.
+Analizando error de ruta: intentaré listar `C:\Users\BirdBox` para verificar permisos y formato de acceso.
 
 El puente de acceso a carpetas externas no está operativo; cambiaré de enfoque para explorar la raíz del proyecto actual y definir la estructura del sitio CerebroNico.
 

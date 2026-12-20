@@ -60,6 +60,8 @@ const SALTAR_DIR = new Set([
   "node_modules", ".git", ".svn", ".hg", "dist", "build", "out", "bin", "obj",
   "__pycache__", ".venv", "venv", "env", ".next", ".nuxt", ".cache", ".turbo",
   ".cerebro-db", ".proyectos", ".creador", ".vite", "coverage", "target",
+  // Ruido de cualquier volumen Windows: no aporta al proyecto y suele negar permisos.
+  "$recycle.bin", "system volume information",
 ]);
 
 const TOPE_ARCHIVOS = 20000;
@@ -193,8 +195,18 @@ function escribirEstado(proyectoRoot: string, e: EstadoVinculacion | null): void
 function raizVetada(resuelta: string): string | null {
   const norm = resuelta.replace(/[\\/]+$/, "");
   const path_ = norm.toLowerCase();
-  // Raíz de unidad Windows ("c:", "c:\") o POSIX ("/")
-  if (/^[a-z]:$/i.test(norm) || norm === "/" || norm === "") return "es la raíz de una unidad: elige una carpeta concreta dentro";
+  // v1.0.51 · UNIDAD EXTRAÍBLE / SECUNDARIA.
+  // Antes cualquier raíz de unidad se vetaba, así que un pendrive (E:) o el
+  // volumen de recuperación donde vive el BCD (F:) no se podían vincular y el
+  // agente quedaba encerrado. La raíz del DISCO DEL SISTEMA sigue vetada; las
+  // demás se aceptan enteras (el escaneo tiene topes de 20.000 archivos/2 GB).
+  if (/^[a-z]:$/i.test(norm)) {
+    const unidad = norm.slice(0, 2).toLowerCase();
+    const sistema = (process.env.SystemDrive || "C:").slice(0, 2).toLowerCase();
+    if (unidad === sistema) return "es la raíz del disco del sistema: elegí una carpeta concreta dentro";
+    return null;
+  }
+  if (norm === "/" || norm === "") return "es la raíz de una unidad: elegí una carpeta concreta dentro";
   const prohibidas = [
     path.join(process.env.SystemRoot || "C:\\Windows").toLowerCase(),
     path.join(process.env.ProgramFiles || "C:\\Program Files").toLowerCase(),

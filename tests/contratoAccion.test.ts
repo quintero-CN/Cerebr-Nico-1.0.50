@@ -163,8 +163,8 @@ console.log("\n3. UN SOLO ESTÁNDAR · el mismo preámbulo para el canal nativo 
   comprobar("el presupuesto derivado CRECE con el catálogo (no es el 6000 fijo que envejeció)",
     presGrande.recomendado > 6000 && presGrande.recomendado >= presGrande.suelo && presRapida.recomendado > 6000);
   const corto = buildContratoDeAccion({ nombresNativos: [], nombresEjecutables: TODO, provider: "groq", presupuesto: 6000 });
-  comprobar("a 6000 (corto para 46 manuales) el recorte se DECLARA con su cuenta, nunca en silencio",
-    !corto.includes("recortado") || /inventario recortado: \d+ de 46\./.test(corto));
+  comprobar(`a 6000 (corto para ${TODO.length} manuales) el recorte se DECLARA con su cuenta, nunca en silencio`,
+    !corto.includes("recortado") || new RegExp(`inventario recortado: \\d+ de ${TODO.length}\\.`).test(corto));
 }
 
 // ════════════════════════════════════════════════════════════════════════

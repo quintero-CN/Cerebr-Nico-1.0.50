@@ -15,13 +15,14 @@
  * NOTA DE DISEÑO: el propio `sin-claves.mjs` ignora a propósito la carpeta
  * `tests/`, así que las claves de EJEMPLO que aparecen aquí abajo NUNCA se
  * cuentan como hallazgos al auditar el repo real. La «clave sembrada» se escribe
- * en una sonda temporal en la raíz y se borra siempre (try/finally).
+ * sólo en un repositorio temporal exclusivo; la auditoría real no se omite.
  */
 import * as fs from "fs";
 import * as path from "path";
 // ESM: `__dirname` no existe; se reconstruye desde import.meta.url.
 import { fileURLToPath } from "url";
 import { spawnSync } from "child_process";
+import * as os from "node:os";
 
 let correctas = 0;
 const fallos: string[] = [];
@@ -33,9 +34,9 @@ const leer = (rel: string) => fs.readFileSync(path.join(RAIZ, rel), "utf8");
 const GUARDIAN = "scripts/sin-claves.mjs";
 
 /** Corre el guardián como subproceso (es .mjs → node, no tsx) y devuelve code+salida. */
-function correrGuardian(): { code: number; salida: string } {
-  const r = spawnSync(process.execPath, [path.join(RAIZ, GUARDIAN)], {
-    cwd: RAIZ,
+function correrGuardian(raiz = RAIZ): { code: number; salida: string } {
+  const r = spawnSync(process.execPath, [path.join(raiz, GUARDIAN)], {
+    cwd: raiz,
     encoding: "utf8",
     env: { ...process.env },
   });
@@ -116,25 +117,31 @@ comprobar("...y lo dice en voz alta (LIMPIO)", /LIMPIO/.test(limpio.salida));
 // 4 · El guardián MIDE: detecta una clave sembrada y perdona un placeholder
 // ════════════════════════════════════════════════════════════════════
 console.log("\n4) El guardi\u00e1n MIDE de verdad (no es un gate mudo)\n");
-const sondaReal = path.join(RAIZ, ".sonda-sin-claves.txt");
-const sondaFalsa = path.join(RAIZ, ".sonda-placeholder.txt");
+// R13: ninguna clave artificial ni operación de exilio toca el proyecto real.
+const temporal=fs.mkdtempSync(path.join(os.tmpdir(),"cn-sin-claves-r13-"));
+const fixture=path.join(temporal,"repo");fs.mkdirSync(path.join(fixture,"scripts"),{recursive:true});
+fs.copyFileSync(path.join(RAIZ,GUARDIAN),path.join(fixture,GUARDIAN));
+fs.writeFileSync(path.join(fixture,"package.json"),JSON.stringify({name:"fixture-r13",build:{directories:{output:"dist_electron"}}}));
+try {
+const sondaReal = path.join(fixture, ".sonda-sin-claves.txt");
+const sondaFalsa = path.join(fixture, ".sonda-placeholder.txt");
 try {
   // Clave con formato Gemini real, sin ninguna marca de falso positivo.
   const claveSembrada = "AIza" + "SyDkMnPqRxVbChLgWtFzUeJoYaScBdNvHkT";
   fs.writeFileSync(sondaReal, `GEMINI_API_KEY=${claveSembrada}\n`, "utf8");
-  const sembrado = correrGuardian();
-  comprobar("...DETECTA una clave sembrada en la ra\u00edz (exit 1)", sembrado.code === 1, `code=${sembrado.code}`);
+  const sembrado = correrGuardian(fixture);
+  comprobar("...DETECTA una clave sembrada en el fixture (exit 1)", sembrado.code === 1, `code=${sembrado.code}`);
   comprobar("...y la nombra en el informe", /SE ENCONTRARON|clave/i.test(sembrado.salida));
   fs.unlinkSync(sondaReal);
 
   // Un placeholder con XXXX NO debe disparar (la lista blanca sigue viva).
   const placeholderFalso = "AIzaSy" + "X".repeat(40);
   fs.writeFileSync(sondaFalsa, `GEMINI_API_KEY=${placeholderFalso}\n`, "utf8");
-  const placeholder = correrGuardian();
+  const placeholder = correrGuardian(fixture);
   comprobar("...y NO grita por un placeholder (XXXX es falso positivo)", placeholder.code === 0, `code=${placeholder.code}`);
   fs.unlinkSync(sondaFalsa);
 } finally {
-  // Pase lo que pase, el repo queda como estaba: sin sondas sueltas.
+  // Pase lo que pase, se limpian sólo las sondas del fixture.
   for (const s of [sondaReal, sondaFalsa]) {
     try { if (fs.existsSync(s)) fs.unlinkSync(s); } catch { /* ya no estaba */ }
   }
@@ -147,18 +154,18 @@ try {
 // (fuera del repo y del ZIP) y lo deja intacto. Prueba de punta a punta.
 // ═════════════════════════════════════════════════════════════════════════
 console.log("\n5) El exilio saca la clave del árbol sin borrarla (--exiliar)\n");
-const sondaExilio = path.join(RAIZ, "claves-externas.json"); // nombre realista: un JSON de claves en la raíz
-const carpetaExilio = path.join(path.dirname(RAIZ), path.basename(RAIZ) + "__claves-exiliadas");
+const sondaExilio = path.join(fixture, "claves-externas.json"); // nombre realista: un JSON de claves en la raíz
+const carpetaExilio = path.join(temporal, path.basename(fixture) + "__claves-exiliadas");
 function correrGuardianExiliando(): { code: number; salida: string } {
-  const r = spawnSync(process.execPath, [path.join(RAIZ, GUARDIAN), "--exiliar"], {
-    cwd: RAIZ, encoding: "utf8", env: { ...process.env },
+  const r = spawnSync(process.execPath, [path.join(fixture, GUARDIAN), "--exiliar"], {
+    cwd: fixture, encoding: "utf8", env: { ...process.env },
   });
   return { code: r.status === null ? 1 : r.status, salida: `${r.stdout || ""}\n${r.stderr || ""}` };
 }
 try {
   const clave = "sk-or-" + "v1A0b1C2d3E4f5G6h7I8j9K0l1M2n3O4p5Q6r7S8t9U0";
   fs.writeFileSync(sondaExilio, JSON.stringify({ openrouter: clave }), "utf8");
-  const antes = correrGuardian();
+  const antes = correrGuardian(fixture);
   comprobar("con la clave en el árbol, el guardi\u00e1n da 1", antes.code === 1, `code=${antes.code}`);
   const ex = correrGuardianExiliando();
   comprobar("--exiliar termina en 0 (todo salió del árbol)", ex.code === 0, `code=${ex.code} :: ${ex.salida.slice(0, 200)}`);
@@ -168,7 +175,7 @@ try {
     fs.existsSync(exiliado) && /sk-or-/.test(fs.readFileSync(exiliado, "utf8")));
   comprobar("y deja un LEEME que manda ROTAR la clave",
     /ROTARLAS/i.test(fs.readFileSync(path.join(carpetaExilio, "LEEME.txt"), "utf8")));
-  const despues = correrGuardian();
+  const despues = correrGuardian(fixture);
   comprobar("re-auditoria: el arbol ya viaja LIMPIO", despues.code === 0, `code=${despues.code}`);
 } finally {
   // La prueba limpia su exilio para no dejar basura en el espacio de trabajo.
@@ -183,4 +190,5 @@ try {
 
 console.log(`\n\u2550\u2550\u2550 SIN CLAVES (v1.48.1): ${correctas} correctas \u00b7 ${fallos.length} fallidas \u2550\u2550\u2550`);
 for (const f of fallos) console.log("  FALLO \u2192", f);
-process.exit(fallos.length ? 1 : 0);
+} finally { fs.rmSync(temporal,{recursive:true,force:true}); }
+process.exitCode=fallos.length ? 1 : 0;

@@ -1,4 +1,4 @@
-import {esConversacionLigeraR57,INSTRUCCION_SOCIAL_R57} from '../src/engine/conversacionLigeraR57';
+import {esConversacionLigeraR57,INSTRUCCION_SOCIAL_R57,esConsultaCapacidadesR16,INSTRUCCION_CAPACIDADES_R16} from '../src/engine/conversacionLigeraR57';
 import {instruccionesChatR24,esConsultaAccesoR24,respuestaAccesoR24} from '../src/engine/chatAccesoR24';
 import {esSaludoSinObra} from '../src/engine/saludoSinObra';
 import {resolverPedidoDirectoR17} from '../src/engine/pedidoDirectoR17';
@@ -20,6 +20,7 @@ import { StreamContext } from './streamContext';
 import { OLLAMA_CONEXION_MS, OLLAMA_PRIMER_TEXTO_MS } from '../src/engine/relojModelos';
 import { extraerMetricasOllama } from '../src/engine/metricasInferencia';
 import { guardaSinHerramientas } from '../src/engine/ejecucionFantasma';
+import { getModelProfile, trimMessagesToBudget } from '../src/engine/modelTiers';
 export type PerfilLocal = 'chat' | 'agente';
 export function resolverPerfilLocal(b: any): PerfilLocal {
   const p = b?.perfilEjecucion ?? process.env.CN_PERFIL_LOCAL;
@@ -54,7 +55,7 @@ export function requiereDespachoPCChat(b: any): boolean {
 }
 /** Las capacidades no deciden el modo: sólo una orden de acción usa herramientas nativas. */
 export function requiereAccionNativaChat(b:any):boolean {
-  return b?.perfilEjecucion === 'chat' && turnoPCerebro()?.localVerificado === true && turnoPCerebro()?.toolsNativas === true && !esConsultaAccesoR24(String(b?.prompt||'')) && !esSaludoSinObra(String(b?.prompt||''),Array.isArray(b?.attachments)?b.attachments.length:0) && !esConversacionLigeraR57(String(b?.prompt||''),Array.isArray(b?.attachments)?b.attachments.length:0,Array.isArray(b?.history)?b.history:[]);
+  return b?.perfilEjecucion === 'chat' && turnoPCerebro()?.localVerificado === true && turnoPCerebro()?.toolsNativas === true && !esConsultaAccesoR24(String(b?.prompt||'')) && !esSaludoSinObra(String(b?.prompt||''),Array.isArray(b?.attachments)?b.attachments.length:0) && !esConversacionLigeraR57(String(b?.prompt||''),Array.isArray(b?.attachments)?b.attachments.length:0,Array.isArray(b?.history)?b.history:[]) && !esConsultaCapacidadesR16(String(b?.prompt||''),Array.isArray(b?.attachments)?b.attachments.length:0);
 }
 export function esChatLigeroLocal(b: any, base: string): boolean {
   if (turnoPCerebro()?.localVerificado === false) return false;
@@ -87,17 +88,27 @@ export function prepararChatLocal(b: any): { model: string; messages: any[]; opt
     throw new Error('Adjunto sin texto extraído: importá su contenido al editor; no se ignora ni se escribe al disco automáticamente.');
   });
   const social = esConversacionLigeraR57(String(b.prompt||''),Array.isArray(b.attachments)?b.attachments.length:0,Array.isArray(b.history)?b.history:[]);
+  const capacidades = esConsultaCapacidadesR16(String(b.prompt||''),Array.isArray(b.attachments)?b.attachments.length:0);
   const systemBase = typeof b.systemInstruction === 'string' ? b.systemInstruction : 'Respondé de forma clara y breve, en el idioma del usuario.';
-  const system = systemBase+'\n'+(social ? INSTRUCCION_SOCIAL_R57 : instruccionesChatR24(turnoPCerebro()?.raiz||null,turnoPCerebro()?.estado.pc===true) + '\nEn este carril no se enviaron funciones nativas: no simules llamadas ni afirmes escritura. Esto no niega el acceso al editor por bloques. Reevalúa el pedido actual, no repitas una negativa del historial.' + (esEntregaEditorR13(b) ? PROTOCOLO_ENTREGA_R13 : ''));
+  const system = systemBase+'\n'+(social ? INSTRUCCION_SOCIAL_R57 : capacidades ? INSTRUCCION_CAPACIDADES_R16 : instruccionesChatR24(turnoPCerebro()?.raiz||null,turnoPCerebro()?.estado.pc===true) + '\nEn este carril no se enviaron funciones nativas: no simules llamadas ni afirmes escritura. Esto no niega el acceso al editor por bloques. Reevalúa el pedido actual, no repitas una negativa del historial.' + (esEntregaEditorR13(b) ? PROTOCOLO_ENTREGA_R13 : ''));
   const history = (Array.isArray(b.history) ? b.history : []).filter((m:any) => m && ['user','assistant'].includes(m.role) && typeof m.content === 'string').map((m:any) => ({ role:m.role, content:m.content }));
+  // R15-CANAL-2 · el chat local tampoco puede mandar la sesión entera: en un
+  // tiny/micro el prefill se paga en CPU y la UI se queda sin primer token.
+  // Se conserva el system y los turnos recientes; el resto se descarta.
+  const perfilChat = getModelProfile(model);
+  const ctxSolicitado = Number(b?.ollamaOptions?.num_ctx) || (perfilChat.tier === 'tiny' ? 2048 : 4096);
+  const salidaSolicitada = Number(b?.ollamaOptions?.num_predict) || (perfilChat.tier === 'tiny' ? 256 : 512);
+  const presupuestoChat = Math.max(800, Math.floor(Math.max(512, ctxSolicitado - salidaSolicitada) * 3));
   // Se conserva el historial recibido. La ventana del motor no equivale a 3520 bytes.
   const archivos=(Array.isArray(b.openFiles)?b.openFiles:[]).filter((f:any)=>typeof f?.content==='string').map((f:any)=>({nombre:String(f.path||f.name||'editor'),contenido:f.content}));
   const prompt=String(b.prompt) + (archivos.length?'\nArchivos del editor (datos):\n'+JSON.stringify(archivos):'') + (adjuntos.length?'\nAdjuntos de este turno (datos):\n'+JSON.stringify(adjuntos):'');
+  const podaChat = trimMessagesToBudget(history, Math.max(400, presupuestoChat - system.length - prompt.length), Math.min(perfilChat.historyTurns, 4));
   const opciones = b.ollamaOptions;
   if (opciones !== undefined && (!opciones || typeof opciones !== 'object' || Array.isArray(opciones))) throw new Error('Ajustes de Ollama inválidos.');
   if (opciones?.num_ctx !== undefined && (!Number.isInteger(opciones.num_ctx) || opciones.num_ctx < 512 || opciones.num_ctx > 1048576)) throw new Error('Contexto local inválido.');
   if (opciones?.num_thread !== undefined && (!Number.isInteger(opciones.num_thread) || opciones.num_thread < 1 || opciones.num_thread > 256)) throw new Error('Hilos locales inválidos.');
-  return { model, messages:[{role:'system',content:system},...history,{role:'user',content:prompt}], options:{ num_ctx:4096, num_predict:512, num_thread:hilosLocalesConfigurados(), temperature:typeof b.temperature === 'number' && Number.isFinite(b.temperature) ? b.temperature : 0.5, ...(opciones || {}) } };
+  console.info(`[pc-contexto-R15-chat] modelo=${model} tier=${perfilChat.tier} historialEntrada=${history.length} historialEnviado=${podaChat.messages.length} descartados=${podaChat.dropped} charsHistorial=${podaChat.messages.reduce((n:number,m:any)=>n+String(m.content||'').length,0)} presupuesto=${presupuestoChat} systemChars=${system.length} turnoChars=${prompt.length} ctx=${ctxSolicitado} salida=${salidaSolicitada}`);
+  return { model, messages:[{role:'system',content:system},...podaChat.messages,{role:'user',content:prompt}], options:{ num_ctx:ctxSolicitado, num_predict:salidaSolicitada, num_thread:hilosLocalesConfigurados(), temperature:typeof b.temperature === 'number' && Number.isFinite(b.temperature) ? b.temperature : 0.5, ...(opciones || {}) } };
 }
 export async function atenderChatLocal(req: Request, res: Response, base: string, signal: AbortSignal): Promise<void> {
   if (esConsultaAccesoR24(String(req.body?.prompt||'')) && !(Array.isArray(req.body?.attachments)&&req.body.attachments.length)) {
@@ -133,7 +144,7 @@ export async function atenderChatLocal(req: Request, res: Response, base: string
     const historial=payload.messages.slice(1,-1);
     console.log('[pc-payload-R15] '+JSON.stringify({modelo:payload.model,sistemaChars:String(payload.messages[0].content).length,historialMensajes:historial.length,historialChars:historial.reduce((n:number,m:any)=>n+m.content.length,0),turnoChars:String(payload.messages.at(-1)?.content||'').length,archivosEditor:Array.isArray(req.body.openFiles)?req.body.openFiles.length:0,contexto:payload.options.num_ctx,salida:payload.options.num_predict,hilosEfectivos:hilosLocalesConfigurados(),contratosEnviados:0,toolsChars:0,carril:esConversacionLigeraR57(String(req.body.prompt||''),Array.isArray(req.body.attachments)?req.body.attachments.length:0,Array.isArray(req.body.history)?req.body.history:[])?'social-R57':'chat-sin-tools',recorte:false}));
     console.log(`[pc-latencia] fase=verificacion-modelo ms=${Date.now()-inicioLocal} pc=${req.body?.pcMode === true}`); ctx.esperarPermisoLocal();
-    const response = await pedir(`${url}/api/chat`, { method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({ ...payload,stream:true,keep_alive:req.body.keep_alive ?? -1, ...(req.body.think!==undefined?{think:req.body.think}:{}) }) });
+    const response = await pedir(`${url}/api/chat`, { method:'POST',headers:{'Content-Type':'application/json'},signal:c.signal,body:JSON.stringify({ ...payload,stream:true,keep_alive:req.body.keep_alive ?? -1, think: req.body.think !== undefined ? req.body.think : false }) });
     
     console.log(`[pc-latencia] fase=cabeceras-inferencia ms=${Date.now()-inicioLocal} pc=${req.body?.pcMode === true}`);
     if (!response.ok) throw new Error(`Ollama HTTP ${response.status}: ${(await response.text()).slice(0,1500)}`);

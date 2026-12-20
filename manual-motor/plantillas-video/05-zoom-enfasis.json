@@ -1,0 +1,17 @@
+{
+  "id": "05-zoom-enfasis",
+  "herramienta": "video_render",
+  "cuando": "Una sola unión que necesita énfasis: el remate, la revelación, el dato fuerte.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "final",
+    "transicion": {
+      "nombre": "zoomin",
+      "duracion": 0.4,
+      "fronteras": [
+        1
+      ]
+    }
+  },
+  "mirar": "Que la frontera 1 tenga al menos 12 frames de aire a 30 fps (0,4 s)."
+}

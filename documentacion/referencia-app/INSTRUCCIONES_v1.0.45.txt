@@ -9,7 +9,7 @@ QUE ERA
   externo» y el .exe no se compila.
 
 COMO APLICARLO (sobre la carpeta cerebronico-ide-v1.0.44)
-  1. Descomprime este ZIP ENCIMA de C:\Users\usuario\Downloads\cerebronico-ide-v1.0.44
+  1. Descomprime este ZIP ENCIMA de C:\Users\BirdBox\Downloads\cerebronico-ide-v1.0.44
      (conserva las rutas: package.json, src\, scripts\, tests\, index.html).
   2. En esa carpeta:
        npm install

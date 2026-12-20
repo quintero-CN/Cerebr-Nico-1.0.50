@@ -129,9 +129,14 @@ def _cargar_permitidos():
             if herramienta in base_bin and herramienta not in datos_bin:
                 datos_bin.append(herramienta)
         cfg["binarios_permitidos"] = datos_bin
-        cfg["raices_extra"] = list(dict.fromkeys(
-            list(cfg_puente.get("raices_extra", [])) + list(cfg_datos.get("raices_extra", []))
-        )) if cfg_puente else list(cfg_datos.get("raices_extra", []))
+        # v1.0.51 · LAS RAÍCES NO SE FUSIONAN.
+        # La primera versión unía las raíces de las dos configuraciones y eso
+        # reabrió C:/Users/... aunque el fixture (y cualquier usuario) hubiera
+        # dejado la lista vacía. La config de datos manda sobre las raíces; la
+        # del puente solo aporta las tres herramientas de arranque. Así una
+        # lista restrictiva sigue siendo restrictiva.
+        if "raices_extra" not in cfg_datos and cfg_puente:
+            cfg["raices_extra"] = list(cfg_puente.get("raices_extra", []))
     if not cfg:
         return (
             ["node", "npm", "npx", "python", "python3", "pip", "git",
@@ -710,6 +715,18 @@ def _lectura_query_r29(qs):
 
 
 class PuenteHandler(http.server.BaseHTTPRequestHandler):
+    # R20-PUENTE · KEEP-ALIVE DE VERDAD (pedido: «el puente 5000 se cae mucho,
+    # que la conexión sea más persistente»).
+    # Antes hablaba HTTP/1.0: CADA respuesta cerraba su socket y un turno de
+    # agente abría decenas. En Windows esos sockets quedan en TIME_WAIT y el
+    # puente moría por WinError 10024 («demasiados sockets») — el mismo síntoma
+    # que este mismo archivo ya documenta en la cura del lazo de accept.
+    # Con HTTP/1.1 + Content-Length (lo pone el ÚNICO respondedor JSON de acá),
+    # el cliente reusa la conexión. `timeout` cierra la conexión ociosa a los
+    # 65 s: persistente sí, colgada para siempre no.
+    protocol_version = "HTTP/1.1"
+    timeout = 65
+
 
     # ═══════════════════════════════════════════════════════
     # LAS OPERACIONES: una implementación, dos puertas (v1.71.1)

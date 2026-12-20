@@ -19,7 +19,7 @@ Comparé árbol contra árbol, archivo por archivo (normalizando CRLF):
 `log de inicio.json` (pegaste la consola del lanzador) dice, literal:
 
 ```
-[INFO] Interprete Python para los packs: "C:\Users\usuario\Downloads\CerebroNico-IDE-v1.84.0\app\runtime\python-embed\python.exe"
+[INFO] Interprete Python para los packs: "C:\Users\BirdBox\Downloads\CerebroNico-IDE-v1.84.0\app\runtime\python-embed\python.exe"
 npm notice run cerebronico-ide@1.84.0 predev
 ```
 

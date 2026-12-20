@@ -1,0 +1,215 @@
+{
+  "parche": "R22",
+  "nombre": "Motor de Video y Audio Agentico",
+  "base": "CerebroNico-PC v1.0.50",
+  "reemplaza": "R21 (R22 lo incluye entero y suma el taller de herramientas)",
+  "fecha": "2026-12-19",
+  "tipo": "aditivo y evolutivo: render.ts evoluciona retrocompatiblemente; el resto suma archivos",
+  "instalacion": "APLICAR-R22.cmd desde la raiz del proyecto",
+  "no_modifica": [
+    "server.ts",
+    "src/**/videoGen.ts",
+    "validar.mjs",
+    "package.json",
+    "tests/**"
+  ],
+  "archivos_contejo": 36,
+  "archivos": [
+    {
+      "ruta": "APLICAR-R21.cmd",
+      "bytes": 2605,
+      "sha256": "64ac02d831524012b0dc030e452aa358e3e94bc62145ef673e9aff47712006ad"
+    },
+    {
+      "ruta": "APLICAR-R22.cmd",
+      "bytes": 2000,
+      "sha256": "728addf6f1bc8adf909b498e7db07135cb5c21ed9c6b6b6e69a60381faeb8793"
+    },
+    {
+      "ruta": "docs/evidencia-sincronia.mp4",
+      "bytes": 48311,
+      "sha256": "a74a04c61e37b177fd9c23677f4f2e93a62a01f0d4524b0aa815e239ce25dd86"
+    },
+    {
+      "ruta": "docs/herramientas-manifiesto.json",
+      "bytes": 23982,
+      "sha256": "b2ee23299cb13cd12af82caf9ebf92d97c86f8cac2c04160c09b4e1abc91c4db"
+    },
+    {
+      "ruta": "docs/INTEGRACION-R22.md",
+      "bytes": 2982,
+      "sha256": "af6b340fbba9906bed9d5efee7c32fa8f3be5cedf35271c17ac58a34ecfbdb74"
+    },
+    {
+      "ruta": "docs/R21-MOTOR-VIDEO-AGENTICO.md",
+      "bytes": 17022,
+      "sha256": "70f10f0b21c7f804ec0d2e6165cbe5c21dc78489560b14173197b2a754031d30"
+    },
+    {
+      "ruta": "docs/R22-MOTOR-VIDEO-AGENTICO.md",
+      "bytes": 4285,
+      "sha256": "00b68cabca30412f8ec4aaa880172328dd47ac9658828748935e5b84ce240491"
+    },
+    {
+      "ruta": "ejemplos/args-render-completo.json",
+      "bytes": 836,
+      "sha256": "bf3e871d2dfbe4875cff4919ea7c02c2c744300dac1b03673f692b87e07142c2"
+    },
+    {
+      "ruta": "guion-ejemplo.txt",
+      "bytes": 659,
+      "sha256": "28fcf01cc08bf63a72915eef25a3200a71aba01eedf7d993feed83733b9cff90"
+    },
+    {
+      "ruta": "LEEME-R21.md",
+      "bytes": 4358,
+      "sha256": "ceccfbf7b2b950f2d6ee9d8e5b9d7d7b1e0c646f05b967cef8376db32e671d0d"
+    },
+    {
+      "ruta": "LEEME-R22.md",
+      "bytes": 3595,
+      "sha256": "c12970cf59a4d81066472ed5ab91eee9546bbdfdd3ad71856ed935773b914680"
+    },
+    {
+      "ruta": "MANIFIESTO-R21.json",
+      "bytes": 4311,
+      "sha256": "3ac069df2a0fecc14049d58c849b591166b621d93afe5448db98e2c6d304d5d7"
+    },
+    {
+      "ruta": "PROBAR-R21.cmd",
+      "bytes": 1521,
+      "sha256": "693cd6f90e6087973749fc61d3fcedb14a0201f8b43a15df872df20b6af47047"
+    },
+    {
+      "ruta": "PROBAR-R22.cmd",
+      "bytes": 1075,
+      "sha256": "0b428574e135579e111055631e19544ff44db2f1a452685eb50ec95ac94a1842"
+    },
+    {
+      "ruta": "scripts/probar-render-r21.ts",
+      "bytes": 6333,
+      "sha256": "fe379fcd75795a0a8643beccab8872fd544fc54570c31152c97f3cfb12bd4b29"
+    },
+    {
+      "ruta": "scripts/probar-render-r22.ts",
+      "bytes": 16391,
+      "sha256": "1ed5c8afcd643a9c0542b2f7724bec64dd8f0cc2a2d8f48bee3b759f5b2b0dd4"
+    },
+    {
+      "ruta": "scripts/probar-video-r21.ts",
+      "bytes": 18120,
+      "sha256": "482ceb69378f302fabcbbfae38b43686e0510a444db153eed2ed896436e1468d"
+    },
+    {
+      "ruta": "scripts/probar-video-r22.ts",
+      "bytes": 34507,
+      "sha256": "30a66df86df0e562aaa1e41ed3987d07828612b63da36f78e28063e75e4d9ca5"
+    },
+    {
+      "ruta": "scripts/video-agente.ts",
+      "bytes": 18303,
+      "sha256": "d446703c148f091430b0a8be1ce42a5476aedece7a036e27f5f8673dfa677276"
+    },
+    {
+      "ruta": "scripts/video-herramientas.ts",
+      "bytes": 74976,
+      "sha256": "4f28d6b1d730f82ea2810f77272fe7050536318bcafcc0f929b778404ada08f8"
+    },
+    {
+      "ruta": "scripts/video-mundo.ts",
+      "bytes": 14502,
+      "sha256": "fc2cc3566ab98d58e0df4ad0a0d363583819306f92ef8e9185939f1fa6a6b04c"
+    },
+    {
+      "ruta": "src/engine/video/analisis.ts",
+      "bytes": 7541,
+      "sha256": "d8e119410811136949a4ec91d2276f0bdc058082c2113d67ce7f5cdfc05da956"
+    },
+    {
+      "ruta": "src/engine/video/audiofx.ts",
+      "bytes": 10303,
+      "sha256": "3ce1e1c63278df37fa36e1355fc53c00efa13b6eb5a1ae43ed8244ddb1cea330"
+    },
+    {
+      "ruta": "src/engine/video/edicion.ts",
+      "bytes": 18827,
+      "sha256": "5db9d992e937a641134e263b229e7b73ceaeb4fc3b19ad42d42bba6012e1ed44"
+    },
+    {
+      "ruta": "src/engine/video/efectos.ts",
+      "bytes": 11084,
+      "sha256": "dd578271fe5f5984e4fc59a6f2d21109b2d3e3184a05956c8c67a6b98c960f7a"
+    },
+    {
+      "ruta": "src/engine/video/formatos.ts",
+      "bytes": 6719,
+      "sha256": "439037967f4f43bdc171f493596130ff6f006a0c04535560518418156a4438c2"
+    },
+    {
+      "ruta": "src/engine/video/guion.ts",
+      "bytes": 12572,
+      "sha256": "eb6a169d889318d1984f582cfde513054a8689b44827f8c1cc306ba1b6ee811b"
+    },
+    {
+      "ruta": "src/engine/video/hash-puro.ts",
+      "bytes": 1271,
+      "sha256": "2670d39e6aa17bf6650b00c0ad77f1a3690760b95f9448634cc59401ae57962b"
+    },
+    {
+      "ruta": "src/engine/video/marcas.ts",
+      "bytes": 5394,
+      "sha256": "fbd61727d5f18aa5931e2585b2e608eda1d3bdc26a2f009bfc43131a66346e15"
+    },
+    {
+      "ruta": "src/engine/video/pista.ts",
+      "bytes": 12361,
+      "sha256": "531fd6e87abd4c6fc36564af8e041cf3d34f76e095afb5bf3869645c67aa5b1a"
+    },
+    {
+      "ruta": "src/engine/video/proyecto.ts",
+      "bytes": 9072,
+      "sha256": "8ad1255eb4fc3b41feadd3f5bd8e9d8c140935a427e1a1b01888da6276f5898f"
+    },
+    {
+      "ruta": "src/engine/video/render.ts",
+      "bytes": 17601,
+      "sha256": "5833383b0c7616b98dafb3b9cff8c30aac0ff039e98eeb03ef3b15ef6358a816"
+    },
+    {
+      "ruta": "src/engine/video/subtitulos.ts",
+      "bytes": 8727,
+      "sha256": "564ae4d441fb8b1dd2a163f7a843a6486b26574a5ce871416cbceee059378bed"
+    },
+    {
+      "ruta": "src/engine/video/transiciones.ts",
+      "bytes": 11190,
+      "sha256": "07c4a70f8ec6f91b05e649af750822117ae1671d63111545ee5862909f4ca0f8"
+    },
+    {
+      "ruta": "src/engine/video/verificar.ts",
+      "bytes": 6124,
+      "sha256": "5970a7170b469f38bc24ba11979fd1250adc8e8d2795dfdf7f3be4b27e85c470"
+    },
+    {
+      "ruta": "src/engine/video/voces.ts",
+      "bytes": 9453,
+      "sha256": "1028250264855fe5d55304cd979fd137ce062287997abdfff15fff163018cdc2"
+    }
+  ],
+  "pruebas": {
+    "criterio_r21": "77/77",
+    "criterio_r22": "150/150",
+    "sincronia_r21": "10/10",
+    "mundo_real_r22": "28/28",
+    "total": "265/265",
+    "verificado_en": "Linux, ffmpeg 7.0.2 estatico, Node 22",
+    "no_verificado": [
+      "Windows/PowerShell con las 21 herramientas",
+      "los 31 nombres de xfade uno por uno",
+      "deteccion de BPM (no existe: la grilla se declara)"
+    ]
+  },
+  "herramientas_agente": 21,
+  "integracion": "docs/INTEGRACION-R22.md (CLI universal o toolRegistry con un bloque try/catch)",
+  "pureza": "los modulos de src/engine/video siguen sin fs/red/procesos; el mundo vive en scripts/video-mundo.ts"
+}

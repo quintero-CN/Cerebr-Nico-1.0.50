@@ -11,7 +11,7 @@
  *   DeepSeek Harness declara el perfil raíz como `[]` y compone por capas; cada
  *   bundle aporta entradas y encima va un `cordis.patch.yml` que SOBRESCRIBE o
  *   DESHABILITA por `id` sin editar el original. Leído en texto plano en
- *   `C:\Users\usuario\.dsh\profiles\desktop\` el 06/11/2026, junto a
+ *   `C:\Users\BirdBox\.dsh\profiles\desktop\` el 06/11/2026, junto a
  *   `package.json` con 7 bundles y `storage.workspace.json` versionado.
  *
  * ALCANCE DURO (lo que este módulo NO hace, por diseño):

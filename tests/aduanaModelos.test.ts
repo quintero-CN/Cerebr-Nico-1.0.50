@@ -77,7 +77,7 @@ prueba("DEFECTO SEMBRADO (cable): proxy y front llaman a la aduana; el patrón d
 });
 
 prueba("ranura Custom: una carpeta no es un endpoint (queja de ruta) y http sí", () => {
-  const carpeta = validarUrlServidorCustom("C:\\Users\\usuario\\Documents\\mis-modelos");
+  const carpeta = validarUrlServidorCustom("C:\\Users\\BirdBox\\Documents\\mis-modelos");
   assert.strictEqual(carpeta.ok, false);
   assert.ok(/carpeta|ruta/i.test(carpeta.error || ""), "el error debe nombrar el error de forma: " + carpeta.error);
   assert.ok(/http/.test(carpeta.error || ""), "y debe enseñar la forma correcta");

@@ -217,7 +217,10 @@ export const HUECOS_RESERVADOS_EXTERNO = 4;
 // pequeño a 15 (> tope 14), dejando fuera herramientas MCP de verdad.
 // v1.71.0 · "documentos" es BUILTIN como "cerebro": si faltara, sus tres tools
 // gastarían los huecos MCP y desaparecerían del modelo pequeño.
-const PACKS_INTEGRADOS = new Set(["core", "pc", "git", "web", "data", "sistema", "cerebro", "documentos"]);
+// R22-NATIVO · "video" también es BUILTIN: las 21 del taller viven en proceso y
+// no son un pack externo; si se clasificaran como externas, se comerían los 4
+// huecos reservados a MCP y empujarían al modelo chico fuera del tope.
+const PACKS_INTEGRADOS = new Set(["core", "pc", "git", "web", "data", "sistema", "cerebro", "documentos", "video"]);
 export function esPackExterno(pack: string): boolean {
   return !PACKS_INTEGRADOS.has(pack) && !String(pack || "").startsWith("ext:");
 }

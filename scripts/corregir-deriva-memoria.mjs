@@ -2,7 +2,7 @@
 // que quedaron en v1.51.0 tras el parche 2.3.14. Respeta el resto del archivo.
 import { readFileSync, writeFileSync, copyFileSync } from 'node:fs';
 
-const RUTA = 'C:/Users/usuario/Downloads/cerebronico 3-11-2026/CerebroNico-IDE-v2.3.8/app/memoria.md';
+const RUTA = 'C:/Users/BirdBox/Downloads/cerebronico 3-11-2026/CerebroNico-IDE-v2.3.8/app/memoria.md';
 const VIEJO = 'primera entrega v1.51.0 cerrada';
 const NUEVO = 'v2.3.14 · FASE 13 (telemetría de contexto) cerrada';
 

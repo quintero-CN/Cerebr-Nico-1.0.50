@@ -122,7 +122,7 @@ devuelve la raíz real y los duplicados. Si no coincide con `C:\Cerebronico`,
 el sandbox arrancó con otra `PROJECT_DIR`.
 
 **El error que costó este turno:** el juego se escribió primero en
-`C:\Users\usuario\Downloads\CerebroNico-IDE-v1.0.13\juego-autos\` (la
+`C:\Users\BirdBox\Downloads\CerebroNico-IDE-v1.0.13\juego-autos\` (la
 instalación). Los archivos existían y `dir` los mostraba, pero el `:3500` no
 los servía porque sirve otra raíz. Síntoma exacto: «en el árbol del editor no
 hay nada». La prueba de verdad es `dir /s /b` en disco, no la lista del panel

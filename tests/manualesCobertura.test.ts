@@ -34,6 +34,7 @@ import { TOOL_MANUALS, ENGINE_LAWS } from "../src/engine/manuals";
 import { registerBuiltinPacks, getAllToolNames, getToolSpec } from "../src/engine/toolRegistry";
 import { registrarPackDocumentos } from "../src/engine/packDocumentos";
 import { registrarPackTerminal } from "../src/engine/packTerminal";
+import { registrarPackVideo } from "../src/engine/packVideo";
 import { construirAbordaje, notaDeHerramienta } from "../src/engine/abordaje";
 
 let ok = 0;
@@ -48,6 +49,7 @@ function comprobar(desc: string, cond: boolean, detalle = "") {
 registerBuiltinPacks();
 registrarPackDocumentos();
 registrarPackTerminal();
+registrarPackVideo();
 const NOMBRES = getAllToolNames();
 const SPECS = NOMBRES.map((n) => ({ name: n, description: getToolSpec(n)?.description }));
 const cuerpo = (n: string) => String(TOOL_MANUALS[n]?.body ?? "");
@@ -60,10 +62,10 @@ const NUEVAS = [
   "terminal_leer", "terminal_cerrar", "terminal_listar",
 ];
 
-console.log("\n1. COBERTURA · las 46 del registro, una por una");
+console.log("\n1. COBERTURA · las 67 del registro, una por una");
 // ════════════════════════════════════════════════════════════════════════
 {
-  comprobar(`el registro declara 46 herramientas (${NOMBRES.length})`, NOMBRES.length === 46, `son ${NOMBRES.length}`);
+  comprobar(`el registro declara 67 herramientas (${NOMBRES.length})`, NOMBRES.length === 67, `son ${NOMBRES.length}`);
   const sinManual = NOMBRES.filter((n) => !TOOL_MANUALS[n]);
   comprobar("ninguna se queda sin manual", sinManual.length === 0, sinManual.join(", "));
   comprobar("las 16 de v1.0.31 están, con su nombre exacto", NUEVAS.every((n) => NOMBRES.includes(n) && TOOL_MANUALS[n]));
@@ -94,7 +96,11 @@ console.log("\n2. FORMA · un manual que no se puede leer no se usa");
     comprobar(`manual de ${n} (${b.length} chars)`, problemas.length === 0, problemas.join("; "));
   }
   const total = NOMBRES.reduce((a, n) => a + cuerpo(n).length, 0);
-  comprobar(`el manual completo no se dispara (${total} chars)`, total < 26000, `${total}`);
+  // R22-NATIVO · el techo dejó de ser 26000 con 46 herramientas: con 67 (las 21
+  // de video y audio incluidas) el presupuesto se escala en la misma proporción
+  // (~537 chars por herramienta). No se afloja la valla: se ata al catálogo.
+  const techoManuales = Math.max(26000, NOMBRES.length * 540);
+  comprobar(`el manual completo no se dispara (${total} chars ≤ ${techoManuales})`, total < techoManuales, `${total}`);
   comprobar(`las leyes del motor siguen enteras (${ENGINE_LAWS.length})`,
     ENGINE_LAWS.length === 5 && ENGINE_LAWS.every((l) => (l.tags || []).includes("ley")));
 }
@@ -142,12 +148,12 @@ console.log("\n3. ESQUEMA · el manual no promete lo que la herramienta rechaza"
   }
 }
 
-console.log("\n4. EL ABORDAJE · 46 nombradas y 46 con nota");
+console.log("\n4. EL ABORDAJE · 67 nombradas y 67 con nota");
 // ════════════════════════════════════════════════════════════════════════
 {
   const r = construirAbordaje({ nombres: NOMBRES, specs: SPECS, provider: "zai", presupuesto: 200000, canal: "nativo" });
-  comprobar(`nombra las 46 en el índice (${r.herramientasEnIndice}/${NOMBRES.length})`, r.herramientasEnIndice === NOMBRES.length);
-  comprobar(`y las 46 llevan detalle (${r.herramientasConDetalle})`, r.herramientasConDetalle === NOMBRES.length);
+  comprobar(`nombra las 67 en el índice (${r.herramientasEnIndice}/${NOMBRES.length})`, r.herramientasEnIndice === NOMBRES.length);
+  comprobar(`y las 67 llevan detalle (${r.herramientasConDetalle})`, r.herramientasConDetalle === NOMBRES.length);
   comprobar("ninguna queda sin nota (antes eran 16)", r.herramientasSinNota.length === 0, r.herramientasSinNota.join(", "));
   comprobar("la nota de las 16 sale del manual, no del esquema",
     NUEVAS.every((n) => notaDeHerramienta(n, SPECS).fuente === "manual"));

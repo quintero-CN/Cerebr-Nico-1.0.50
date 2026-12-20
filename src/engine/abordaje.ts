@@ -293,7 +293,13 @@ export function presupuestoAbordaje(
     // Techo de detalle por nivel: la nube rápida tiene ventana de 128K-1M y puede
     // leer el catálogo entero; un local ≤8B paga cada carácter en latencia y en
     // num_ctx, así que ahí el detalle se corta antes (los NOMBRES nunca).
-    const margen = perfil.nubeRapida ? Math.min(detalle, 2400) : Math.min(detalle, 1600);
+    // R22-NATIVO · el techo de la nube rápida deja de ser un 2400 fijo: con 67
+    // herramientas (46 + las 21 de video y audio) el inventario detallado mide
+    // ~6,2k y el 2400 dejaba sin detalle a media lista —incluido run_command—.
+    // Ahora se deriva del catálogo (~100 chars por herramienta) y se mantiene el
+    // tope absoluto del perfil: el detalle crece con el catálogo, no con la moda.
+    const techoNubeRapida = Math.max(2400, Math.round(nHerramientas * 100));
+    const margen = perfil.nubeRapida ? Math.min(detalle, techoNubeRapida) : Math.min(detalle, 1600);
     return {
       base, suelo, sueloTitulos, charsDetalle: detalle,
       recomendado: Math.max(base, suelo + margen),
@@ -642,9 +648,13 @@ export function planDeAbordaje(opts: {
   raizDatos?: string;
   /** Raíz de la INSTALACIÓN (RAIZ_APP). Ver `textoDeRutasSistema`. */
   raizApp?: string;
+  /** Filtro del turno (selección por tarea). Se aplica ANTES del manual y del
+   *  esquema: si recorta, el manual y el transporte hablan del mismo conjunto. */
+  filtrar?: (herramientas: any[]) => any[];
 }): PlanAbordaje {
   const proveedor = String(opts.provider || "").toLowerCase();
-  const herramientas = opts.getTools(opts.modeloEfectivo) || [];
+  const todas = opts.getTools(opts.modeloEfectivo) || [];
+  const herramientas = opts.filtrar ? opts.filtrar(todas) : todas;
   const nombres = herramientas.map((t: any) => t?.function?.name).filter(Boolean) as string[];
   const canal: CanalAccion =
     nombres.length > 0

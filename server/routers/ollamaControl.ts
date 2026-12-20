@@ -19,6 +19,7 @@ import type express from "express";
 import type { Request, Response } from "express";
 import { expulsarModelos, sondearOllamaPs } from "../ollamaBajoConsumo";
 import { aplicarPreferenciaMotor, fijarPreferenciaMotor, getModelProfile, leerPreferenciaMotor } from "../../src/engine/modelTiers";
+import { registrarCanalLocalR15 } from "./canalLocalR15";
 
 export interface DepsOllamaControl {
   /** URL base de Ollama (la misma que usa el motor de inferencia). */
@@ -37,9 +38,15 @@ export const RUTAS_OLLAMA_CONTROL = [
   "POST /api/ollama/expulsar",
   "GET /api/ollama/preferencia",
   "POST /api/ollama/preferencia",
+  "GET /api/ollama/canal/estado",
+  "GET /api/ollama/canal/modelos",
+  "POST /api/ollama/canal/calentar",
+  "POST /api/ollama/canal/medir",
 ] as const;
 
 export function registrarOllamaControl(app: express.Express, deps: DepsOllamaControl): void {
+  // R15-CANAL: estado, inventario, precalentado y medición. No reemplaza el stream.
+  registrarCanalLocalR15(app, { ollamaUrl: deps.ollamaUrl, ramGb: deps.ramGb });
   app.get("/api/ollama/ps", async (_req: Request, res: Response) => {
     const estado = await sondearOllamaPs(deps);
     return res.json({ ok: true, ...estado });

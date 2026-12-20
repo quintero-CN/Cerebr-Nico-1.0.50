@@ -2,7 +2,7 @@
 const { spawnSync } = require('child_process');
 const path = require('path');
 
-const APP = 'C:\\Users\\usuario\\Downloads\\cerebronico 3-11-2026\\CerebroNico-IDE-v2.3.8\\app';
+const APP = 'C:\\Users\\BirdBox\\Downloads\\cerebronico 3-11-2026\\CerebroNico-IDE-v2.3.8\\app';
 const TSX = path.join(APP, 'node_modules', 'tsx', 'dist', 'cli.mjs');
 
 const suites = [

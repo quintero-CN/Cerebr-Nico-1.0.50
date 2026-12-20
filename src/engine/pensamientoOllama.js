@@ -31,6 +31,10 @@ const controles = {
   "functiongemma:270m": [
     false
   ],
+  "qwen3:1.7b": [
+    false,
+    true
+  ],
   "qwen3.5:9b": [
     false,
     true

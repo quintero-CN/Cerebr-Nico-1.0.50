@@ -285,7 +285,7 @@ sobre el código del motor; a partir de esta fase es **un archivo de datos del
 usuario**.
 
 **Origen (medido, no supuesto):** la arquitectura de capas de DeepSeek Harness
-0.2.1-rc.3, leída de su perfil real en `C:\Users\usuario\.dsh\profiles\desktop`:
+0.2.1-rc.3, leída de su perfil real en `C:\Users\BirdBox\.dsh\profiles\desktop`:
 `cordis.yml` es una lista raíz **vacía a propósito** (`[]`), y el árbol se
 compone aplicando, en orden, los bundles declarados en `package.json` →
 `cordis.patch.yml` → overlays `--patch`. Cada entrada de parche se dirige por
@@ -485,4 +485,4 @@ hoja, no como parche de esta.
 
 *Documento vivo: se actualiza al cierre de cada fase (estado §0, tabla §6,
 y una entrada en el CHANGELOG con las líneas exactas tocadas y las
-validaciones del turno). Próxima revisión: **las siete fases del plano quedaron HECHAS** — F0 en 1.79, F1 en 1.80, F3 en 1.82, F4+F5 en 1.83→1.84, F2 en 1.84, **F6 en 1.85** y **F7 en 1.86** (el orden es el de Mario, no el del número). El 1.81.0 queda vacante: la numeración de versiones es cronológica, la de fases es del plano. En §6 quedan **tres filas vivas**: la 7.1b (que el preview llame a su propio `/api/conciencia`), **FASE 8** (perfil de parches por `id`) y **FASE 9** (telemetría de contexto). F8 y F9 no nacieron de leer el binario de DeepSeek Harness —que no es analizable— sino de su carpeta de usuario `C:\Users\usuario\.dsh`, que sí está en texto plano: el perfil `cordis.yml` vacío con parche por `id` y el `contextBreakdown`/`contextPressure` con `ttftMs` separado de `decodeMs`. Ambas quedan planificadas con evidencia de salida y **no implementadas**: no se declara hecho lo que no tiene suite en verde.*
+validaciones del turno). Próxima revisión: **las siete fases del plano quedaron HECHAS** — F0 en 1.79, F1 en 1.80, F3 en 1.82, F4+F5 en 1.83→1.84, F2 en 1.84, **F6 en 1.85** y **F7 en 1.86** (el orden es el de Mario, no el del número). El 1.81.0 queda vacante: la numeración de versiones es cronológica, la de fases es del plano. En §6 quedan **tres filas vivas**: la 7.1b (que el preview llame a su propio `/api/conciencia`), **FASE 8** (perfil de parches por `id`) y **FASE 9** (telemetría de contexto). F8 y F9 no nacieron de leer el binario de DeepSeek Harness —que no es analizable— sino de su carpeta de usuario `C:\Users\BirdBox\.dsh`, que sí está en texto plano: el perfil `cordis.yml` vacío con parche por `id` y el `contextBreakdown`/`contextPressure` con `ttftMs` separado de `decodeMs`. Ambas quedan planificadas con evidencia de salida y **no implementadas**: no se declara hecho lo que no tiene suite en verde.*

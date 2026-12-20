@@ -1,0 +1,18 @@
+{
+  "id": "02-corte-ritmico",
+  "herramienta": "video_render",
+  "cuando": "Video de ritmo alto donde solo dos o tres uniones merecen fundido.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "proxy",
+    "transicion": {
+      "nombre": "dissolve",
+      "duracion": 0.25,
+      "fronteras": [
+        0,
+        2
+      ]
+    }
+  },
+  "mirar": "Que se apliquen exactamente las fronteras 0 y 2, y el resto quede a corte duro."
+}

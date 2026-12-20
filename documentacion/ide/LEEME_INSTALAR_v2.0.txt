@@ -27,7 +27,7 @@
    3)  npm run dev
 
    Si omites el `cd backend`, npm sube buscando un package.json y
-   termina en C:\Users\usuario\ → de ahí el error ENOENT.
+   termina en C:\Users\BirdBox\ → de ahí el error ENOENT.
 
 ------------------------------------------------------------
  REQUISITOS

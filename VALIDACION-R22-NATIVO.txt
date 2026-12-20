@@ -1,0 +1,66 @@
+VALIDACIÓN R22-NATIVO · CN1050 · 19/12/2026 (segunda pasada)
+===========================================================
+
+Entorno: Linux x86-64 · Node 22.14.0 · ffmpeg/ffprobe 7.0.2 (static).
+NO se corrió acá: Windows/PowerShell, SAPI real, instalador EXE. Se valida en tu
+máquina con `PROBAR-R22.cmd` y `npm run validar`.
+
+1) TIPOS Y EMPAQUETADO
+   npx tsc --noEmit ........................... 0 errores
+   npm run build .............................. OK
+   dist/server.mjs ............................ contiene registrarPackVideo / ES_HERRAMIENTA_VIDEO
+   node --check dist/server.mjs ............... OK
+
+2) BARRIDO COMPLETO DE SUITES (esta vez sí, todas)
+   466 suites ejecutadas una por una con `npx tsx`
+   464 en verde
+   2 en rojo, y las dos SON DE ENTORNO, no de código:
+     · tests/hindsightResolucionR16.test.ts
+     · tests/hindsightHibrido.test.ts
+   Motivo: falta `vendor/hindsight-agent-sdk/dist/index.js` (artefacto compilado
+   aparte que no viaja en el paquete). Comprobado: FALLAN IGUAL en el ZIP base
+   SIN-VIDEO-R21 que mandaste, antes de tocar nada. Si compilás el SDK, pasan.
+
+3) LO QUE ESTABA EN ROJO EN EL ZIP BASE (antes de R22) Y AHORA NO
+   Estas suites ya fallaban en `CerebroNico-PC-v1.0.50-COMPLETO-SIN-VIDEO-R21.zip`:
+   se reprodujeron en una copia limpia del ZIP original, sin mis cambios.
+   · validacionIntegradaR11 + censoSuites + resiliencia (regla 3): contaban como
+     fantasmas las 5 suites opcionales declaradas con `siExiste: true`
+     (cadenaModelos, doctorPuertos, limitesTurno, slotsSeguridad, sobreNoConfiable).
+     Ahora las tres respetan la declaración (y una suite normal borrada sigue
+     siendo rojo).
+   · chatLibreR24: `bridgeFetch` había perdido la exención de `/api/health`: con el
+     modo PC cerrado el saludo del puente devolvía bloqueo y un puente VIVO se leía
+     como caído. Restaurada.
+   · resiliencia (detector de imports): el quitador de comentarios borraba 300 KB
+     de `server.ts` (un `/*` dentro de una cadena abría un bloque falso) y acusaba
+     de «usado sin importar» a medio motor. Ahora respeta cadenas y plantillas.
+   · resiliencia (ternario no-op): `src/engine/modelTiers.ts` tenía
+     `(totalKept <= budgetChars ? kept : kept)`: dos ramas idénticas. Eliminado.
+   · accesoHarnessR6: la valla contaba `await fetch(` dentro de `bridgeFetch`, que
+     ahora delega en `pedirAlPuente`. Cuenta la llamada real de red (1).
+   · atascoSandbox: la decisión POST/GET se mudó a `server/puenteCliente.ts`; la
+     valla seguía buscándola en `server.ts`. Apunta al módulo que la tiene.
+   · motorContexto: el techo de 800 archivos se aplicaba en el orden del recorrido,
+     así que archivos nuevos en `docs/`/`vendor/` podían dejar fuera `src/main.tsx`
+     y el impacto se calculaba sobre un retrato incompleto. Ahora prioriza
+     `src/`, `server/`, `scripts/`, `tests/` antes de cortar.
+
+4) LO QUE ROMPÍ YO Y YA ESTÁ ARREGLADO
+   · El ZIP anterior salió SIN la carpeta `temp/`: cuatro suites que hacen
+     `mkdtemp('temp\...')` daban ENOENT (plantillasComplejasR14, previewR50/51/52).
+     `temp/` restaurada con su LEEME-TEMPORAL.txt.
+   · El manual de `video_pista_borrar` competía en puntuación con la regla
+     destructiva del motor y le robaba el primer puesto (motor-datos y
+     motor-estructura en rojo). Reescrito: sigue siendo destructivo pero ya no
+     desplaza a la regla del motor.
+
+5) MOTOR DE VIDEO (R22)
+   77 + 150 + 10 (audio y video medidos en el MP4) + 28 = 265
+   cableado nativo (tests/videoNativo) = 77
+   catálogo y manuales: 13 + 117 + 59 = 189
+
+Cómo repetirlo en Windows:
+   npm install
+   PROBAR-R22.cmd
+   npm run validar

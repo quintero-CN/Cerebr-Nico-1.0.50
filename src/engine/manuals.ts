@@ -459,6 +459,180 @@ export const TOOL_MANUALS: Record<string, KbEntry> = {
     ["manual", "terminal"],
     0.9
   ),
+
+  // ══════════════════════════════════════════════════════════════════════
+  // R22-NATIVO · VIDEO Y AUDIO (21 manuales)
+  // Cada uno dice lo que la herramienta HACE, lo que EXIGE y el error típico.
+  // El taller se usa en orden: estado → guion → pista → medir → render → mirar.
+  // ══════════════════════════════════════════════════════════════════════
+  motor_estado: M(
+    "man-motor_estado",
+    "motor_estado — qué puede hacer ESTE entorno hoy",
+    "Dice qué puede hacer este entorno hoy. Pedila ANTES de prometer un render: devuelve si ffmpeg y ffprobe existen y su versión, qué filtros están compilados (xfade, loudnorm, subtitles, drawtext…), las voces SAPI realmente instaladas, si hay clave de Gemini y el disco libre. Con ping:true además prueba el endpoint local de TTS (tarda ~2 s). Si falta ffprobe no hay verificación ni render: decilo en vez de intentarlo. Error típico: prometer transiciones con un ffmpeg viejo sin xfade.",
+    ["motor_estado", "entorno", "ffmpeg", "ffprobe", "filtros", "voces"],
+    ["manual", "video"],
+    0.95
+  ),
+  video_guion_validar: M(
+    "man-video_guion_validar",
+    "video_guion_validar — leer el guion sin gastar nada",
+    "Lee un guion R21 y devuelve sus errores. Acepta las líneas TITULO / PERSONAJE / ESCENA / «personaje: texto» y contesta con el número de línea de cada error, la duración estimada, el reparto de voces y el cuadro. Pasá guion (el texto) o archivo (la ruta del .txt). No crea ni sintetiza: es el paso barato para corregir el guion antes de pagar la síntesis. Error típico: saltarlo y descubrir en el render que un personaje no tenía voz asignada.",
+    ["video_guion_validar", "guion", "validar", "lineas", "duracion", "personajes"],
+    ["manual", "video"],
+    0.9
+  ),
+  video_pista_crear: M(
+    "man-video_pista_crear",
+    "video_pista_crear — del guion a una PISTA editable",
+    "Convierte un guion en una pista editable. Devuelve una pista guardada (id p-…) con su plan de clips, tiempos y audio ESTIMADO. Pasá guion o archivo; opciones acepta fps, ancho, alto y musica. No sintetiza ni renderiza: planificar cuesta milisegundos y se itera. La pista es el ESTADO del trabajo: se edita con operaciones (video_pista_ajustar), NO se regenera el guion para cambiar un tiempo. Error típico: volver a crearla en cada intento y perder los ajustes.",
+    ["video_pista_crear", "pista", "guion", "plan", "clips", "tiempos"],
+    ["manual", "video"],
+    0.95
+  ),
+  video_pista_ver: M(
+    "man-video_pista_ver",
+    "video_pista_ver — mirar la pista guardada",
+    "Devuelve una pista guardada por su id. Trae título, plan de clips, marcas, hash y estado. Con completo:true trae además los tramos y el detalle de cada clip. Usala para retomar un trabajo o antes de renderizar, y para confirmar que un ajuste se aplicó de verdad. Error típico: suponer que la operación cambió algo sin volver a leer la pista.",
+    ["video_pista_ver", "pista", "ver", "estado", "hash", "clips"],
+    ["manual", "video"],
+    0.9
+  ),
+  video_pista_listar: M(
+    "man-video_pista_listar",
+    "video_pista_listar — qué pistas hay en la obra",
+    "Lista las pistas guardadas en la obra. Sin argumentos: lee .cerebronico/video y devuelve id, título, duración y estado del último render. Es el primer paso cuando el usuario dice «seguí con el video de ayer»: la pista sigue ahí y no hay que reconstruirla. Error típico: crear una pista nueva en vez de retomar la que ya tiene los ajustes.",
+    ["video_pista_listar", "pistas", "listar", "guardadas", "retomar"],
+    ["manual", "video"],
+    0.85
+  ),
+  video_pista_ajustar: M(
+    "man-video_pista_ajustar",
+    "video_pista_ajustar — editar sin regenerar",
+    "Edita una pista con operaciones nombradas. Requiere id y operaciones (lista de {tipo,…}: mover, quitar, insertar, recortar silencio, pausas, snap a marcas, cambiar fps…). Reconstruye la pista y la vuelve a verificar; el snap solo mueve silencios, así que si no hay aire lo dice y no rompe el audio. Devuelve el resumen y el historial. Error típico: rehacer el guion para correr una frase dos segundos.",
+    ["video_pista_ajustar", "editar", "mover", "pausas", "silencio", "snap", "operaciones"],
+    ["manual", "video"],
+    0.95
+  ),
+  video_pista_borrar: M(
+    "man-video_pista_borrar",
+    "video_pista_borrar — quitar una pista del proyecto de video",
+    "Quita una pista del proyecto de video: operación destructiva, sin papelera. Exige id y confirmar:true; borrar_trabajo:true retira además los temporales del render. Antes de usarla, anunciá qué pista se va y por qué. Solo alcanza al proyecto de video abierto, no a los ficheros sueltos del equipo.",
+    ["video_pista_borrar", "pista", "video", "confirmar", "temporales"],
+    ["manual", "video"],
+    0.8
+  ),
+  audio_marcas: M(
+    "man-audio_marcas",
+    "audio_marcas — dónde hay voz y dónde silencio",
+    "Mide dónde hay voz y dónde silencio. Devuelve marcas en segundos: silencios (silencedetect, con min_pausa para el mínimo), frases o una grilla de golpes. Requiere archivo; modo elige silencios|frases|golpes y bpm declara la grilla (el BPM NO se detecta solo). Es la entrada del snap y de las pausas de video_pista_ajustar. Error típico: inventar tiempos de corte en vez de medirlos.",
+    ["audio_marcas", "marcas", "silencios", "frases", "golpes", "bpm"],
+    ["manual", "audio"],
+    0.9
+  ),
+  audio_medir: M(
+    "man-audio_medir",
+    "audio_medir — LUFS y pico real, con veredicto",
+    "Mide LUFS y true peak con veredicto. Usa ebur128 y volumedetect: LUFS integrados, rango, true peak y un veredicto contra objetivo_lufs (−14 por defecto). Requiere archivo. Usala antes de publicar o de mezclar música: «suena bien» no es una medida y el veredicto trae el número. Error típico: subir el volumen a ojo y saturar el pico; acá se ve el pico real, no el de la forma de onda.",
+    ["audio_medir", "lufs", "volumen", "pico", "true peak", "ebur128", "medir"],
+    ["manual", "audio"],
+    0.95
+  ),
+  audio_procesar: M(
+    "man-audio_procesar",
+    "audio_procesar — tono, velocidad, EQ, compresor y radio",
+    "Aplica efectos de audio y guarda la salida. Requiere archivo; fx declara los efectos (tono, velocidad, EQ, compresor, radio, fades). Dos invariantes: el tono lleva SIEMPRE su atempo compensatorio (no cambia la duración) y la velocidad DECLARA su duracionRelativa en la respuesta. Error típico: subir el tono y descubrir que el audio ya no dura lo que la pista esperaba.",
+    ["audio_procesar", "tono", "velocidad", "eq", "compresor", "radio", "efectos"],
+    ["manual", "audio"],
+    0.9
+  ),
+  audio_extraer: M(
+    "man-audio_extraer",
+    "audio_extraer — separar el audio de un video",
+    "Saca el audio de un video a wav o mp3. Devuelve la duración MEDIDA del archivo extraído. Requiere video (la ruta); salida y formato son opcionales. Sirve para medir, reemplazar la voz por TTS o revisar la sincronía. Error típico: asumir que el video tenía audio sin comprobarlo; si no lo tiene, la herramienta lo dice.",
+    ["audio_extraer", "extraer", "audio", "wav", "mp3", "video"],
+    ["manual", "audio"],
+    0.85
+  ),
+  voz_sintetizar: M(
+    "man-voz_sintetizar",
+    "voz_sintetizar — texto a voz real",
+    "Convierte texto en un wav de voz real. Motor: SAPI de Windows o Gemini TTS. Requiere texto; motor, voz, velocidad, tono y salida son opcionales. Elegí la voz con voces_listar: un nombre inventado falla. En Linux/macOS sin Gemini devuelve el motivo en vez de un audio falso: no simules la voz. Error típico: sintetizar línea por línea cuando el guion completo se sintetiza de una vez.",
+    ["voz_sintetizar", "tts", "voz", "sapi", "gemini", "audio"],
+    ["manual", "audio"],
+    0.9
+  ),
+  voces_listar: M(
+    "man-voces_listar",
+    "voces_listar — las voces que existen de verdad",
+    "Lista las voces SAPI instaladas de verdad. Sin argumentos: devuelve su nombre exacto; fuera de Windows dice qué motor usar (Gemini) en vez de fingir una lista. Usala antes de asignar PERSONAJE en un guion: solo son válidas las que aparezcan acá. Error típico: escribir «Microsoft Sabina» de memoria en una máquina que no la tiene.",
+    ["voces_listar", "voces", "sapi", "instaladas", "personaje"],
+    ["manual", "audio"],
+    0.85
+  ),
+  imagen_obtener: M(
+    "man-imagen_obtener",
+    "imagen_obtener — una imagen local para el video",
+    "Deja una imagen local para el video. Genera o baja un fondo, encimado o marca y lo guarda en la obra. Usa prompt, ancho, alto, seed y salida; necesita red. Devuelve la ruta y las dimensiones REALES leídas del archivo, no una promesa. Si no hay red falla con motivo: el render no puede depender de una imagen que no llegó. Error típico: encadenar el render sin comprobar que el archivo existe.",
+    ["imagen_obtener", "imagen", "fondo", "encimado", "portada", "seed"],
+    ["manual", "video"],
+    0.85
+  ),
+  video_render: M(
+    "man-video_render",
+    "video_render — el render que se verifica solo",
+    "Renderiza una pista y se verifica solo. MP4 o WebM; requiere pista_id; salida, calidad, formato, musica, sfx y transicion son opcionales. Reajusta el audio a la duración MEDIDA del wav antes de cortar, y verifica el resultado con ffprobe: devuelve verificado:true|false con la lista de chequeos y, al lado, el informe .md, la hoja de contacto y la onda. verificado:false es una FALLA, no un consejo. Empezá con calidad proxy para iterar y renderizá final al cerrar.",
+    ["video_render", "render", "mp4", "video", "musica", "verificado", "proxy"],
+    ["manual", "video"],
+    0.98
+  ),
+  video_verificar: M(
+    "man-video_verificar",
+    "video_verificar — la prueba que se cita",
+    "Verifica un archivo ya renderizado con ffprobe. Comprueba contenedor, resolución, duración, presencia de audio y sincronía (±1,5 frames); con medir_audio añade LUFS y pico. Requiere archivo. Es la evidencia que acompaña a «está listo»: si devuelve verificado:false, no se declara entregado. Error típico: decir «se ve bien» sin este número.",
+    ["video_verificar", "verificar", "ffprobe", "sincronia", "duracion", "resolucion"],
+    ["manual", "video"],
+    0.95
+  ),
+  video_preview: M(
+    "man-video_preview",
+    "video_preview — la hoja de contacto",
+    "Arma la hoja de contacto y la onda. Varios fotogramas y la forma de onda del audio para MIRAR el resultado antes de entregarlo. Requiere archivo; t elige el instante del fotograma. Devuelve las rutas de la imagen y de la onda. Es lo que juzga el encuadre: los números dicen que hay 1080×1920, no que el sujeto esté dentro. Error típico: saltarla y descubrir un recorte que cortó la cara.",
+    ["video_preview", "preview", "hoja de contacto", "fotogramas", "onda"],
+    ["manual", "video"],
+    0.9
+  ),
+  video_adaptar: M(
+    "man-video_adaptar",
+    "video_adaptar — al formato del destino",
+    "Reencuadra al formato del destino. 9:16, 1:1, 4:5 o 16:9 por recorte al centro, barras o fondo desenfocado. Requiere archivo y formato; fit, salida y calidad son opcionales. Verifica resolución y duración del resultado, pero NO «entiende» el cuadro: el recorte correcto lo confirma la hoja de contacto de video_preview. Error típico: publicar un vertical recortado a ciegas.",
+    ["video_adaptar", "vertical", "9:16", "formato", "reencuadre", "barras", "desenfoque"],
+    ["manual", "video"],
+    0.9
+  ),
+  video_recortar: M(
+    "man-video_recortar",
+    "video_recortar — un tramo exacto",
+    "Corta un tramo exacto entre dos tiempos. desde y hasta en segundos (admite decimales); guarda salida. Requiere archivo, desde y hasta; rapido evita recomprimir cuando no importa el corte exacto. Devuelve la duración medida del resultado. Para varios cortes encadenados, editá la pista y renderizá: recortar a mano pierde la sincronía con la voz.",
+    ["video_recortar", "recortar", "cortar", "tramo", "desde", "hasta"],
+    ["manual", "video"],
+    0.85
+  ),
+  video_gif: M(
+    "man-video_gif",
+    "video_gif — un GIF de un tramo corto",
+    "Convierte un tramo corto a GIF. Requiere archivo; desde, duracion, ancho, fps y salida son opcionales. Devuelve el peso y las dimensiones reales. Un GIF largo o a 30 fps pesa decenas de megas: elegí 3–6 s y ancho moderado. Error típico: exportar el video entero a GIF y entregar 200 MB.",
+    ["video_gif", "gif", "animacion", "tramo", "peso"],
+    ["manual", "video"],
+    0.8
+  ),
+  subtitulos_transformar: M(
+    "man-subtitulos_transformar",
+    "subtitulos_transformar — el mismo tiempo en srt/vtt/ass",
+    "Convierte subtítulos entre srt, vtt y ass. Los desplaza en segundos, reenvuelve a max_chars o fusiona cues cercanas. Pasá archivo (o pista_id) y a; salida y estilo son opcionales. Devuelve formato, número de cues y ruta. No inventa tiempos que no estén en el origen: si faltan, se generan desde las marcas de audio, no a ojo. Error típico: entregar un .srt con comas donde el reproductor espera puntos.",
+    ["subtitulos_transformar", "subtitulos", "srt", "vtt", "ass", "convertir"],
+    ["manual", "video"],
+    0.85
+  ),
 };
 
 // ============================================================

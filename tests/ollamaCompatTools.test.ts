@@ -13,7 +13,7 @@ const logs:string[]=[];
 const deps={esRemotoVerificadoR5,opcionesRemotasR5,consolidarSystemAlInicio,comprobarPresupuestoOllama,crearFetchLocal,globalThis,AbortController,JSON,Error,setTimeout,clearTimeout,
  console:{log:()=>{},warn:(...x:any[])=>logs.push(x.join(' '))},OLLAMA_CONNECT_TIMEOUT_MS:2000,
  buildOllamaOptions:()=>({num_ctx:4096}),CPU_CORES:2,RAM_GB:16,sanearYVentana:(m:any)=>m,TOPE_CTX_RAM:4096,
- contextoDeclaradoDeOllama:async()=>4096,getProfile:()=>({keepAlive:'5m'}),RETRYABLE_HTTP_STATUS:new Set([500,502,503]),sleepMs:async()=>{}};
+ contextoDeclaradoDeOllama:async()=>4096,getProfile:()=>({keepAlive:'5m'}),RETRYABLE_HTTP_STATUS:new Set([500,502,503]),sleepMs:async()=>{},controlPensamientoOllama:()=>({})};
 const llamar=new Function(...Object.keys(deps),code+'\nreturn callOllamaNonStreaming;')(...Object.values(deps));
 const tools=[{type:'function',function:{name:'read_file'}}],mensajes=[{role:'user',content:'hola'}];
 let pedidos:any[]=[];

@@ -22,7 +22,7 @@ test('contrato de rutas Windows verificado con su parser real',()=>{
  vm.runInNewContext(code,{require:(n:string)=>{assert.equal(n,'node:path');return path.win32;},module});
  const r=module.exports.resolverRaizEstableR32(cfg,'C:\\Cerebronico',{});
  assert.equal(r.app,'C:\\Cerebronico\\app');assert.equal(r.datos,'C:\\Cerebronico\\data');
- assert.throws(()=>module.exports.resolverRaizEstableR32(cfg,'C:\\Cerebronico',{PROJECT_DIR:'C:\\Users\\usuario\\Downloads'}),/contradictoria/);
+ assert.throws(()=>module.exports.resolverRaizEstableR32(cfg,'C:\\Cerebronico',{PROJECT_DIR:'C:\\Users\\BirdBox\\Downloads'}),/contradictoria/);
 });
 test('cable real del servidor reconoce marcador desde módulo, no cwd; sin marcador conserva legacy',()=>{
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'r32-raiz '));

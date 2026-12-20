@@ -224,7 +224,13 @@ comprobar("local grande en equipo de 16 GB no está liviano (solo micro/tiny o �
 comprobar("CN_LOCAL_LIVIANO=1 manda hasta sobre la nube", modoLivianoLocal(pNem, 8, "1") === true);
 comprobar("CN_LOCAL_LIVIANO=0 manda sobre el diminuto", modoLivianoLocal(getModelProfile("qwen2.5:0.5b", 8), 8, "0") === false);
 const srvLiv = leer("server.ts");
-comprobar("chat no degrada el historial por RAM y mantiene la guarda sin herramientas", /const localLiviano = false/.test(srvLiv) && !srvLiv.includes('RAM_GB <= 8 || profile.tier === "micro"') && /guardaSinHerramientas\(\)/.test(srvLiv));
+// R19-COLGADO · esta valla congelaba el mundo anterior a R15-CANAL-2: exigía
+// `const localLiviano = false` clavado. R15 lo cambió a propósito (un tiny/micro
+// local paga minutos de prefill en CPU antes del primer token) y la autoridad
+// nueva es el PERFIL MEDIDO, no la RAM a ciegas. La valla no se borra: se apunta
+// a la verdad de hoy, conservando lo que de verdad protegía —que nadie vuelva al
+// `RAM_GB <= 8` a ciegas y que la guarda de honestidad siga en el fuente.
+comprobar("chat no degrada el historial por RAM y mantiene la guarda sin herramientas", /const localLiviano = modoLivianoLocal\(profile, RAM_GB\)/.test(srvLiv) && !srvLiv.includes('RAM_GB <= 8 || profile.tier === "micro"') && /guardaSinHerramientas\(\)/.test(srvLiv), "R15-CANAL-2: decide el perfil medido (modoLivianoLocal), no la RAM a ciegas");
 
 console.log(`\n═══ BAJO CONSUMO v1.16.4: ${correctas} correctas · ${fallos.length} fallidas ═══`);
 for (const f of fallos) console.log("  FALLO →", f);

@@ -1,0 +1,23 @@
+{
+  "id": "07-marca-agua-short",
+  "herramienta": "video_render",
+  "cuando": "Vertical para Shorts/Reels: la UI tapa la parte de abajo, así que la marca va arriba.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "final",
+    "formato": "short",
+    "efectos": {
+      "marcaDeAgua": {
+        "texto": "@tucanal",
+        "fuente": "C:/Windows/Fonts/arialbd.ttf",
+        "tamano": 44,
+        "opacidad": 0.6,
+        "posicion": "arriba-derecha",
+        "margen": 40,
+        "color": "white"
+      },
+      "vineta": 0.3
+    }
+  },
+  "mirar": "Que el texto no caiga sobre la zona del botón derecho; con `video_preview` se ve en un frame."
+}

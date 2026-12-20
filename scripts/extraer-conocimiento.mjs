@@ -3,8 +3,8 @@
 import fs from "node:fs";
 import path from "node:path";
 
-const APP = "C:/Users/usuario/Downloads/CerebroNico-IDE-v2.0.0/app";
-const OUT = "C:/Users/usuario/Downloads/CN-cerebro-vacio";
+const APP = "C:/Users/BirdBox/Downloads/CerebroNico-IDE-v2.0.0/app";
+const OUT = "C:/Users/BirdBox/Downloads/CN-cerebro-vacio";
 fs.mkdirSync(OUT, { recursive: true });
 
 const lee = (rel) => fs.readFileSync(path.join(APP, rel), "utf8");

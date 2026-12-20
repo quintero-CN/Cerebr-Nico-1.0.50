@@ -21,7 +21,12 @@ prueba("censo de suites: disco y ritual baten en las dos direcciones", () => {
   const enDisco = fs.readdirSync(testsDir).filter((f) => /\.test\.(ts|tsx|mjs|js)$/.test(f));
   const validar = fs.readFileSync(path.join(RAIZ, "scripts", "validar.mjs"), "utf8");
   const registradas = new Set();
-  for (const m of validar.matchAll(/archivo:\s*"tests\/([^"]+)"/g)) registradas.add(m[1]);
+  for (const m of validar.matchAll(/archivo:\s*"tests\/([^"]+)"/g)) {
+    // `siExiste: true` = suite opcional declarada a propósito (vive en la
+    // instalación del usuario): no es un fantasma, es una entrada honesta.
+    if (/siExiste:\s*true/.test(validar.slice(m.index).split("\n")[0])) continue;
+    registradas.add(m[1]);
+  }
   const huerfanas = enDisco.filter((f) => !registradas.has(f)).sort();
   const fantasmas = [...registradas].filter((f) => !enDisco.includes(f)).sort();
   assert.deepStrictEqual(huerfanas, [], "suites que existen y NUNCA corren en el ritual: " + huerfanas.join(", "));

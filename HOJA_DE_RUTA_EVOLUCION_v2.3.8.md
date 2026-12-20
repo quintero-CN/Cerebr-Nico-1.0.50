@@ -69,7 +69,7 @@ leer ahí.
 ### FASE 10 · NEUTRALIZAR CREDENCIALES EN CLARO — **URGENTE, va primero**
 
 **Por qué antes que nada:** hay 4 API keys legibles en
-`C:\Users\usuario\.dsh\.credentials.yaml`, y desde que las vi se instaló y estuvo
+`C:\Users\BirdBox\.dsh\.credentials.yaml`, y desde que las vi se instaló y estuvo
 accesible un segundo agente que corre con `danger-full-access` + `approval: never`.
 No es hipótesis: es una credencial que ya viajó más sitios de los que controlás.
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import {test} from 'node:test';
 import {EventEmitter} from 'node:events';
 import express from 'express';
-import {esConversacionLigeraR57} from '../src/engine/conversacionLigeraR57';
+import {esConversacionLigeraR57,esConsultaCapacidadesR16} from '../src/engine/conversacionLigeraR57';
 import {esSaludoSinObra} from '../src/engine/saludoSinObra';
 import {requiereAccionNativaChat,envolverStreamLocal,prepararChatLocal} from '../server/perfilLocal';
 import {conTurnoPCerebro,registrarControlPCerebro} from '../server/pcerebroControl';
@@ -86,4 +86,22 @@ test('UI compositor más bajo sin mover footer; residencia por defecto y audio p
  const i={method:'POST',body:JSON.stringify({model:'modelo-r57',messages:[{role:'user',content:'hola'}]})};
  const d=JSON.parse((await opcionesRespuestaDirectaLocal('http://127.0.0.1:11434/api/chat',i)).body as string);assert.equal(d.keep_alive,-1);assert.equal(d.think,false);
  assert(inf.includes('payload.keep_alive === undefined'));assert(local.includes('const ligero = perfil === "chat" && !requiereAccionNativaChat(req.body)'));assert(local.includes('via=${ligero ? "chat-ligero" : "herramientas"}'));
+});
+
+test('R18: capacidades por intención, no por frase; una orden real sigue usando tools',()=>{
+ const capacidades=['¿Qué puedes hacer en CerebroNico?','que podes hacer','¿qué sabés hacer?','¿cuáles son tus capacidades?','¿qué herramientas tenés?','para qué servís','¿quién sos?','¿qué sos?','¿Qué puedes hacer, CerebroNico?','hola, ¿qué puedes hacer en CerebroNico?','hola que puedes hacer','¿qué puede hacer CerebroNico?','¿qué hace CerebroNico?','¿en qué me podés ayudar?','¿en qué puedes ayudar?','¿cómo me podés ayudar?','¿qué funciones tiene CerebroNico?','¿qué acciones podés hacer?','contame qué podés hacer','¿qué más podés hacer?','¿cuáles son tus funciones?','¿a qué te dedicás?','¿qué se puede hacer en CerebroNico?','¿qué cosas podés hacer?','¿para qué estás?','¿qué puedo hacer con vos?','¿qué podés hacer vos?','buenas, ¿qué hacés?','¿qué hacés?','¿qué sabés?','decime qué podés hacer','explicame qué sabés hacer','¿qué me ofrecés?','¿en qué me ayudás?','che, ¿en qué me podés dar una mano?','¿qué se puede hacer acá?','¿qué onda, qué sabés hacer?','¿me contás qué podés hacer?','¿qué ofrecés?','¿qué podés darme?','¿qué hacés en CerebroNico?','¿qué me decís de vos?','¿cuál es tu propósito?','¿para qué existís?','¿qué podés aportar?','¿en qué me podés asistir?','¿qué servicios ofrecés?','¿qué errores podés detectar?','¿qué comandos podés ejecutar?','¿qué habilidades tenés?','¿qué capacidades tiene el sistema?'];
+ for(const s of capacidades){assert(esConsultaCapacidadesR16(s),s);assert(!esConversacionLigeraR57(s),s);}
+ const ordenes=['¿puedes crear un html en el editor?','¿qué puedes hacer con el archivo abierto?','¿qué puedes hacer con el editor?','¿qué puedes hacer en el proyecto?','crea un sitio','lee index.html','mejorá el archivo abierto','analizá el proyecto','revisá el código','buscá en los archivos','¿qué error tiene el script?','¿cómo está la PC?','abrí la terminal','ejecutá el comando','arreglá el error','crea una página web','generá un PDF','descargá la imagen','instalá el paquete'];
+ for(const s of ordenes)assert(!esConsultaCapacidadesR16(s),s);
+ for(const pc of [false,true])conTurnoPCerebro(turno(pc),()=>{
+  for(const s of capacidades)assert(!requiereAccionNativaChat(body(s,pc)),s);
+  const p=prepararChatLocal({...body('¿Qué puedes hacer en CerebroNico?',pc),systemInstruction:'Responde en español.'});
+  assert(!('tools' in p));assert(p.messages[0].content.includes('CerebroNico PC'));assert(p.messages[0].content.includes('No afirmes que ejecutaste'));
+  for(const s of ordenes)assert(requiereAccionNativaChat(body(s,pc)),s);
+ });
+});test('R16: el carril de agente apaga thinking cuando el inventario lo declara',()=>{
+ const server=fs.readFileSync('server.ts','utf8');
+ assert(server.includes('...(thinkAgente as any)'));
+ assert(server.includes('[pc-agente-R16]'));
+ assert(/"qwen3:1\.7b": \[/.test(fs.readFileSync('src/engine/pensamientoOllama.js','utf8')));
 });

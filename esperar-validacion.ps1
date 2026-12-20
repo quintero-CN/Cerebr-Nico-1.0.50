@@ -2,7 +2,7 @@
 # No mata nada, no compila nada: solo espera y copia el final del log cuando deja de crecer.
 
 $ErrorActionPreference = 'Stop'
-$app  = 'C:\Users\usuario\Downloads\cerebronico 3-11-2026\CerebroNico-IDE-v2.3.8\app'
+$app  = 'C:\Users\BirdBox\Downloads\cerebronico 3-11-2026\CerebroNico-IDE-v2.3.8\app'
 $log  = Join-Path $app 'validar-2.3.13.log'
 $out  = Join-Path $app 'validar-2.3.13.resultado.txt'
 

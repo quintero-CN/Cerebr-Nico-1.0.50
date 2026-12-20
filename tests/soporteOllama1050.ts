@@ -13,6 +13,11 @@ import {firmaArgsOllama} from '../server/firmaArgsOllama';
 import {anotarRepeticion,REPETICION_SIN_VER,UMBRAL_REPETICION,TOPE_INTERVENCIONES,parsearArgsConEstado,directivaRepeticion,cierrePorLazoAgotado} from '../src/engine/cicloHerramientasOpenAICompat';
 import {nuevoEstadoLectura,evaluarLectura,registrarEscrituraLectura} from '../src/engine/repeticionLectura';
 import {nuevoContextoBucle,abrirTurnoBucle,registrarPaso,evaluarContextoBucle} from '../src/engine/contextoBucle';
+// R19-COLGADO: este banco evalúa el cuerpo REAL del bucle de agente. Cuando R15
+// le puso perfil medido al tope de pasos, `getProfile` pasó a ser una pieza más
+// del camino: sin inyectarla, el banco se pone rojo por su propia lista de deps
+// y no por el motor. Igual con `console.info`, que el bucle usa para dejar rastro.
+import {getModelProfile} from '../src/engine/modelTiers';
 const source=fs.readFileSync('server.ts','utf8');const a=source.indexOf('async function cuerpoBucleAgente('),b=source.indexOf('\n/**\n * Lazy initialization',a);
 const {code}=await transform(source.slice(a,b),{loader:'ts',target:'es2022'});
 export async function simular(nombre:string,argsList:any[],falla=false,mutada=false,overrides:any={}){
@@ -32,7 +37,7 @@ export async function simular(nombre:string,argsList:any[],falla=false,mutada=fa
  empezarPasoVivo:noop,terminarPasoVivo:noop,anotarVivo:noop,
  esRechazoReescrituraIdentica:()=>false,registrarFalloArgs:()=>({justoAlCruzarlo:false}),notificarExitoTrasFallo:noop,
  cierreDeObra:()=>'',registrarHuecosConocidos:noop,huecosDeCerteza:()=>[],cerrarTurnoQf:async()=>null,informeHonesto:()=>'',
- console:{log:noop,warn:noop},globalThis,Date,Map,Set,JSON};
+ getProfile:(m:any)=>getModelProfile(String(m),8),console:{log:noop,info:noop,warn:noop},globalThis,Date,Map,Set,JSON};
  Object.assign(deps,overrides);
  const run=new Function(...Object.keys(deps),(mutada ? code.replace("`${fnName}:${argsCanonicosO}`", "`${fnName}:${tc.function?.arguments || \"\"}`") : code)+'\nreturn cuerpoBucleAgente;')(...Object.values(deps));
  const texto=await run('https://ollama.com','modelo-prueba',[{role:'user',content:'crear proyecto'}],.4,()=>false,(e:any)=>eventos.push(e),overrides.herramientasIniciales||[]);

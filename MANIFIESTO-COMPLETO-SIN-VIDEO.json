@@ -1,0 +1,5476 @@
+{
+ "paquete": "CerebroNico-PC 1.0.50 · COMPLETO sin video R21",
+ "fecha": "2026-12-19",
+ "base": "CerebroNico-PC-v1.0.50-BCD-EXTERNOS",
+ "parches_incluidos": [
+  "R14",
+  "R15",
+  "R16",
+  "R16.1",
+  "R17",
+  "R18",
+  "R19",
+  "R20"
+ ],
+ "excluido": [
+  "src/engine/video",
+  "scripts/video-agente.ts",
+  "scripts/probar-video-r21.ts",
+  "scripts/probar-render-r21.ts",
+  "guion-ejemplo.txt",
+  "docs/R21-*",
+  "docs/evidencia-sincronia.mp4",
+  "node_modules"
+ ],
+ "conservado": "src/engine/videoGen.ts v8.0.2 (legacy, con su test)",
+ "conteo": {
+  "archivos": 3469,
+  "bytes": 131549083
+ },
+ "verificado_en_este_entorno": [
+  "tsc --noEmit 0 errores",
+  "contenedor 161/161",
+  "catalogoContextoR2 38/38",
+  "plantillasComplejasR14 93/93"
+ ],
+ "no_verificado": [
+  "npm run validar completo (corte por tiempo en este entorno)",
+  "nada de Windows"
+ ],
+ "uso": [
+  "npm install",
+  "npm run validar"
+ ],
+ "archivos_clave": [
+  {
+   "ruta": "docs/ACL-WINDOWS-1.0.49.md",
+   "bytes": 2360,
+   "sha256": "35356872b449be15291a8388feb493b2d1866c898cd4e3d62865134eca9f1f3c"
+  },
+  {
+   "ruta": "docs/EDITOR-VACIO-1.0.50.md",
+   "bytes": 909,
+   "sha256": "c7a10ee5a59cb7c43652e543ccdefa633171bb59e668b70842d8ea5cafc4b765"
+  },
+  {
+   "ruta": "docs/FASE6-MAPA-ENTIDAD-SUITE.md",
+   "bytes": 4713,
+   "sha256": "1e2e15f914817e3c0b72d4db6266cff94e84ec9650ac93ee7f07b4cd655d9de0"
+  },
+  {
+   "ruta": "docs/HIBRIDO-NATIVO-1.0.49.md",
+   "bytes": 15007,
+   "sha256": "1c424858e12d1e18ff6527c478e8c0165a8854cc147fed8534eb912ca50cf660"
+  },
+  {
+   "ruta": "docs/MANUAL-CALIDAD-JUEGOS-3D.md",
+   "bytes": 5290,
+   "sha256": "a522dd89d3ac56be958b9ddf8667989f6c5ccd719b31aa117a615bd26df97d93"
+  },
+  {
+   "ruta": "docs/MANUAL-EMPAQUETADO-Y-PARTICION.md",
+   "bytes": 7540,
+   "sha256": "39bab4ebdd9c5409afdbf2fc15716733aa500e44cefa4b741b7e66c1a67622c4"
+  },
+  {
+   "ruta": "docs/MANUAL-TEXTURAS-POLLINATIONS.md",
+   "bytes": 9945,
+   "sha256": "17ace4cfac01738897a7d22b77bc7c9edcf08851af58b85865c5c507bb912147"
+  },
+  {
+   "ruta": "docs/MANUAL-TEXTURAS-RENDER.md",
+   "bytes": 3268,
+   "sha256": "1934f3a4a53dcc985cc9abcddd5d7a5ff1948f3a37f6f04a0cce05870122ea83"
+  },
+  {
+   "ruta": "docs/MESA-EDITOR-PREVIEW-1.0.50.md",
+   "bytes": 1851,
+   "sha256": "53a2eafd995ccd8b0c41a5154c57ef5b7e6e4d996906c52a29312825814031ee"
+  },
+  {
+   "ruta": "docs/PCEREBRO-R31R4.md",
+   "bytes": 7644,
+   "sha256": "4d6c411136c7f6d718981070919f7bbff210952aa6f7b67668f691a590789fce"
+  },
+  {
+   "ruta": "docs/R15-CANAL.md",
+   "bytes": 4047,
+   "sha256": "8f2b85767d77062d72c12b6cc0e9e9522e72ab732459f57bc14c1b5462a971d4"
+  },
+  {
+   "ruta": "docs/RESTAURACION-1.0.49.md",
+   "bytes": 1680,
+   "sha256": "343cddce1ccbc9a09ac38963bb70ea3defbe417d76972f72a49d5d5a67d80517"
+  },
+  {
+   "ruta": "docs/SESION-2026-11-02-LIMPIEZA-Y-EMPAQUETADO.md",
+   "bytes": 13288,
+   "sha256": "a2b0d4f9b913d51fd90c24accdcb4800a61ed58792a8bcf136e885171ddeea28"
+  },
+  {
+   "ruta": "docs/chat-acceso-r3/EVIDENCIA-Y-RESULTADOS.txt",
+   "bytes": 2369,
+   "sha256": "4c75586bce710c58d4cdd4fcaf7d3fcad5f6c2b99f524b14ea87c33db4f36a7c"
+  },
+  {
+   "ruta": "docs/chat-acceso-r3/LEEME.txt",
+   "bytes": 3906,
+   "sha256": "7e73f259485f9b21741a672569b39ba266bb809bcb3eb0aa6de2420f776b397a"
+  },
+  {
+   "ruta": "docs/evolucion-proyectos-editor-r2/DIAGNOSTICO-SESION.txt",
+   "bytes": 1837,
+   "sha256": "91e62588fd60f77bb6eca85eb0792920009fda3d668e858dddc83ddb0f6d4e0b"
+  },
+  {
+   "ruta": "docs/evolucion-proyectos-editor-r2/HUELLAS-ARCHIVOS.json",
+   "bytes": 1977,
+   "sha256": "1eb99308ba9db199ec1c706914d44adbc17b1c9797578aaf84646b6d71aba21b"
+  },
+  {
+   "ruta": "docs/evolucion-proyectos-editor-r2/LEEME.txt",
+   "bytes": 4523,
+   "sha256": "5b282d59d4dffd4cb1fb0996bca90b06de3fc094c7d6ffee2568e9b31c0e97af"
+  },
+  {
+   "ruta": "docs/evolucion-proyectos-editor-r2/RESULTADOS.txt",
+   "bytes": 2164,
+   "sha256": "e0afc3a268c9fe35b6e2b14fe9fb613b8abbcce4141a91070db460ecbad456b3"
+  },
+  {
+   "ruta": "docs/plugins/manifest.example.json",
+   "bytes": 605,
+   "sha256": "2cf9e5158b35ec5b246e29b19d449ba255597a7aaffd4914f8fe084ad78771a7"
+  },
+  {
+   "ruta": "docs/plugins/manifest.schema.json",
+   "bytes": 2634,
+   "sha256": "bb80c675d937f14693104723f26ee97d8171ec61f8e79a5c472f411eefebae8a"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r4/CAUSAS.txt",
+   "bytes": 551,
+   "sha256": "c369e2ba1bda8c64f71eeb7b8c8966b3748023b1f892f4c73b976db980dea0fe"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r4/HUELLAS.json",
+   "bytes": 2586,
+   "sha256": "28d761041707358423b211c1e7954de01e52760dd11faa602e7ef765dcff96f6"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r4/LEEME.txt",
+   "bytes": 4312,
+   "sha256": "5ed39a1594966bece2512f2fda0fee4730dc2f288b328123361eb007a58469bd"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r4/RESULTADOS.txt",
+   "bytes": 2325,
+   "sha256": "6fc6c7db1878e7bca171729668cef6fcbc80b9c92f17081352da372b2fb4aae9"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r5/CAUSAS.txt",
+   "bytes": 1083,
+   "sha256": "0415925ff2d9fc7234c7db29f76f744542514139f7d7c0d4a6bab253b9d6849f"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r5/HUELLAS.json",
+   "bytes": 7051,
+   "sha256": "91e3bfa9af19c6b5be1981d4bbe8149b5a85c5811d51e1d1c92c5a27f191e66f"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r5/RESULTADOS.txt",
+   "bytes": 2729,
+   "sha256": "2e95d9acb6f1cfe06dd59c19b050accdb79fa878651b23b016796208b2709cad"
+  },
+  {
+   "ruta": "docs/rojos-inicio-r5/RITUAL-ESTADO.json",
+   "bytes": 983,
+   "sha256": "73b6f880152681577529939868fb13c2b98c8337e8971bbe01a23908c9743a38"
+  },
+  {
+   "ruta": "scripts/PCerebro.Modelfile",
+   "bytes": 2119,
+   "sha256": "e678776890e8ba2832c4a88b718034d3c90d16fb5ae4845eaf6ac382a5966b58"
+  },
+  {
+   "ruta": "scripts/__pycache__/creador_daemon.cpython-312.pyc",
+   "bytes": 257174,
+   "sha256": "c2bfe55e6c381af48ea6a868ab5c91d4e23db311acc954308d4cd919af313288"
+  },
+  {
+   "ruta": "scripts/__pycache__/creador_daemon.cpython-314.pyc",
+   "bytes": 273707,
+   "sha256": "6d2360bac2d1f66c203cf836516c37f48c98417ba04aed55b9f822d0283525a4"
+  },
+  {
+   "ruta": "scripts/_f18-build.cjs",
+   "bytes": 1138,
+   "sha256": "30f9d650f7dd0df09fcc0b6b88d28233aed54ebaa9db86cafc0a3afb63dab526"
+  },
+  {
+   "ruta": "scripts/_f18-cable.cjs",
+   "bytes": 1312,
+   "sha256": "3fa321d8de334c58a04c6ef53c0b2ba8ab3af8898ffb3cd12d90944f69182fb3"
+  },
+  {
+   "ruta": "scripts/_f18-diag.cjs",
+   "bytes": 587,
+   "sha256": "6983b24f3bb8431b6bb2b89011a4e8d63e0118271dbddae4cd6984f8e05f5538"
+  },
+  {
+   "ruta": "scripts/_f18-emitir.cjs",
+   "bytes": 2375,
+   "sha256": "923cdb460a787ffbc9bc44a0964d4e2e70194b9dc3456e5945d2e7a38c92e280"
+  },
+  {
+   "ruta": "scripts/_f18-proxy.cjs",
+   "bytes": 4652,
+   "sha256": "f050fef63514b132ef8a6a371b9a89b8fe747a8a76c88a29aea3ff121ce80c24"
+  },
+  {
+   "ruta": "scripts/_f18-prueba.cjs",
+   "bytes": 4060,
+   "sha256": "b3927b819ec63b766ea47688e7cbc0baecdd81835f39f8810b70121e0a4f4fb8"
+  },
+  {
+   "ruta": "scripts/_f18-suites.cjs",
+   "bytes": 1323,
+   "sha256": "d98d176a5a159970aa28d0a7151ec6cd70f1a1c953c3d5e1e3d326386c2b369a"
+  },
+  {
+   "ruta": "scripts/_f18-verif-final.cjs",
+   "bytes": 2321,
+   "sha256": "77f6d0eaee7b6db385e1c1d6a187996dfc086cb1b858ee33756271884d9cd6c3"
+  },
+  {
+   "ruta": "scripts/_f18-verif.cjs",
+   "bytes": 2894,
+   "sha256": "ba635190f6b82c723a8765cc7d9c2458d8be32443cdee8772d4fdc29d3d58468"
+  },
+  {
+   "ruta": "scripts/_hash2320.cjs",
+   "bytes": 1185,
+   "sha256": "6f27dcf753a722859ebfd4a6803060f375d31a49f86f60b23216729ff42ff0e7"
+  },
+  {
+   "ruta": "scripts/_listar-dup.cjs",
+   "bytes": 723,
+   "sha256": "469ca8fb53e471315392e84f2f3c5b92492ed8f3556b4cad2c1f654b9ea321e8"
+  },
+  {
+   "ruta": "scripts/_parche-sin-claves.mjs",
+   "bytes": 5592,
+   "sha256": "e83a1c033277026ad30c9fe27a23ab241610170b113991bfa3f0d3b486205941"
+  },
+  {
+   "ruta": "scripts/_reparar2320.cjs",
+   "bytes": 1711,
+   "sha256": "0e336e1a724f5111e3285b0d68520eb49b6f9b79432f667bfaabd029dfd56dca"
+  },
+  {
+   "ruta": "scripts/_suites2320.cjs",
+   "bytes": 1251,
+   "sha256": "d810ebcf6da602315c2a4671952e945143305ac187185aeab0229e4cdccc40c4"
+  },
+  {
+   "ruta": "scripts/abrir-chat.mjs",
+   "bytes": 1683,
+   "sha256": "68d6ffd80880234702dbb4a68704fee98808e07116df5d5f625377d4d4b87a18"
+  },
+  {
+   "ruta": "scripts/activar-skills.mjs",
+   "bytes": 17598,
+   "sha256": "bd68fba4a7060e8ffea772cc8f836208fdb17d7227059babd7ea263cf19e1373"
+  },
+  {
+   "ruta": "scripts/ai_studio_startup.sh",
+   "bytes": 1568,
+   "sha256": "4e2048f24192cf3dd2de2896a51624d17410af04bdf2908cd28ad4a99f4ef848"
+  },
+  {
+   "ruta": "scripts/analizar_autonomia.py",
+   "bytes": 6224,
+   "sha256": "9fe03c6685913097c3774569e9036a3ce154163e31638763f312d43b176e45d3"
+  },
+  {
+   "ruta": "scripts/aplicar-rojos-r5.mjs",
+   "bytes": 4043,
+   "sha256": "363e71dfa8afcd01ecb10a0447b37fdf118cfc5954254a3e1c694cadc7af3ea4"
+  },
+  {
+   "ruta": "scripts/archivar-cerebro-db.mjs",
+   "bytes": 5210,
+   "sha256": "f2af042e9a0eb98641e247210d42ba8706524f7571ad5527877f6329a6cafaf1"
+  },
+  {
+   "ruta": "scripts/arranque-diagnostico.mjs",
+   "bytes": 8501,
+   "sha256": "d3a0b5d2999986fab309143d755cd090f78db57fd7ef64a2070db8c3d12982c0"
+  },
+  {
+   "ruta": "scripts/arranquePuertos.cjs",
+   "bytes": 2956,
+   "sha256": "21851d519cc59c6b8969e149c49a0b3b0c5ea2f713e718ff182a96c1fe686fb5"
+  },
+  {
+   "ruta": "scripts/audita-reguladores.mjs",
+   "bytes": 6439,
+   "sha256": "835a48831be756e67d0ae94535402e7da93553684dc674049b6f23d5c4043691"
+  },
+  {
+   "ruta": "scripts/auditar-skills.mjs",
+   "bytes": 11575,
+   "sha256": "eb26038da67a7d51ec5e67b43a853c7e66d3b1a492c05f34947d4a63225d9a18"
+  },
+  {
+   "ruta": "scripts/banco-herramientas.ts",
+   "bytes": 5794,
+   "sha256": "60948e8a059cecbf9743af307ab40996b045d1ff293349fd9c09b70ca8a57e1f"
+  },
+  {
+   "ruta": "scripts/cableado-baseline.json",
+   "bytes": 648,
+   "sha256": "147139e882f5e5e20b6024b153ceb1b864ea6643b9d2927f04fce5faa6680efc"
+  },
+  {
+   "ruta": "scripts/canal-local-r15.mjs",
+   "bytes": 1880,
+   "sha256": "088f521e957f9a979484acacbfa3d93e6178ff87e8bec7be13a1b83e303c7c7f"
+  },
+  {
+   "ruta": "scripts/candado-lockfile.mjs",
+   "bytes": 4087,
+   "sha256": "97278ccd19af4e16c612460422510a6e9fbda3e3f841daeab550c26140623720"
+  },
+  {
+   "ruta": "scripts/catalogo-herramientas.ts",
+   "bytes": 2627,
+   "sha256": "768f6df0cf117a588bcd7e932db88cd752b67568b9ccf3b95125facef40b29d7"
+  },
+  {
+   "ruta": "scripts/cerebro_motor.py",
+   "bytes": 47992,
+   "sha256": "425892e1edb7031eb94b8ecc204cd40379937513fd516f45fcd0cf36ce90d488"
+  },
+  {
+   "ruta": "scripts/compatibilidad-nativa-r41.mjs",
+   "bytes": 4477,
+   "sha256": "0670b4a742d7502a8f64c460dba106fc27eb3e43373adabd81a2124c4d690410"
+  },
+  {
+   "ruta": "scripts/comprobar-referencias.mjs",
+   "bytes": 1100,
+   "sha256": "0b1af20453b922bf9e7111545bf005e6b93aa83c62755f4c8106b586b7b4202b"
+  },
+  {
+   "ruta": "scripts/corregir-deriva-memoria.mjs",
+   "bytes": 1048,
+   "sha256": "c4bf7b9542e8d3ffec52ecd65734b2dced4fe7f7a7a46973707e6f75326fb734"
+  },
+  {
+   "ruta": "scripts/creador_daemon.py",
+   "bytes": 213495,
+   "sha256": "6582b7b45fc4b0e566c2caf1bc15f931ac742a5d3bc9d8bf63ab1482a5e19ecb"
+  },
+  {
+   "ruta": "scripts/crear-pcerebro-nativo.mjs",
+   "bytes": 3379,
+   "sha256": "0c5f94690480efed7cc2e17f8c568faf907f657b62f6719b223d3fb622068d05"
+  },
+  {
+   "ruta": "scripts/deriva-documental.mjs",
+   "bytes": 14568,
+   "sha256": "8e6e056cc0e72f2bd6793f3a3ab88ecd0535b3c92ce5f070556d4d14024fb5d5"
+  },
+  {
+   "ruta": "scripts/diagnostico-inferencia-r17.mjs",
+   "bytes": 3593,
+   "sha256": "c41c3aeeb4e13b2af46c1d401a7203837949a04b6678352cba56dd7bbc36d928"
+  },
+  {
+   "ruta": "scripts/electron-bin.mjs",
+   "bytes": 3739,
+   "sha256": "8b0cd3c7e20503282aa87cff337c07d03a92aae303c82ecdf9654a0d34fd1145"
+  },
+  {
+   "ruta": "scripts/empaquetar.mjs",
+   "bytes": 16959,
+   "sha256": "c249bd44bd2a4d86ae5ca136bb19b4646b30061db3d6fce1002d7c0c19e397bf"
+  },
+  {
+   "ruta": "scripts/entregar-verificar.ts",
+   "bytes": 3111,
+   "sha256": "a381ee09f179cb11eb0629d2d9666483bc27c7489c69f6b43e54a88c1eb8ebc3"
+  },
+  {
+   "ruta": "scripts/entregar.ts",
+   "bytes": 8836,
+   "sha256": "fde81497ef6f72325077bf16254b158a9f4a30f255eb0e9557bd65bcf21b84e9"
+  },
+  {
+   "ruta": "scripts/excluir-mapas.mjs",
+   "bytes": 1258,
+   "sha256": "8168da83083cfdcd0d5320092ec758e23373ab2fefc97a663c29d2337500e4d6"
+  },
+  {
+   "ruta": "scripts/exportar-contexto.mjs",
+   "bytes": 7275,
+   "sha256": "8a3dd3fd490566fe9483560b32f22c811a065f5c7bddaf8d0a5d9568476f3955"
+  },
+  {
+   "ruta": "scripts/extraer-conocimiento.mjs",
+   "bytes": 5208,
+   "sha256": "e9259ede4acee9dd94910735d7fefa4810a3e6930f8e70b975ec340b053f92c3"
+  },
+  {
+   "ruta": "scripts/fijar-version.mjs",
+   "bytes": 1883,
+   "sha256": "450539f807f032582810370df6d1ae3efccc63d163d182d2b5ba5196f82210cf"
+  },
+  {
+   "ruta": "scripts/gen-modelfile.ts",
+   "bytes": 2885,
+   "sha256": "9c52d3f5d0abcb5326ae3fb8d4a010c6ae43332b1c34dbb47f0edb49e2c8dc6a"
+  },
+  {
+   "ruta": "scripts/gen-reflejo.mjs",
+   "bytes": 10285,
+   "sha256": "8ce7b3ffbf6e44ced79c03c5ae9e45f0d3ed69f4e3351b133a94944d00eede1c"
+  },
+  {
+   "ruta": "scripts/gen-tablas-v3.mjs",
+   "bytes": 21594,
+   "sha256": "8dc7045f443d0f2522a5a228e202eda5558ca36de851e5d4e7d7e2f4314505d2"
+  },
+  {
+   "ruta": "scripts/generar-respaldo-espejos-servidor.mjs",
+   "bytes": 3490,
+   "sha256": "3343a724d853dc35d12ce4859ae043e15cb63345adaabf9a05317c9cbc6d8b4d"
+  },
+  {
+   "ruta": "scripts/generar-skills-cn.mjs",
+   "bytes": 5759,
+   "sha256": "56a088114fc2e4c15a06403aa9b7f49c88820ed394367c5af510fcc8d869146e"
+  },
+  {
+   "ruta": "scripts/habilidades-cn.mjs",
+   "bytes": 107689,
+   "sha256": "514ba3f2331dd333cfef95af904b675d12a3a22ff4b69c8b60fdea75d0961fca"
+  },
+  {
+   "ruta": "scripts/hindsight_agent_server.mjs",
+   "bytes": 9025,
+   "sha256": "43da8d76c11ab4a6cac77e85a082ddb8165cefe1a9b5b2eb130f3222ef4b7815"
+  },
+  {
+   "ruta": "scripts/hindsight_daemon.py",
+   "bytes": 88462,
+   "sha256": "04ae717b0ac5b8268e6874c0dadfb6e37798a2fd94987522f451c88168af32a9"
+  },
+  {
+   "ruta": "scripts/iniciar-aislado.mjs",
+   "bytes": 1758,
+   "sha256": "8ca97a8ff0d481ff5ce39a1e583239a2d9dac13de3701af0dee2bb5f3e044645"
+  },
+  {
+   "ruta": "scripts/insertar_fases.mjs",
+   "bytes": 1476,
+   "sha256": "d6afc2b2c2e935f728f7bd18e77c2466b3ab0ef3d7ebf1fdd90bc4e80dec405b"
+  },
+  {
+   "ruta": "scripts/instalar-modelos.mjs",
+   "bytes": 5520,
+   "sha256": "4ae142e2d9f309154e983ba45645d6d12491e180f80bd25de276059aa4e919a1"
+  },
+  {
+   "ruta": "scripts/inventario-herramientas.mjs",
+   "bytes": 3630,
+   "sha256": "adfed249bea3b092fdaf99e95514c1b5da3701df6be63a6dced26cf5c2e96bdc"
+  },
+  {
+   "ruta": "scripts/lib-cableado.mjs",
+   "bytes": 28974,
+   "sha256": "00f2633cf5683b994439f0703ef6dec0f8d4360dec876aa66ce9259befec0516"
+  },
+  {
+   "ruta": "scripts/limpiar-cache-vite.mjs",
+   "bytes": 2607,
+   "sha256": "b4a0b2366de23bd938959bc53e86feadb1bb78b39772da015c365e303448c9ec"
+  },
+  {
+   "ruta": "scripts/limpiar-dist.mjs",
+   "bytes": 1819,
+   "sha256": "bbc25dbf5eedc9aa9d010f73cd22853a6c32b26010fb892a5f342c8794c2bbe0"
+  },
+  {
+   "ruta": "scripts/limpiar-raiz.mjs",
+   "bytes": 2993,
+   "sha256": "59f8a9373978f45464adcae7a951dff0f6cea5a07d9d6b2e637502c4eac2a46b"
+  },
+  {
+   "ruta": "scripts/manifiesto.mjs",
+   "bytes": 9533,
+   "sha256": "43ae813b951d4df33c684fcadba5727d765ebb7fd75774e8bdf49d764850b5ef"
+  },
+  {
+   "ruta": "scripts/mcp_fetch.py",
+   "bytes": 29225,
+   "sha256": "baf929ae2033dc28a69578ac87ee36b8b5043e088f222e16e2010f1c71ef819b"
+  },
+  {
+   "ruta": "scripts/medir-fluidez-local.mjs",
+   "bytes": 6384,
+   "sha256": "6265ba91021a0061ddc3e514c8477f5942c00855864a37ebcffe8dfcbe6cf0b5"
+  },
+  {
+   "ruta": "scripts/ordenArranque.cjs",
+   "bytes": 1378,
+   "sha256": "2699ddf241013d9fc72d21dbe5cc7cd77968801012c943cc6b60fcaeff995ccb"
+  },
+  {
+   "ruta": "scripts/parche-sandbox-v1624.mjs",
+   "bytes": 14685,
+   "sha256": "a9ba7a6b6cdf78354542c10771cae17dc4f148d292328ddefd3a3156c1919873"
+  },
+  {
+   "ruta": "scripts/parche-sandbox-v1624b.mjs",
+   "bytes": 13021,
+   "sha256": "b6edc4eaea1c575e834deabc2a6d224825b6e705f50e357c980a6a397afd02bb"
+  },
+  {
+   "ruta": "scripts/parche-sandbox-v1625.mjs",
+   "bytes": 15438,
+   "sha256": "3d73564da92b4223835e66a4109a5f5f9fab218ca0b482157a5fb6c969656ad3"
+  },
+  {
+   "ruta": "scripts/parche-sandbox-v1626.mjs",
+   "bytes": 7491,
+   "sha256": "cd0fb5af50c6f58e14c6c033736d6ca45907dd16a386cdfd7a8604f04ad764f9"
+  },
+  {
+   "ruta": "scripts/parche-sandbox-v1627.mjs",
+   "bytes": 10101,
+   "sha256": "05085402e97addda2ea571b5ac20008d07a0c7aae2fe66ea80046ce5e38490ba"
+  },
+  {
+   "ruta": "scripts/parche-sandbox-v1631.mjs",
+   "bytes": 17709,
+   "sha256": "2ef1e9837d40b4fae7754aeee23b5960a15fa5453e61cf0acd196a9819a432c0"
+  },
+  {
+   "ruta": "scripts/postinstall.mjs",
+   "bytes": 10323,
+   "sha256": "19f55c817d61259b14005ca51a5614f3a850d8eb5519f278f63c9730b048df0f"
+  },
+  {
+   "ruta": "scripts/preflight-dist.cjs",
+   "bytes": 1641,
+   "sha256": "6e666390c8057c5f11659f4d18e16069684123eab8fe582e36030937ec211515"
+  },
+  {
+   "ruta": "scripts/preparar-python-embed.mjs",
+   "bytes": 5096,
+   "sha256": "6073e593756af9b29fd6855735656c0c91ba15043fe284b2caccd869a60a8da0"
+  },
+  {
+   "ruta": "scripts/preparar-sdk.mjs",
+   "bytes": 2836,
+   "sha256": "747ed704317668964f025922562e09f9f723ae9951029b1b36b197ce1fc98b87"
+  },
+  {
+   "ruta": "scripts/preparar-vendor-3d.mjs",
+   "bytes": 3649,
+   "sha256": "a23ff8da7a5fb3a947b36948f6fed1b583d3e04cdf2758c7651713636dedf00a"
+  },
+  {
+   "ruta": "scripts/propuesta-orden-skills.mjs",
+   "bytes": 5188,
+   "sha256": "d0b74dc5be1c1cfc6754dbd7eb60932abc610ffebd0e41567f902efe9cbd9ace"
+  },
+  {
+   "ruta": "scripts/pythonPruebas.cjs",
+   "bytes": 1243,
+   "sha256": "852364153fe5889def295142f7168caf334d21fa35167dbecf1880b0e3a70cee"
+  },
+  {
+   "ruta": "scripts/quirofano-cli.mjs",
+   "bytes": 11833,
+   "sha256": "516c4b3abc1770ab48b380c18eee28becead9e0218b3b6ecc2968b67c3079d7e"
+  },
+  {
+   "ruta": "scripts/raizEstableR32.cjs",
+   "bytes": 911,
+   "sha256": "7499d9906d4787478cfa74630a8319cd75631070dd0ee1d4d63168507841934e"
+  },
+  {
+   "ruta": "scripts/resetear-rutas.mjs",
+   "bytes": 2179,
+   "sha256": "6c196665c52dcc3bd74ecab026ef93971c311a8541f74429ab03c8a3a6bcb0f9"
+  },
+  {
+   "ruta": "scripts/sandbox-acl.ps1",
+   "bytes": 14790,
+   "sha256": "150b87014dcb0bd780c9a9f32748efcd016f2afd0d76ce33c7402532451da80a"
+  },
+  {
+   "ruta": "scripts/sin-claves.mjs",
+   "bytes": 17833,
+   "sha256": "dbc980af14f478a414f158345e28a3eaef6ad75f9494f0df716e0960f838a349"
+  },
+  {
+   "ruta": "scripts/sonda-arranque.mjs",
+   "bytes": 10207,
+   "sha256": "c081d7c3b57b6bffb4dede43701fa8187eed470000ed26d10f236cd93ee5c26b"
+  },
+  {
+   "ruta": "scripts/superficie-ui.mjs",
+   "bytes": 7537,
+   "sha256": "64730c476a11a9855a1edb79eff32cb8f02aeca6d32ab5ec946ad741b8056590"
+  },
+  {
+   "ruta": "scripts/superficie.mjs",
+   "bytes": 16614,
+   "sha256": "06013e57de971a8ee87674626ee75261ff4845a3701d14161c2f2cace958e5ee"
+  },
+  {
+   "ruta": "scripts/tramos-validar.mjs",
+   "bytes": 3377,
+   "sha256": "c6d80039f70c1413246c8e28b30b34098cb945638566ebac05131b636de9dbac"
+  },
+  {
+   "ruta": "scripts/unificar-papeleo.mjs",
+   "bytes": 9682,
+   "sha256": "73952bf988d7931a08e3518c462b66389fa12eb4adacf036418ac5a3d0c2327c"
+  },
+  {
+   "ruta": "scripts/validar-estres-bucle.mjs",
+   "bytes": 4543,
+   "sha256": "57c1283fa1d7de254e4af1478b6df37a1dfaf474b860da334436efc6a280e716"
+  },
+  {
+   "ruta": "scripts/validar-plugins.mts",
+   "bytes": 5957,
+   "sha256": "07f52a8955c52d20db3aabec0b7162abad0d9774825b3eb0e9447c7d639009a7"
+  },
+  {
+   "ruta": "scripts/validar.mjs",
+   "bytes": 272246,
+   "sha256": "fbf9840d3d4125d853a9a90a6af6989bac6545d67112f6035ceea02797115ee4"
+  },
+  {
+   "ruta": "scripts/verificar-artefactos.mjs",
+   "bytes": 21900,
+   "sha256": "08e50ad15f1f86457499ed2e132c8967e0e45f62714a3fb205a9bfeeb124c30c"
+  },
+  {
+   "ruta": "scripts/verificar-bcd-externos.py",
+   "bytes": 3960,
+   "sha256": "6d87f2bbd12d97ba8c54574036afa74e2f6b7ac5da941389ef0c434cd2412f62"
+  },
+  {
+   "ruta": "scripts/verificar-cableado.mjs",
+   "bytes": 3025,
+   "sha256": "1b4066d85cf184c6a9d0823e9b706ced6078ddda850ea741efeec356ef4a01cf"
+  },
+  {
+   "ruta": "scripts/verificar-empaque.mjs",
+   "bytes": 10307,
+   "sha256": "7112cc5951c56d0fb75c6a1516a7e67ffa27a2349cac81e9db06a89d8cfc06c4"
+  },
+  {
+   "ruta": "scripts/verificar-parche.mjs",
+   "bytes": 1220,
+   "sha256": "63b85c6dbf6d159554564491293620d58a3c869875fdf47dbda5fbdee582838f"
+  },
+  {
+   "ruta": "scripts/vigilante_autonomo.py",
+   "bytes": 11745,
+   "sha256": "a9aa56226c81544b10869a3f67f9db3e2520a5a0c0fb18d709befcf1e5256f4a"
+  },
+  {
+   "ruta": "scripts/zip-conocimiento.mjs",
+   "bytes": 2835,
+   "sha256": "6e4731e09b1659137bec80ee1110cfeee7caf36083bb65afdb084b4e39a8ff57"
+  },
+  {
+   "ruta": "server.ts",
+   "bytes": 674912,
+   "sha256": "a55aff568d485731521b512ee978f608b21c463d44137a15c6c660c0bf323f20"
+  },
+  {
+   "ruta": "src/App.tsx",
+   "bytes": 380178,
+   "sha256": "f29b5e79d4cdd99f0e490f6cd423d7012507ec888e7ddfc526720aeb80bd5773"
+  },
+  {
+   "ruta": "src/__init__.py",
+   "bytes": 177,
+   "sha256": "03205a00b346bbe9ac732fe73457d77aae3aeb450679107547a498df32d23367"
+  },
+  {
+   "ruta": "src/arranque/guionArranque.ts",
+   "bytes": 4700,
+   "sha256": "c45efd72031ad07ef3afb20918d2a03ad7574cc1ea61408d5703fbe576ac53ba"
+  },
+  {
+   "ruta": "src/auditoriaBucle.ts",
+   "bytes": 4514,
+   "sha256": "2ff82be468eedc8bc50803e89f4477e4386c542db18aae0fa20e0ee48aacbf3d"
+  },
+  {
+   "ruta": "src/autocorrectorCompilacion.ts",
+   "bytes": 3713,
+   "sha256": "778d575c5d51c3c1ee6e7bba0bb232fe0ad9aff38fcdf2bbac7a696aef25dc17"
+  },
+  {
+   "ruta": "src/autorrevision.ts",
+   "bytes": 2800,
+   "sha256": "12896b049a40475e239490073996e42d23eb017cf0d9c594073b554ffa03d3cc"
+  },
+  {
+   "ruta": "src/components/AdvancedFeaturesPanel.tsx",
+   "bytes": 12953,
+   "sha256": "e8e39fd9336c7d5e56a59711b348d9ad2521ef1528539341885e815af55cb558"
+  },
+  {
+   "ruta": "src/components/ApiKeyModal.tsx",
+   "bytes": 43406,
+   "sha256": "ca23d2764e08df62596ef8880e5bf3bc62d7c565c594ca9722463a3752149ef3"
+  },
+  {
+   "ruta": "src/components/AppBackground.tsx",
+   "bytes": 4305,
+   "sha256": "86da25079149d40f9228e1f008d2c35700a9df8c1fe8e70814ef73fcc7613598"
+  },
+  {
+   "ruta": "src/components/AudioAmbiente.tsx",
+   "bytes": 14559,
+   "sha256": "e9f39ac3fca454034c808ad1f14db147524764f3e1482ae85a7c5bd07c0f0b6a"
+  },
+  {
+   "ruta": "src/components/Avanzado.tsx",
+   "bytes": 2575,
+   "sha256": "97588347a50b43e7f22ba3414b46bd263ba69c40f71334361b442e14211a0713"
+  },
+  {
+   "ruta": "src/components/AvisoAudio.tsx",
+   "bytes": 726,
+   "sha256": "abac1542d22da1903a56f6fd16a0ebc345c287f26874bfaf5179913f8d2c64f0"
+  },
+  {
+   "ruta": "src/components/BootSplash.tsx",
+   "bytes": 18512,
+   "sha256": "34ab6d7852cb64756b4bcc1188e414385d18c4e94fdc692df5303d2d2ea5cccb"
+  },
+  {
+   "ruta": "src/components/BrainThinkingIcon.tsx",
+   "bytes": 3077,
+   "sha256": "2ce245963881297415f88bae9855588ca4571085ac58a6d1cf3134bc22bd8908"
+  },
+  {
+   "ruta": "src/components/CarpetaProyectoModal.tsx",
+   "bytes": 18053,
+   "sha256": "7d45da0581a613f12d811bc6a9a06a773e12d5655c0f59c48d6d0c13b8035b91"
+  },
+  {
+   "ruta": "src/components/CenterTabs.tsx",
+   "bytes": 4854,
+   "sha256": "7b21bf57de1302507d9d0d62000cf891a94e606a4496a90526486c4c7ac91de7"
+  },
+  {
+   "ruta": "src/components/CentroEstadoUX.tsx",
+   "bytes": 16361,
+   "sha256": "99a094a53e9145fcd428b76682917745d11cdd3d4deb13b48133f7ff882f81d3"
+  },
+  {
+   "ruta": "src/components/ChatCenter.tsx",
+   "bytes": 179585,
+   "sha256": "be45ded63979be0eab2188f731bf3bc7a9fcb7e054506f2ba63c925ccaff5f58"
+  },
+  {
+   "ruta": "src/components/CodeEditor.tsx",
+   "bytes": 18725,
+   "sha256": "08129dd800f07b75d84f2a3d9e31470d452ec24d20d126d03dcb576fb600c585"
+  },
+  {
+   "ruta": "src/components/ConfigModal.tsx",
+   "bytes": 14292,
+   "sha256": "a9dc7cb7d32cb662942cfba40aa645a1477274d765f6fabeee4d96cee258d015"
+  },
+  {
+   "ruta": "src/components/ConsejoPanel.tsx",
+   "bytes": 6233,
+   "sha256": "a194fc8afa336ab492ccc931756bd3e3b5670a211f98e28bb7e3f6e361b06709"
+  },
+  {
+   "ruta": "src/components/ContextMenuRoot.tsx",
+   "bytes": 14050,
+   "sha256": "4769b87bc18748bbaff67780efd8ceeb622cfc0ccdf2c6465186ae11aa5d0429"
+  },
+  {
+   "ruta": "src/components/DedicatedWebEditorView.tsx",
+   "bytes": 31779,
+   "sha256": "85e628a273252f0e4e3d05904eead46aedad59ff8c9652aac183134a6b6c1529"
+  },
+  {
+   "ruta": "src/components/DictadoChat.tsx",
+   "bytes": 4667,
+   "sha256": "94bb0956e8594c9eaeaaa13f1caaafdccfbf4a81d15e6dcb64491cd18ba0ce05"
+  },
+  {
+   "ruta": "src/components/EspejosSelector.tsx",
+   "bytes": 5861,
+   "sha256": "e74b205f097280a52fdf7bae3a76db9030577a25ed169a145c3fa5e79dc7ea54"
+  },
+  {
+   "ruta": "src/components/EspinaActividad.tsx",
+   "bytes": 7076,
+   "sha256": "7c5f67223d97bae3bcbd1fbc8d5e287d7338801542912353a48284e97156ff97"
+  },
+  {
+   "ruta": "src/components/ExtensionManager.tsx",
+   "bytes": 14051,
+   "sha256": "6759a09c0afdba243c5ac4fe27a183dc620e384fabdaea4e81cbd63fbe86a480"
+  },
+  {
+   "ruta": "src/components/ExtensionPanelView.tsx",
+   "bytes": 11997,
+   "sha256": "e176ee17d999806af5160fcc5e56a80fc6a1ef7b0602aa84d11d649580a98d21"
+  },
+  {
+   "ruta": "src/components/FondoLayer.tsx",
+   "bytes": 5888,
+   "sha256": "6d196ad27c20fbe0caf3a4ce9b034cec455180ad46bcd28208a4ca33f776eda1"
+  },
+  {
+   "ruta": "src/components/GlobalErrorBoundary.tsx",
+   "bytes": 3804,
+   "sha256": "1418ae5a661a1d67d2014186f6c7e034f5a4a123ad386e771b6986e714f9794e"
+  },
+  {
+   "ruta": "src/components/Header.tsx",
+   "bytes": 67628,
+   "sha256": "a920b2c94daf11f221b07c7e8b2811d040d3e834c59fa2ca533eede0591bbfa4"
+  },
+  {
+   "ruta": "src/components/HojaDeRutaViva.tsx",
+   "bytes": 11231,
+   "sha256": "76372bceac11eea303679f76521ab121f02a26469fd50b97aa69b3e72b9a4d5b"
+  },
+  {
+   "ruta": "src/components/IdentidadPanel.tsx",
+   "bytes": 4327,
+   "sha256": "a7199a78cf3e1e01411453fdf5b0242844a3a07b9594326daa936f5a7d660d4a"
+  },
+  {
+   "ruta": "src/components/LeftSidebar.tsx",
+   "bytes": 37472,
+   "sha256": "62e161e2369f4bc718feff10d6128fc6d70b60e3d25ec29df332a673453e8905"
+  },
+  {
+   "ruta": "src/components/MesaConversacion.tsx",
+   "bytes": 7546,
+   "sha256": "056ca2c952129eeb6527561176250732ed9d0e63adc896773d11d685e3e431a8"
+  },
+  {
+   "ruta": "src/components/ModelSelectorModal.tsx",
+   "bytes": 71785,
+   "sha256": "58e636a09b9148932cfa03cef0494f67f8b15e1d204b82c69adc98aa7f091302"
+  },
+  {
+   "ruta": "src/components/PaletaComandos.tsx",
+   "bytes": 7132,
+   "sha256": "ad2784976cb053987eed6c4dc944c0ec40950998436a9e3d08f0b93bf8e6f2ba"
+  },
+  {
+   "ruta": "src/components/PanelAndroid.tsx",
+   "bytes": 19356,
+   "sha256": "f115c6cbad361dadefcad934c3bd8659b64128f2a9370352f7ebc2b2e9872cf6"
+  },
+  {
+   "ruta": "src/components/PanelAspecto.tsx",
+   "bytes": 15430,
+   "sha256": "9236bbb0b915939e3f136766d8fa1167426415af35c7cd73f4dc10be01a45708"
+  },
+  {
+   "ruta": "src/components/PanelEmbedder.tsx",
+   "bytes": 10330,
+   "sha256": "ecdb33854a4891f5427d03d0e4fbac6121814068590f8ec392cadf4b20c110f5"
+  },
+  {
+   "ruta": "src/components/PanelPCerebro.tsx",
+   "bytes": 3005,
+   "sha256": "abb82b5aa8872d72df58dafb89dfa7b02dbd02d99601c5a7992552006e1aa6ce"
+  },
+  {
+   "ruta": "src/components/PanelQuirofano.tsx",
+   "bytes": 28520,
+   "sha256": "1b7f69c51bc1c2cd77cd1482944b88193fbcbd1d7bd15b0c00b107d3e6f3a7df"
+  },
+  {
+   "ruta": "src/components/PanelSecundario.tsx",
+   "bytes": 6917,
+   "sha256": "cfadbb557535affec9a7c41063e64b7eae9dcbf5aadbf2ba712b1b7f98ca9faf"
+  },
+  {
+   "ruta": "src/components/PanelTexturas.tsx",
+   "bytes": 3189,
+   "sha256": "e4558da3cfdb778668014407b4a818c1b5349fe2d15d4806b52bee3fdb2f5e51"
+  },
+  {
+   "ruta": "src/components/PlanificationPanel.tsx",
+   "bytes": 23592,
+   "sha256": "981d0c61516be31e37bec529418009b0a5d14f2bb246d2d9224e3c82433a56c0"
+  },
+  {
+   "ruta": "src/components/PlansPanel.tsx",
+   "bytes": 32373,
+   "sha256": "50b1d875f4845f35a44e8bc4342c6b867ca839c5678dd31ba7704ab85b478351"
+  },
+  {
+   "ruta": "src/components/PluginForge.tsx",
+   "bytes": 9508,
+   "sha256": "713fe0e2e4fa3b01ca2c4dae449757ca6445608cf01b4811ede3de4e199290ff"
+  },
+  {
+   "ruta": "src/components/Previsualizador.tsx",
+   "bytes": 7816,
+   "sha256": "b2b8050f9442f3e6abd67fa2481790ca280ff59fff9b48228b45dcbcd6c17cff"
+  },
+  {
+   "ruta": "src/components/ProConfigPanel.tsx",
+   "bytes": 40911,
+   "sha256": "4aace8f80d4030753682a0bc385a80ac51887ce1fb3f04fe97bce7b81bb76ea0"
+  },
+  {
+   "ruta": "src/components/ResilienceControl.tsx",
+   "bytes": 3987,
+   "sha256": "53f21673efa91b2e8ce77e6bbd3fe14f1b9385910b5841975a66ee10dfad692f"
+  },
+  {
+   "ruta": "src/components/ResumenEnLimpio.tsx",
+   "bytes": 1884,
+   "sha256": "0047b689e5d7cfee639661fc02ab8f02eca870af87899ac31d41dd3db8a9bcc8"
+  },
+  {
+   "ruta": "src/components/RightSidebar.tsx",
+   "bytes": 104429,
+   "sha256": "2f5c2fec4e51773fd2925c5a5fdf261f84aa2748e33fc4759926a48b9e5a16dd"
+  },
+  {
+   "ruta": "src/components/SelfImprovementPanel.tsx",
+   "bytes": 20411,
+   "sha256": "f90ac80a2f0d0d849ea4e41242755781fcf0d7dc396dba6499feacb5f0dec71e"
+  },
+  {
+   "ruta": "src/components/TableroParalelo.tsx",
+   "bytes": 8168,
+   "sha256": "fdcd0711503c61fa4c8747759557e24a8ff7d0f20c85b1ab1e65bb5bd3149876"
+  },
+  {
+   "ruta": "src/components/TtsSelector.tsx",
+   "bytes": 19435,
+   "sha256": "3517509b667fc424b25fdc6e048816cd7247016c1007e369fea94a1e7b02fc8e"
+  },
+  {
+   "ruta": "src/components/TurnChangesView.tsx",
+   "bytes": 6183,
+   "sha256": "7ad2f745259948ed9d1c23dfa7d5b34ac327813092e785e3312eee660361a94b"
+  },
+  {
+   "ruta": "src/components/VectorRAGPanel.tsx",
+   "bytes": 9948,
+   "sha256": "8308c0e61a535364ab8e80339e7ff4d13c682f9ff4d52ff1cefeeb1a843d254e"
+  },
+  {
+   "ruta": "src/components/VozEnVivo.tsx",
+   "bytes": 5084,
+   "sha256": "22c5e0c5ffa2402b800cc37f784f2feae3c0c840e750822e24e32ee38689649e"
+  },
+  {
+   "ruta": "src/components/ZaiWizard.tsx",
+   "bytes": 10236,
+   "sha256": "05a6980e9f8478d076c66411e8d49cc7bf796d9ac3f22a12185dfe906747cfb7"
+  },
+  {
+   "ruta": "src/components/useLatido.ts",
+   "bytes": 989,
+   "sha256": "01fb63a2f421b791577bdc3c1083dd72a3d120b519983be8c3cba057625ba325"
+  },
+  {
+   "ruta": "src/constants.ts",
+   "bytes": 24911,
+   "sha256": "1a937849c7ab615e1ae7d2451afcdace62db4fe98c67156c55817f8de92aec87"
+  },
+  {
+   "ruta": "src/data/skills100.ts",
+   "bytes": 30169,
+   "sha256": "a83bbfbaf9f6232e4b6453ea629b38d0699e110d3833a73b173465485f66e611"
+  },
+  {
+   "ruta": "src/engine/abordaje.ts",
+   "bytes": 33710,
+   "sha256": "d9993475d6dcd4c8597660353ded5f7ac1215f67d31bfc974e4123d17ea50e8f"
+  },
+  {
+   "ruta": "src/engine/accesoHarness.ts",
+   "bytes": 925,
+   "sha256": "a6987cfa2bd0e40e7baa11f6dd8bea1f9436951328f60966dd5a0e2b055aa971"
+  },
+  {
+   "ruta": "src/engine/admisionRam.ts",
+   "bytes": 5665,
+   "sha256": "3108280c509c7cbe87e736fcb44794de51b374797410b3b911c8c25e5e452eb0"
+  },
+  {
+   "ruta": "src/engine/aduanaArbol.ts",
+   "bytes": 13518,
+   "sha256": "5bb9555911934b6e36c53946eb8fa05c4222182a5524285b1c359a9dad6c0b3e"
+  },
+  {
+   "ruta": "src/engine/aduanaForja.ts",
+   "bytes": 12328,
+   "sha256": "092dea5606d3a9888dc0940f4ea655a4ae98175ab6204f321a37052bba3c2d0c"
+  },
+  {
+   "ruta": "src/engine/aduanaModelos.ts",
+   "bytes": 11813,
+   "sha256": "0ad7faa02de8ed14efe7ebf70114603cbaca95ed030f849aeaaeb4c3d0f76c71"
+  },
+  {
+   "ruta": "src/engine/advancedFeatures.ts",
+   "bytes": 20854,
+   "sha256": "02ea9fbeecc74df3dc639d645ce732ab46cae1f8154fc7b65627b63817f5552a"
+  },
+  {
+   "ruta": "src/engine/alturaCompositor.ts",
+   "bytes": 1294,
+   "sha256": "d2464b6fdb98cd5756f5fe1a0c9a1bef8b88d5a5f9065519e96a927dd114e876"
+  },
+  {
+   "ruta": "src/engine/androidProyecto.ts",
+   "bytes": 41742,
+   "sha256": "7d5f240d5c3fa58a9248686dc824e5f820672c7d8984cb23a6fe89c315a38c5d"
+  },
+  {
+   "ruta": "src/engine/apkBuild.ts",
+   "bytes": 10076,
+   "sha256": "ce90243babe4257ec036918ae1a059b2e1abf748bea4d07b67d2ff67a56a96f5"
+  },
+  {
+   "ruta": "src/engine/apkUnClic.ts",
+   "bytes": 5938,
+   "sha256": "6a287ce45028c6d42d90ed816fd4f20633b3e63e4d5a0e72e2799c64adea6aeb"
+  },
+  {
+   "ruta": "src/engine/appsMotorR46.ts",
+   "bytes": 9436,
+   "sha256": "9d4b923841f7f99705ae38a6f12e13ad7ef15bd8925b9ce579df79c708677083"
+  },
+  {
+   "ruta": "src/engine/arraigo.ts",
+   "bytes": 10229,
+   "sha256": "be08b60d4af4ce36ce69ec971d4eef25ff31515dfb93454e06df7c39f63f9fa2"
+  },
+  {
+   "ruta": "src/engine/arranquePuertos.ts",
+   "bytes": 5554,
+   "sha256": "7b89320f7c8267d7b153472387137aa42884f09f59ab9c6108c43c4ba9c122fe"
+  },
+  {
+   "ruta": "src/engine/arranqueVentanas.ts",
+   "bytes": 15663,
+   "sha256": "03fab3cf1a2153bc42589df497563da19d5785fd38cea7d5d934a760e23ddd26"
+  },
+  {
+   "ruta": "src/engine/aspecto.ts",
+   "bytes": 14865,
+   "sha256": "2ba34a472823d94d32744e26d3db12d9465ed492f60f3b4c7905ac0d96845d02"
+  },
+  {
+   "ruta": "src/engine/auditoriaBucle.ts",
+   "bytes": 8474,
+   "sha256": "ba99b66865335a76af90e486263bd0dbaaf2ec64d7fd5fb4547b85e0c248525c"
+  },
+  {
+   "ruta": "src/engine/autoLlamado.ts",
+   "bytes": 19322,
+   "sha256": "10a9649478d64874ac7d549814dfab1bcb79caec0a1fcf75e744f54f16bc4a32"
+  },
+  {
+   "ruta": "src/engine/autoRespuesta.ts",
+   "bytes": 6615,
+   "sha256": "269b98a6a333155387465e1fbfffb08cb26ce8b8f998af982242e6c5b62121c2"
+  },
+  {
+   "ruta": "src/engine/autocorrector.ts",
+   "bytes": 10604,
+   "sha256": "a3d99cb931c7113b78675e849c536153a9de7a50793d11e5998d983ac2c236c7"
+  },
+  {
+   "ruta": "src/engine/autoevaluacion.ts",
+   "bytes": 19006,
+   "sha256": "4fac616429cfabbe946460cac769fe3a854840f117f66e793a05d257550d72e7"
+  },
+  {
+   "ruta": "src/engine/automejora.ts",
+   "bytes": 23356,
+   "sha256": "ad6186a7659fdb335981639e07d76a907bd6eebfc7234dbe005b3fc7554f9b32"
+  },
+  {
+   "ruta": "src/engine/autovalido.ts",
+   "bytes": 36389,
+   "sha256": "6747f157a4be3db6a05a20e091ee693e248d3ade7f4152415ab4171aeed70d5e"
+  },
+  {
+   "ruta": "src/engine/avisoVentana.ts",
+   "bytes": 4420,
+   "sha256": "05adb58a3118f2116c870c7cb7a001e04f9c3e2af0a5cee257911b8c379901a8"
+  },
+  {
+   "ruta": "src/engine/bancoHerramientas.ts",
+   "bytes": 14749,
+   "sha256": "3586df5c27cfb283451fa69f219dc02315d28c1df2006900a97568f38ca1af47"
+  },
+  {
+   "ruta": "src/engine/bovedaLocal.ts",
+   "bytes": 8731,
+   "sha256": "d13140213ebdc6b6f756502fbaef81667e16264b114e12a7d3e5fe988b1ca917"
+  },
+  {
+   "ruta": "src/engine/brain.ts",
+   "bytes": 30214,
+   "sha256": "38748c5ce0ed550181b855d2bcbf4aefaf62ca3035d04df28fc3686092ce6fe9"
+  },
+  {
+   "ruta": "src/engine/brechaArranque.ts",
+   "bytes": 3705,
+   "sha256": "52dcd3f20afa6d439b6178684b84851d36d3ac97f73d6f09a249f26bad7fff80"
+  },
+  {
+   "ruta": "src/engine/bucleAutonomo.ts",
+   "bytes": 48872,
+   "sha256": "110b2a9dda48dd3e5c47a9fc85695c5233631db5411ca3d879724f7f89ef98a8"
+  },
+  {
+   "ruta": "src/engine/bucleDeBloques.ts",
+   "bytes": 10921,
+   "sha256": "6df934e5dcc6cf0071e3dec63604ca57a1fb85efcba13adf064ee6d60393ab47"
+  },
+  {
+   "ruta": "src/engine/busquedaWebNube.ts",
+   "bytes": 12267,
+   "sha256": "7f0d781be45ef8cb6a99fb782f224a57ee04dd5b786ab141fb8703667bba18eb"
+  },
+  {
+   "ruta": "src/engine/cacheEsquemasMcp.ts",
+   "bytes": 17073,
+   "sha256": "e7f01f71e0dfc82a174f13540a63583a582fc885fd15add7c33f115b5ef042f1"
+  },
+  {
+   "ruta": "src/engine/cadenaSegura.ts",
+   "bytes": 2848,
+   "sha256": "35d81de0ccf4d75cf9458451eec7d2ee4bfe63856683b397241fe0916717b9e4"
+  },
+  {
+   "ruta": "src/engine/calidadJuegoR47.ts",
+   "bytes": 9119,
+   "sha256": "9b9057401e0cc7dab6e2686caba81aa5b707b72b3605b162810e454b699fe1f8"
+  },
+  {
+   "ruta": "src/engine/calidadProducto.ts",
+   "bytes": 3868,
+   "sha256": "5e56406cbcffe9083af3c65dbaf75005a53d33382377edc0c7353018e8de73cb"
+  },
+  {
+   "ruta": "src/engine/caminoCorrecto.ts",
+   "bytes": 5984,
+   "sha256": "c253ae2896ca3af341ebf8314dc574f23c2fa75983beeabf0d06ed0cd45cc772"
+  },
+  {
+   "ruta": "src/engine/capaTransaccion.ts",
+   "bytes": 4325,
+   "sha256": "b71c1e7eede65a7b426c9068b262a9989f161bde961ce680c7989305e85f798b"
+  },
+  {
+   "ruta": "src/engine/capacidadesPuente.ts",
+   "bytes": 8520,
+   "sha256": "1a4add58e34a17094838fbe47aa8f768650e40a76eea9472821c4c8a6ec4bea2"
+  },
+  {
+   "ruta": "src/engine/capasSkills.ts",
+   "bytes": 8960,
+   "sha256": "400224a9f66397180046f5596c3fc894691ef4c69de06d2a0e6e3bb8f7f42a4b"
+  },
+  {
+   "ruta": "src/engine/catalogoEsqueletosR46.ts",
+   "bytes": 11654,
+   "sha256": "5eb68e2c59b31e06e0caec3bd86e30c14c87308202e49ca7f504932c8a3f97e5"
+  },
+  {
+   "ruta": "src/engine/catalogoHonesto.ts",
+   "bytes": 12302,
+   "sha256": "c87a2977cd091cff785687336dc6d03b350d1875688ab87fdf9ccb8abd4aae84"
+  },
+  {
+   "ruta": "src/engine/catalogoNube.ts",
+   "bytes": 5714,
+   "sha256": "4a003775a47e285cc6ec9f644fb3a9da65f26493a4e3128b48feca64d362dbe7"
+  },
+  {
+   "ruta": "src/engine/catalogoPlantillasComplejasR14.ts",
+   "bytes": 7575,
+   "sha256": "09b3102a3e12b3f6d946a5ba439ee8fcdd4bb9c616b4f8cb8e4713058984b0a1"
+  },
+  {
+   "ruta": "src/engine/cercoDeAlcance.ts",
+   "bytes": 5851,
+   "sha256": "52b18c700c4ff2d38841c0d180bc6a6a1289d8e8a6ae898ddc53f71d615e71ab"
+  },
+  {
+   "ruta": "src/engine/cerebroModelo.ts",
+   "bytes": 5372,
+   "sha256": "97f1c250e839c4d9f78bb79563ec7934768c3d71bda636441ada8be6356beb27"
+  },
+  {
+   "ruta": "src/engine/cerebroOrgano.ts",
+   "bytes": 49024,
+   "sha256": "fb38bde5b8dffbacc79eb06c166d2f65026ba1b8eb81f6bc7776d37d88f5a5d2"
+  },
+  {
+   "ruta": "src/engine/cerebroReflejo.ts",
+   "bytes": 43330,
+   "sha256": "d065b1d073ca829be1748b66e5becfdbd82afec1a1536cc64c926782d3fa8d3f"
+  },
+  {
+   "ruta": "src/engine/cerebroSemilla.ts",
+   "bytes": 8967,
+   "sha256": "e2d0125f4b666fedf4ef484f2a19480e6b00834ecb8553a01a1e826671d878aa"
+  },
+  {
+   "ruta": "src/engine/cerradura.ts",
+   "bytes": 18827,
+   "sha256": "d889039c76f4ffc62a348b8c819f9174e6467b03a1d00ce058702f26520a643f"
+  },
+  {
+   "ruta": "src/engine/certeza.ts",
+   "bytes": 2778,
+   "sha256": "9b521c4d86b08d50d80596fd76fcdaf7548081e0960b39a5fb66e52c8ae5c96c"
+  },
+  {
+   "ruta": "src/engine/certezaModelo.ts",
+   "bytes": 7098,
+   "sha256": "9f2c86e094b576ac41893239aef55d5f0b3b58cbd1f444739bdcb4a766ad3fca"
+  },
+  {
+   "ruta": "src/engine/certezaPWA.ts",
+   "bytes": 4434,
+   "sha256": "b228cfb1de10abbe346c37540b336e8d02dece2787f79548e136bba610df1c55"
+  },
+  {
+   "ruta": "src/engine/chatAccesoR24.ts",
+   "bytes": 1964,
+   "sha256": "011e4cabb6472c66f7ebad23a300eeb8ba3580cf3f1a9fff891f892b50d37dc9"
+  },
+  {
+   "ruta": "src/engine/chatOrders.ts",
+   "bytes": 31864,
+   "sha256": "4007494aa37ea0dcb41f45fa2b6e7bc88fd38d31c82d907f0c7419790f28cf7d"
+  },
+  {
+   "ruta": "src/engine/cicloDecision.ts",
+   "bytes": 18544,
+   "sha256": "75d8ac219f462eae0457e106725e142ce87209b17b51f521b88f148ca05f176b"
+  },
+  {
+   "ruta": "src/engine/cicloHerramientasOpenAICompat.ts",
+   "bytes": 61177,
+   "sha256": "f96e7acfff8956d787208efb5d7cd865aacd8fee9d147086d6a1ef82a0dd87ba"
+  },
+  {
+   "ruta": "src/engine/citaFuente.ts",
+   "bytes": 5392,
+   "sha256": "acd4d133e73f76ec43505125902b3d8683904c64a0e29888948f849df2be1557"
+  },
+  {
+   "ruta": "src/engine/clienteMcp.ts",
+   "bytes": 16406,
+   "sha256": "ac773ffba64d3386b3f0462935e2ca37d4dff0139ef12d9d3a5849929d27aa54"
+  },
+  {
+   "ruta": "src/engine/cloudVerifier.ts",
+   "bytes": 16648,
+   "sha256": "2a35eb37f558324a36c018bd303400fa9b96e153e5a2889973edbf100bb6a285"
+  },
+  {
+   "ruta": "src/engine/colaConTope.ts",
+   "bytes": 1726,
+   "sha256": "e276d55b727088cf3ca99de296a5d4e0b193454d25401a8ad2a8233eb6c99e68"
+  },
+  {
+   "ruta": "src/engine/colaFondo.ts",
+   "bytes": 2295,
+   "sha256": "6dcf570d8d86920d97692e27825eb505862cc472de4ef351958a8eb3975d1c97"
+  },
+  {
+   "ruta": "src/engine/colaSinCarreras.ts",
+   "bytes": 286,
+   "sha256": "0bdfc787c537709846a171883ca9d45f23d1e9e495c62a99dbb888109f1a4210"
+  },
+  {
+   "ruta": "src/engine/colaVoces.ts",
+   "bytes": 4894,
+   "sha256": "26ea0f23f66a8b24295439b787ad3ef594e19c3f70819b48a61fabaa96093382"
+  },
+  {
+   "ruta": "src/engine/comandoEntrante.ts",
+   "bytes": 12622,
+   "sha256": "ee1982c64e7ae1119bbd57d356361ad1e95c2ddd83537e6143c0b517865f44af"
+  },
+  {
+   "ruta": "src/engine/compactor.ts",
+   "bytes": 9481,
+   "sha256": "35f8af37bf783522ff78e77b5ace45b9d85212bd12ddab95f7b87658f64327e2"
+  },
+  {
+   "ruta": "src/engine/completitud.ts",
+   "bytes": 9076,
+   "sha256": "f4b7d3b5a53dfa4a80ede012ab83c12c7ec3c5aa50b190bd617b6a6e719d5faf"
+  },
+  {
+   "ruta": "src/engine/compositorChat.ts",
+   "bytes": 5387,
+   "sha256": "5bb8a356017bf090efc1356761478892ecbd291b5d0efa35b3be113414f332fe"
+  },
+  {
+   "ruta": "src/engine/compositorEsqueletosR46.ts",
+   "bytes": 6933,
+   "sha256": "4623bd4aacdce2b766b023b8d82529d6878b4993b07098017d08c97e26d82fff"
+  },
+  {
+   "ruta": "src/engine/conciencia.ts",
+   "bytes": 36106,
+   "sha256": "de51a47fa1469986ffeae8dee8bf3cc5c1a093e86e0f6e48813c8bbdd3ae1f00"
+  },
+  {
+   "ruta": "src/engine/concienciaArtista.ts",
+   "bytes": 35439,
+   "sha256": "d110fa613a01015ac8af3dbc9d2fe3bb565da6ced0c9ae9bfda90fa0d02e0d67"
+  },
+  {
+   "ruta": "src/engine/concienciaSandbox.ts",
+   "bytes": 12513,
+   "sha256": "f10d0d47ca7faa9f90c1e7608860f4c09e4b068fdf00a996b3841257899e5333"
+  },
+  {
+   "ruta": "src/engine/configAgente.ts",
+   "bytes": 3883,
+   "sha256": "992c76378ffd624c1ec3508dfdb4a4774c51c5a6ecbe22eafb3a26b0bfb16133"
+  },
+  {
+   "ruta": "src/engine/configEstructurada.ts",
+   "bytes": 6659,
+   "sha256": "5b6e63518a26eb0b42866748186859127fc1478fe17a7c591de04d36b75ebd05"
+  },
+  {
+   "ruta": "src/engine/consejoVista.ts",
+   "bytes": 2673,
+   "sha256": "7d682b57ff9e42d05d00a88e6bbe8044ea040c04b6c672b0d9133404223bf523"
+  },
+  {
+   "ruta": "src/engine/contenedor.ts",
+   "bytes": 44585,
+   "sha256": "ff38cd1dc848450fc79dd5307ad3fa5f14f08d9193f0a00cb4e8aa360c09416c"
+  },
+  {
+   "ruta": "src/engine/contextTelemetry.ts",
+   "bytes": 5622,
+   "sha256": "c2eae5bba785e66144786097eb294efd6d69fd2fb9b722858e463b7214a10123"
+  },
+  {
+   "ruta": "src/engine/contextoBucle.ts",
+   "bytes": 10040,
+   "sha256": "3df23050a08d28562e7dd4caa669b2036c936129ca29c180c4ff0980528955b2"
+  },
+  {
+   "ruta": "src/engine/contextoBucleSesion.ts",
+   "bytes": 436,
+   "sha256": "cff77fd017b5c1c048bcdde2999fc4a25f742ad2fc1a155a116b48a50f22bbe0"
+  },
+  {
+   "ruta": "src/engine/contextoDeclarado.ts",
+   "bytes": 2417,
+   "sha256": "dc6e931f3e325071fc0a15e9b8639108c1be4fe2570c4eeec01acb296def3595"
+  },
+  {
+   "ruta": "src/engine/contextoMedido.ts",
+   "bytes": 18091,
+   "sha256": "650a63753464f4202f51a4905f2c44fc89b962be5d501ff6f35ba7d0136c7ecc"
+  },
+  {
+   "ruta": "src/engine/continuidadTurno.ts",
+   "bytes": 5626,
+   "sha256": "6b719854fdb80bfb166c6f7bf7e57e9915358d63b67f67c6837dcbbe805bc176"
+  },
+  {
+   "ruta": "src/engine/contratoSuperficie.ts",
+   "bytes": 4200,
+   "sha256": "b881504b14bcf257572b04e586084c07f7669a10318c6d08ba267b239064986f"
+  },
+  {
+   "ruta": "src/engine/controlRazonamiento.ts",
+   "bytes": 11767,
+   "sha256": "90dcf3bde2832ffb3fa957bde5471167da770d381522b9947e42572cc2ecacbe"
+  },
+  {
+   "ruta": "src/engine/conversacionLigeraR57.ts",
+   "bytes": 7392,
+   "sha256": "6b2bfda6e6b8e4a358ce162a6a2c7258a7853ea50b6db89b69dc95e0edda4435"
+  },
+  {
+   "ruta": "src/engine/conversacionPrimero.ts",
+   "bytes": 22014,
+   "sha256": "45979ac280bf0cbdabd66195440a579771e37e61f4f62c2bb5c8173d50dbef5d"
+  },
+  {
+   "ruta": "src/engine/coreo.ts",
+   "bytes": 9286,
+   "sha256": "ecf9ca3c57feb8386bb18c915f9277a7de529b4b274506b04dec0c040f36cd77"
+  },
+  {
+   "ruta": "src/engine/cuotaProveedor.ts",
+   "bytes": 9955,
+   "sha256": "e3704380daf9911f057283bbc2395bbaf9c75f599083dd931dff01738db04f41"
+  },
+  {
+   "ruta": "src/engine/degeneracionLineal.ts",
+   "bytes": 5908,
+   "sha256": "e4a69485c6b91fc6b130a52d8aa764533d4daa1c268219c9edde87650b4d32d6"
+  },
+  {
+   "ruta": "src/engine/dependenciasProyecto.ts",
+   "bytes": 15946,
+   "sha256": "3658c637332bb209535a284120cab6c4068bc09a852cf75346ee4376bfe73d25"
+  },
+  {
+   "ruta": "src/engine/destinoEntregaR6.ts",
+   "bytes": 715,
+   "sha256": "75fd2debc07694714af321a4418c13c58b5613bf434a2c65c74839aaed2aa816"
+  },
+  {
+   "ruta": "src/engine/diagnosticosEditor.ts",
+   "bytes": 8071,
+   "sha256": "f103f989f9a7a40c1ab6c629c9669581986006a85e534bf79986111681866390"
+  },
+  {
+   "ruta": "src/engine/direccionOllama.ts",
+   "bytes": 5237,
+   "sha256": "40515f9f4c6250010451fa13fe1025b6424a10fe251d24bb18299662e0556443"
+  },
+  {
+   "ruta": "src/engine/disciplinaChat.ts",
+   "bytes": 5267,
+   "sha256": "7433ae2a9f0cf865240d328d2a52988a16df622e54272b5e4c7af7fa790a9c57"
+  },
+  {
+   "ruta": "src/engine/disparadorChat.ts",
+   "bytes": 10614,
+   "sha256": "b2191f8066ea3468ac8e008a8bd7d980c3858efb7070ef5cbc64794b5104ca75"
+  },
+  {
+   "ruta": "src/engine/docxMinimo.ts",
+   "bytes": 11265,
+   "sha256": "cfe8b73234ab05ffefccbec3a6282865a5a388d4bea5b036f16b29d7b09e7cf1"
+  },
+  {
+   "ruta": "src/engine/ecoLog.ts",
+   "bytes": 4638,
+   "sha256": "ba4472595521d419bdd87fd659e8da7ee10cf82381b182397b0a231039bb1df2"
+  },
+  {
+   "ruta": "src/engine/ecoRespuestas.ts",
+   "bytes": 5542,
+   "sha256": "50a9d4363431b87f278d949f277d7bb3c4f65977c10c7216bcc96123d1af7014"
+  },
+  {
+   "ruta": "src/engine/ejecucionEspeculativa.ts",
+   "bytes": 18528,
+   "sha256": "38b9feb4a989bd115e71d7ab5a5d6d71c99671503877f49bdb75558af6542d48"
+  },
+  {
+   "ruta": "src/engine/ejecucionFantasma.ts",
+   "bytes": 8987,
+   "sha256": "a3a37bd585aeac30e4060504ae3cb8d60e0978870afa45b614e3c24beda53b58"
+  },
+  {
+   "ruta": "src/engine/ejecucionReal.ts",
+   "bytes": 18668,
+   "sha256": "0912b5d570c8d072974b853e3734b57b6b8cb0ee8ea0ffc114259c581f005292"
+  },
+  {
+   "ruta": "src/engine/ejecutoresConsejo.ts",
+   "bytes": 8963,
+   "sha256": "f541967222c923d7079353580eea3df54b5caab450f32271b15c745971b3ecf0"
+  },
+  {
+   "ruta": "src/engine/embedderLocal.ts",
+   "bytes": 5242,
+   "sha256": "4936cde0fd5152115c0237c2f06dcce3b1d2f61a699444e2de2a75e9fdee96e8"
+  },
+  {
+   "ruta": "src/engine/embedderResidencia.ts",
+   "bytes": 15452,
+   "sha256": "fcc6ccf738500c3fda82b919f06191882d5897da7885101ec46111cfc139d2d3"
+  },
+  {
+   "ruta": "src/engine/enjambreEclectico.ts",
+   "bytes": 60134,
+   "sha256": "6bcdf77487c976a8bfc18f3560d3929a00ce197a6e5da5fb57ad9aa4e4ade057"
+  },
+  {
+   "ruta": "src/engine/enrutadorModelo.ts",
+   "bytes": 5017,
+   "sha256": "066b3c604be79a4cc6a9e17d17cd03e1494bb3dc689ea631a8e6d18e89e58ddf"
+  },
+  {
+   "ruta": "src/engine/entornoReavivado.ts",
+   "bytes": 3179,
+   "sha256": "2a3ad2d7ea7237ff08125391d2aed39b8ea81a4be9edb66f07627a4a658b153e"
+  },
+  {
+   "ruta": "src/engine/entradaReal.ts",
+   "bytes": 7167,
+   "sha256": "9c03e370ba77f53d503d5e5b330ed352b2b17915547de98b9e9abb5d8d20295e"
+  },
+  {
+   "ruta": "src/engine/entregaRitual.ts",
+   "bytes": 4262,
+   "sha256": "c3145fd45640c5b35c6aea0ad2a6ce22fe01c75dc2f1a2bcc574e641ecb87bcb"
+  },
+  {
+   "ruta": "src/engine/entregable.ts",
+   "bytes": 21538,
+   "sha256": "695aa1837156d7963990e483e7393ce34901e687dbeb3308ac7224fc6bcd46c6"
+  },
+  {
+   "ruta": "src/engine/escaleraContexto.ts",
+   "bytes": 6427,
+   "sha256": "85a7efe54e4017a48f9b93f8350694fef46cbc60e76c94b61e54b60f6da2b44b"
+  },
+  {
+   "ruta": "src/engine/espejoSync.ts",
+   "bytes": 9769,
+   "sha256": "826dbae87b48a6d36ce994b6ca8106857c03f5048cf15d67d1218e7f30002437"
+  },
+  {
+   "ruta": "src/engine/espejoVivo.ts",
+   "bytes": 21725,
+   "sha256": "a6fe3737724445512b278788544953017c7ab0fc63a9e0dbe10f47747eb50663"
+  },
+  {
+   "ruta": "src/engine/esqueletosTipos.ts",
+   "bytes": 798,
+   "sha256": "5e21ad5f592291869ad959bb828012b50c840623d49bfae7d38df36c352e4988"
+  },
+  {
+   "ruta": "src/engine/esquemasHerramientasR48.ts",
+   "bytes": 4016,
+   "sha256": "473dff733fb04de2824eec6faa55b837151567c8018408367b748a11ca02d215"
+  },
+  {
+   "ruta": "src/engine/estadoRescate.ts",
+   "bytes": 7075,
+   "sha256": "6c79918c970469553656911de8da46b1dca4315bdbeca8038258878fcef6e29a"
+  },
+  {
+   "ruta": "src/engine/estadoSandbox.ts",
+   "bytes": 10370,
+   "sha256": "6beaf99f6eeb3072cc6850ff5754121985b293f6ab1597062b4238b86f698ea9"
+  },
+  {
+   "ruta": "src/engine/estadoUnificada.ts",
+   "bytes": 6870,
+   "sha256": "28c0af5ca7897721940bf2eb90de2553872b57653b04c8061e4fffffbc9aa4ab"
+  },
+  {
+   "ruta": "src/engine/evidenciaReavivado.ts",
+   "bytes": 5867,
+   "sha256": "19873b537eb292862b0232ff49d1b923d4269923cd528bc8c10e983c71dc734a"
+  },
+  {
+   "ruta": "src/engine/evidenciaTurno.ts",
+   "bytes": 11749,
+   "sha256": "c52c873eddecd4aacd828eb7ac703970a669c2817bdacca99255e706a704455a"
+  },
+  {
+   "ruta": "src/engine/explicacionArtefacto.ts",
+   "bytes": 7282,
+   "sha256": "84503b8a6d5153d93ec2a03367152783b2885dd279bda3c0164bafc3b05898a6"
+  },
+  {
+   "ruta": "src/engine/explicarDecision.ts",
+   "bytes": 13557,
+   "sha256": "26b0da686ed3e7be7d993598c7d4ab063e8bba4189563a2f638bec4d65eb1b2f"
+  },
+  {
+   "ruta": "src/engine/extensiones/index.ts",
+   "bytes": 1809,
+   "sha256": "24564d8215a1e5412555ed72f17093379a138dd0443dbb4099f4ce8b4d205003"
+  },
+  {
+   "ruta": "src/engine/extensiones/ingenieroSenior.ts",
+   "bytes": 6415,
+   "sha256": "ac8bdaec1e8eec4746cc45148602b541bca96a3fd7a37f3d25a44a4a5dddab45"
+  },
+  {
+   "ruta": "src/engine/extensionesMotor.ts",
+   "bytes": 7069,
+   "sha256": "557b3378a15b62a192e74c904c6ac3ecf46c66feccb85af1df1ec7eb5b78cab1"
+  },
+  {
+   "ruta": "src/engine/extensions.ts",
+   "bytes": 11005,
+   "sha256": "bb3e73a3928d5f191f71ef58fbaf45bf2e37c6b638c2ae6c92f132d45f0e4506"
+  },
+  {
+   "ruta": "src/engine/fallbackAutonomo.ts",
+   "bytes": 7549,
+   "sha256": "d2bda4f2ad5c3c5b6a172baa1a32c8b79d375b85660c6b8728d8f1ea030b48ef"
+  },
+  {
+   "ruta": "src/engine/fichaUnica.ts",
+   "bytes": 5436,
+   "sha256": "2b44d2ee76acff0f108c4d2d06f8d2d2728c6b990418fd287d7c2ea688058f1f"
+  },
+  {
+   "ruta": "src/engine/fichasModelosR49.ts",
+   "bytes": 5410,
+   "sha256": "38b187c028478a4e467c7641281aabfcb2fe78e90a00fb9cf6b9bc3a4ae6b2de"
+  },
+  {
+   "ruta": "src/engine/focoPreview.ts",
+   "bytes": 5786,
+   "sha256": "8cfb4e756bd6188625790e86715c0cffdbf352b231475aafe4729edc6a193779"
+  },
+  {
+   "ruta": "src/engine/fondo.ts",
+   "bytes": 11435,
+   "sha256": "1ca046d8cc10fb8f81497b042c8dd17e295aa036fada4dcbc154f1f42145cb19"
+  },
+  {
+   "ruta": "src/engine/formatConverter.ts",
+   "bytes": 29834,
+   "sha256": "d31dda20ffe83be62b6df43fcfa02795eeacd85aa3490f929893258b140b35e8"
+  },
+  {
+   "ruta": "src/engine/fotogramas.ts",
+   "bytes": 10678,
+   "sha256": "349f0c7ad76eed65b3f5d460eefeb00d1823856a6990bf05cea0f63e277c8439"
+  },
+  {
+   "ruta": "src/engine/fusibleGemini.ts",
+   "bytes": 14024,
+   "sha256": "ddf958ae5ea303f2475112fa45d7888d2fc187abff6eaa0143bee046ffe48901"
+  },
+  {
+   "ruta": "src/engine/fusibleProveedores.ts",
+   "bytes": 5257,
+   "sha256": "4fc742c9fa737078bbb22e6c871f485bee798491f9c9ce65dc2c99aa76037d34"
+  },
+  {
+   "ruta": "src/engine/gateCierre.ts",
+   "bytes": 7206,
+   "sha256": "74aef37e541484d21918693bbd84436cc1417f7f626a580d215781031731ee28"
+  },
+  {
+   "ruta": "src/engine/generadorDocumentos.ts",
+   "bytes": 40882,
+   "sha256": "70ca5ca5355956b351d22c4dbce6c295ab2f664aea34de87a6cc84c1d57b6a3f"
+  },
+  {
+   "ruta": "src/engine/generadorEscena3D.ts",
+   "bytes": 15195,
+   "sha256": "3ee2ee05d2705b8032366b63a4d1fa06b7fded0dc314220a253106b3e0efbab1"
+  },
+  {
+   "ruta": "src/engine/gobernante.ts",
+   "bytes": 4700,
+   "sha256": "dd9ccc436351c96cae547e17f3687b8d1c813b958cceb5ad08d5e1d3ad0ab344"
+  },
+  {
+   "ruta": "src/engine/goteo.ts",
+   "bytes": 5713,
+   "sha256": "b8f80c0c4946f977c95bcc0e15322d723a704a4b2185885a59810d7f4c1e1ac0"
+  },
+  {
+   "ruta": "src/engine/grafoProyecto.ts",
+   "bytes": 9833,
+   "sha256": "6927fda3ea99cff5a622c313f5a0b85937d71f0df0936a8df4822865018fe798"
+  },
+  {
+   "ruta": "src/engine/grafoRico.ts",
+   "bytes": 10125,
+   "sha256": "391f9810ac5556dd27af87c664152895d118c74de00ec5fd414d4f678a16a164"
+  },
+  {
+   "ruta": "src/engine/guardaEgreso.ts",
+   "bytes": 15296,
+   "sha256": "ab5c74f58ed4d2aff28a87932f389fecdd657c189966b86781a7c4f53b030240"
+  },
+  {
+   "ruta": "src/engine/guardiaTrabajoR11.ts",
+   "bytes": 1788,
+   "sha256": "e802e91d2a7bdb5fdd43bf1134fa2fed8ccdb66ab0396c349a687d1d60a5e4d2"
+  },
+  {
+   "ruta": "src/engine/guardianRegresion.ts",
+   "bytes": 8513,
+   "sha256": "22e7456d5e9590433641e00228da3e4e7637d0ce10ebdaf5cb35069a53464f49"
+  },
+  {
+   "ruta": "src/engine/haceTexto.ts",
+   "bytes": 1434,
+   "sha256": "f86228fd214bcd06cf581b9f10c22c5d39b04bfc39e92c25658d5fc19efb744c"
+  },
+  {
+   "ruta": "src/engine/hardwareGovernor.ts",
+   "bytes": 10905,
+   "sha256": "4a7dbe967aabf7c5cd7e77692871597c1d060046e3e279a1697cb7be8185f42d"
+  },
+  {
+   "ruta": "src/engine/hashArgs.ts",
+   "bytes": 2148,
+   "sha256": "c04c43ff3a48ad68a5c8bf8e458dd6a324db912bfd4bfda5cc70216da8a559b7"
+  },
+  {
+   "ruta": "src/engine/hemisferios.ts",
+   "bytes": 7811,
+   "sha256": "0059b94d9782bf23c002815d0fc21f246c4122d5d489350eb9eec182244ea8bf"
+  },
+  {
+   "ruta": "src/engine/herramientaDocx.ts",
+   "bytes": 5602,
+   "sha256": "f1a2da53e897d711b0d6c600bcb38013f4fd4f7599e28bebf8c0abc4c4506416"
+  },
+  {
+   "ruta": "src/engine/herramientaPdf.ts",
+   "bytes": 5876,
+   "sha256": "e72393fe9c6869f1e1d5dce23b6bb52da73aba383bbd43b77b37e8ec052f82e9"
+  },
+  {
+   "ruta": "src/engine/herramientaPuente.ts",
+   "bytes": 10721,
+   "sha256": "07fcd22767711942a4e3ef1be4be08c7da6eda8927f347711c48749cbb9b4c26"
+  },
+  {
+   "ruta": "src/engine/herramientaZip.ts",
+   "bytes": 9055,
+   "sha256": "ad7e1593a9239d8755dbc87afa1866369977a1f90c7ae002c63c93daf7192907"
+  },
+  {
+   "ruta": "src/engine/herramientasNube.ts",
+   "bytes": 9340,
+   "sha256": "38eb7d2e02cfa76a6f08d620c9016c62199b3a020031b838f904cce5e6807c34"
+  },
+  {
+   "ruta": "src/engine/hilana.ts",
+   "bytes": 3414,
+   "sha256": "f45a7a7614a0568ec7bd5c9d79ebc9f76fe19f93c3e123d9db1d47f17a2a2e57"
+  },
+  {
+   "ruta": "src/engine/hojaDeRuta.ts",
+   "bytes": 12314,
+   "sha256": "8a680da91bb90895814c3d59369c017a0b73aeab176215f5b2a974900de1e177"
+  },
+  {
+   "ruta": "src/engine/hormaChat.ts",
+   "bytes": 8402,
+   "sha256": "66a6e7768387c3819966e4be57e0a9ddcf7410eff8793954f93a528263f7aa91"
+  },
+  {
+   "ruta": "src/engine/huellaObra.ts",
+   "bytes": 7976,
+   "sha256": "c1e308cf6ac2eddab92fbda4a5919dd9dadce8eaca3a28e122cf3d298d5d5f4a"
+  },
+  {
+   "ruta": "src/engine/huesosMotorR46.ts",
+   "bytes": 8695,
+   "sha256": "7f65d1dbf35b16b118e3679c36f31a5773fc8fd7d2420f15f94831fa90d1081f"
+  },
+  {
+   "ruta": "src/engine/imageGen.ts",
+   "bytes": 26142,
+   "sha256": "4011d8bb9d53b9749178e6358b3558e63deb6b4fd5230b1cbf92a0d9d87567b1"
+  },
+  {
+   "ruta": "src/engine/importChecker.ts",
+   "bytes": 16258,
+   "sha256": "a7a16181a1023f311ccac2aa685e5390216daeeecf748d3e89897062dba458df"
+  },
+  {
+   "ruta": "src/engine/indicadorServicios.ts",
+   "bytes": 10301,
+   "sha256": "0ceaa37b446f7f71dcdd7e57bf506ddb12a332fcdf0b4a49fdf0a2dea8aa92b5"
+  },
+  {
+   "ruta": "src/engine/inferenceBuffer.ts",
+   "bytes": 28195,
+   "sha256": "b7ce8795c0907e3a9a135b4876e4a25291e8397182f59133300959f5027d408f"
+  },
+  {
+   "ruta": "src/engine/interruptorQuirofano.ts",
+   "bytes": 12666,
+   "sha256": "e5ddd154c8c4da1c2537443b213aa0e090facc2b7c5cbd133a13620beca9d918"
+  },
+  {
+   "ruta": "src/engine/interruptoresServicios.ts",
+   "bytes": 10067,
+   "sha256": "bea4c02988d9d96590e4eafa79f1aa65e346c402f89e13d0c8ac49661fb69c82"
+  },
+  {
+   "ruta": "src/engine/jsonParcial.ts",
+   "bytes": 5955,
+   "sha256": "a110517c2ea48a86fe866619c1856ef3729651ca5dc6c7d0d61f7c08ab2dc6ce"
+  },
+  {
+   "ruta": "src/engine/juegosMotorR46.ts",
+   "bytes": 12953,
+   "sha256": "da15bda422aef7caead7eaa3df733266d8d2910e60d15c4ada56ccb8badff87d"
+  },
+  {
+   "ruta": "src/engine/kbArquitectura.ts",
+   "bytes": 14265,
+   "sha256": "f5021178fb1d1a8ac3afb7e724b47297b5f92c05c1414166592ca9742fe8a1f3"
+  },
+  {
+   "ruta": "src/engine/kbAutomejora.ts",
+   "bytes": 9548,
+   "sha256": "e161e914ae57718244a170631bb1058e01bde61a4bdbb4a4b285725de1f89666"
+  },
+  {
+   "ruta": "src/engine/kbCodigo.ts",
+   "bytes": 32886,
+   "sha256": "f59387466b7260086c5e806b199348b378a227171f529ad4d345f78be38fe186"
+  },
+  {
+   "ruta": "src/engine/kbMesaDeTrabajo.ts",
+   "bytes": 13517,
+   "sha256": "ace0806ccb2b2be356dc6002e597060184e6b4cd52000004a1e1864f79e88318"
+  },
+  {
+   "ruta": "src/engine/kbMotor.ts",
+   "bytes": 26215,
+   "sha256": "00311d7d1ba1a3e7ab1ac72d7740ea81dd86a4a61191a775b0ff050a7092a24e"
+  },
+  {
+   "ruta": "src/engine/kbPoderX50.ts",
+   "bytes": 36046,
+   "sha256": "9b4e68dd261b633a60fe0b5a2ffdd92d482a1f71ca3ddebd8919bcf6862e1618"
+  },
+  {
+   "ruta": "src/engine/knowledgeBase.ts",
+   "bytes": 32028,
+   "sha256": "b95bb9883fbc3f4411e22c8e55e5173f0da08f185742aaca9cacd0934d44a61d"
+  },
+  {
+   "ruta": "src/engine/lanzarEnCola.ts",
+   "bytes": 7006,
+   "sha256": "4107f50e5b1d841f8aeb509e72676b05d0f8f5042c3a7a8848818ded25edb25b"
+  },
+  {
+   "ruta": "src/engine/latido.ts",
+   "bytes": 8512,
+   "sha256": "6439172c6a115f2c171227fcab5040a3a726892f54c45c8d28adbc3a2efbd7c9"
+  },
+  {
+   "ruta": "src/engine/limpiezaTarea.ts",
+   "bytes": 9731,
+   "sha256": "c3df916acddc299ea59502bda0d7bb2488a111ad300e9eb0afdcee2157023b9a"
+  },
+  {
+   "ruta": "src/engine/localRAG.ts",
+   "bytes": 17954,
+   "sha256": "8711b402160d1988623dcca8b7a908e8a07104ce73135db329c4eab37946e6f1"
+  },
+  {
+   "ruta": "src/engine/manifiestoEspejo.ts",
+   "bytes": 12469,
+   "sha256": "a3c56a9400b250cadcb7a98e40e58d9e526b6615b128045a1b411179317f312f"
+  },
+  {
+   "ruta": "src/engine/manualPerfeccion.ts",
+   "bytes": 14257,
+   "sha256": "5e25668ea20596d77db3c2436c316ffbd559bb5a33c87fa1b8c805dddcbdda97"
+  },
+  {
+   "ruta": "src/engine/manualPerfeccionDisco.ts",
+   "bytes": 2324,
+   "sha256": "112c9af468f467802f626e1aace2c068d81998ff196a2a3d125c5acc5ca7a96d"
+  },
+  {
+   "ruta": "src/engine/manualTexturas.ts",
+   "bytes": 12246,
+   "sha256": "2afbffb7808f44d7984bb003c146a1143107f0a2acfd49dd9a9c780fb4fac1c6"
+  },
+  {
+   "ruta": "src/engine/manuals.ts",
+   "bytes": 58279,
+   "sha256": "105525e90da19bdd716cf8aae09d583a45d119fdd31a02074d4a382b6c94558d"
+  },
+  {
+   "ruta": "src/engine/mapaPuertos.ts",
+   "bytes": 11035,
+   "sha256": "3dda3c63453f06b229baebe1fe3492ef712d02759cdfaa5b84109dca5c5d03cb"
+  },
+  {
+   "ruta": "src/engine/materiaEditor.ts",
+   "bytes": 2188,
+   "sha256": "2afe4778d275f723082bb9be31e5aa3c96a458f23e37e5697e7e9e5e8bd9a763"
+  },
+  {
+   "ruta": "src/engine/matrizVerificacion.ts",
+   "bytes": 8881,
+   "sha256": "394b4262094582cc421540ed971d63e72df85bfb362e820640cabaac9035e396"
+  },
+  {
+   "ruta": "src/engine/memoriaArquitectura.ts",
+   "bytes": 4110,
+   "sha256": "ae143a6aac7993250efbbfb60a2492199e59099850009f28a1d7c45a38e99dee"
+  },
+  {
+   "ruta": "src/engine/memoriaNegativa.ts",
+   "bytes": 3838,
+   "sha256": "8512fd6ffec7c4ca87ed3f0bea007c8e0c7020db68db9541cfe7b9890e93a030"
+  },
+  {
+   "ruta": "src/engine/memoriaResiliente.ts",
+   "bytes": 12494,
+   "sha256": "e84b4cf98543b42a81129fa988e2d4947fec67675a348b14b8090ae073463cc8"
+  },
+  {
+   "ruta": "src/engine/mesaConversacion.ts",
+   "bytes": 2759,
+   "sha256": "1910ebdaa23cff84cb3dc33d77b2e5f5b26b869ff63a19b5bba6ceef3c1ddd3f"
+  },
+  {
+   "ruta": "src/engine/metricasInferencia.ts",
+   "bytes": 6061,
+   "sha256": "df9d1bd1f8839943f973f22a9b058948757b502ab9d5f44755ff07830bc37bae"
+  },
+  {
+   "ruta": "src/engine/mobileExport.ts",
+   "bytes": 14640,
+   "sha256": "0ba352e63bd8d7d3d6214f35699c9aea3b2b21b3a831593723b9de9abbf6f1e9"
+  },
+  {
+   "ruta": "src/engine/modelTiers.ts",
+   "bytes": 61378,
+   "sha256": "6e145ce448fa115b06e2cf96ef107a2220372a6cf9960dd58c51209ca6350b92"
+  },
+  {
+   "ruta": "src/engine/modeloPCerebroNativo.ts",
+   "bytes": 294,
+   "sha256": "c654de4f11dcc71f1aec7d57878da0ace33b82ec4b0b01330bd71cfdcac23f2a"
+  },
+  {
+   "ruta": "src/engine/modeloResidente.ts",
+   "bytes": 1497,
+   "sha256": "6761e8fdf49f4bc99593fe069a94016a5637ea504166a30b7bad76c905c83e96"
+  },
+  {
+   "ruta": "src/engine/modoArranque.ts",
+   "bytes": 4702,
+   "sha256": "4bab95ef5e4d1b8ced7fe048b5b73b5621b0bc7d75ced0359462b689d6bb4d15"
+  },
+  {
+   "ruta": "src/engine/motorContexto.ts",
+   "bytes": 52658,
+   "sha256": "6387227ea95bcf9eb90a5ee0a6317e1a9c836f345aa9b35f8e9cfb01386d1381"
+  },
+  {
+   "ruta": "src/engine/motorEvidencia.ts",
+   "bytes": 13162,
+   "sha256": "54ba067025c636e25a15e6fc2e9204aae668358fc0dae420f7f9ce84313db221"
+  },
+  {
+   "ruta": "src/engine/motorMallasR14.ts",
+   "bytes": 14664,
+   "sha256": "6b167d46bd766e98b7a7dca61a558ea428e31577968f3915bbe8bc6d9fb3c1ba"
+  },
+  {
+   "ruta": "src/engine/motorRecuperacion.ts",
+   "bytes": 10933,
+   "sha256": "a6182aa53ce5c850084d2da1a26e25a824efe66a1e2e32add98cb76f5f5f9932"
+  },
+  {
+   "ruta": "src/engine/multiagenteRelevo.ts",
+   "bytes": 16261,
+   "sha256": "11df6c098056a29d8ded5716cbfc72e93f7ef8be0013137995913e4768c527cf"
+  },
+  {
+   "ruta": "src/engine/navegadorReal.ts",
+   "bytes": 5562,
+   "sha256": "f3af711f59b3ece92f5b5ab5e2b5834d4f9a495db9628f8c50c7866e09645d41"
+  },
+  {
+   "ruta": "src/engine/nombreArchivo.ts",
+   "bytes": 1643,
+   "sha256": "4147c10d7fc6a19bcfe9829852ffb4ec67dfd7bf9fea1d9802198772bb82791c"
+  },
+  {
+   "ruta": "src/engine/ollamaPugil.ts",
+   "bytes": 2816,
+   "sha256": "e67322f2199e98c374b756321163dfe604f3494704a2f2acd98cf83cf53bb86f"
+  },
+  {
+   "ruta": "src/engine/opcionesRemotasR5.ts",
+   "bytes": 635,
+   "sha256": "50faa467c5fe3d27b9b6c75e8b1a0e6cbbd101ce77d47fd60a70eef989b07da4"
+  },
+  {
+   "ruta": "src/engine/ordenDeObra.ts",
+   "bytes": 22406,
+   "sha256": "4494bb4ccd4207cff96613641e9b8c98b815214900bd3c4c0c6d013a7a004c69"
+  },
+  {
+   "ruta": "src/engine/ordenDelPrompt.ts",
+   "bytes": 13241,
+   "sha256": "4417cda4cbae81fb361eba8ef23481062b56887c3a9ef302e4ce6845b9cb7e42"
+  },
+  {
+   "ruta": "src/engine/ouroboros.ts",
+   "bytes": 20459,
+   "sha256": "39c0891baef7999e3d84d596c15def311652baa3e289ae62b891090fe517d50c"
+  },
+  {
+   "ruta": "src/engine/packDocumentos.ts",
+   "bytes": 10464,
+   "sha256": "b6b87c81aef4ee2be69ece4b5061be4c4b212c095fe07f009227df88a9bd481d"
+  },
+  {
+   "ruta": "src/engine/packTerminal.ts",
+   "bytes": 5465,
+   "sha256": "f56f69728ddedc5845ddc12c5ad98c221cf0564233a0b6a4e9faad2fb3feb9ac"
+  },
+  {
+   "ruta": "src/engine/packsMcp.ts",
+   "bytes": 15520,
+   "sha256": "538bd8e636b3d574430912291f36af2065e660be74638387736d3c0d5dc580ab"
+  },
+  {
+   "ruta": "src/engine/paleta.ts",
+   "bytes": 36538,
+   "sha256": "7af75c2152f3af250637671bce816d8fe4131c11915148e125ca8db370b0324c"
+  },
+  {
+   "ruta": "src/engine/paletaComandos.ts",
+   "bytes": 4502,
+   "sha256": "ecaf4fc83753eb7ee299c82b4e9af556a33df0c86bf44e16752c842a0d89304a"
+  },
+  {
+   "ruta": "src/engine/pantallaCompleta.ts",
+   "bytes": 11984,
+   "sha256": "741064afbb5a3ec7e5e06c915506c6d2c26aaa7ca81f419eaa3ad9d4797e5dfe"
+  },
+  {
+   "ruta": "src/engine/parcheRango.ts",
+   "bytes": 9785,
+   "sha256": "29bba66070dd7d3e6acae73ed34a23b95842e3cd56f61c1f7a4958dff7827215"
+  },
+  {
+   "ruta": "src/engine/parchesSemilla.ts",
+   "bytes": 16464,
+   "sha256": "bf760aa0b94a939369854950e8e48e33ce7a816824013798de5ee205206d61ac"
+  },
+  {
+   "ruta": "src/engine/patronesFallo.ts",
+   "bytes": 13678,
+   "sha256": "eecb52a7870adae269e645c57214f4d9a5e3d5fc5e49d5ac18d3dbd071106f82"
+  },
+  {
+   "ruta": "src/engine/pdfMinimo.ts",
+   "bytes": 9799,
+   "sha256": "6fe61122782ee341fd908ba26ba657f15c17284670ec2fe66a6b989d5d10501e"
+  },
+  {
+   "ruta": "src/engine/pedidoDirectoR17.ts",
+   "bytes": 5257,
+   "sha256": "5404b094221da9d461a8dfae02c9a281fc087661128a6edecb91a4559504f0ca"
+  },
+  {
+   "ruta": "src/engine/pedidoEditorR14.ts",
+   "bytes": 827,
+   "sha256": "b9062bc30a7bc416ca4ff438c8f9faee1014db7463521f2b47d1134c431ac059"
+  },
+  {
+   "ruta": "src/engine/peluza.ts",
+   "bytes": 5078,
+   "sha256": "27aa0359454186d4dfdb68ceeef0def138527614c4b43435246fb0ff3988ec7d"
+  },
+  {
+   "ruta": "src/engine/pensamientoOllama.d.ts",
+   "bytes": 110,
+   "sha256": "9ddf1e5b81ecd36f01c784921b744d87b745560c5ef3423cf799d3549c953e1c"
+  },
+  {
+   "ruta": "src/engine/pensamientoOllama.js",
+   "bytes": 3155,
+   "sha256": "058f36306ee3a9772cd6ff1f3263151de412c97f9c8a1e6f91932f9dad5d2a07"
+  },
+  {
+   "ruta": "src/engine/perfiles/perfilParches.ts",
+   "bytes": 8407,
+   "sha256": "23481aac8d7558f6e9951c45cd6ce339f582d766f9ef679a87d85f3bae07d7cb"
+  },
+  {
+   "ruta": "src/engine/perfilesContextoCloud.ts",
+   "bytes": 3257,
+   "sha256": "9b0a2d50596c7dba834e45d1f3c6b81faddacee8e4f0db774190ad8b82909d5c"
+  },
+  {
+   "ruta": "src/engine/permisos.ts",
+   "bytes": 9375,
+   "sha256": "1acd98bd3e6513ceea076573e6e69eb3ec7d15c911cf349cf99051f9fbeaa6fa"
+  },
+  {
+   "ruta": "src/engine/persistenciaHibrida.ts",
+   "bytes": 15761,
+   "sha256": "3e3f543354056f7b301844b3372c6c62c3811a7c9d47b27dab990b0ab6df60ab"
+  },
+  {
+   "ruta": "src/engine/pivotProveedores.ts",
+   "bytes": 8130,
+   "sha256": "74d4ddee15ca203210c13c5c0a806a78fa9661ccf3dd2ea1054d9174c48fba0c"
+  },
+  {
+   "ruta": "src/engine/planAdaptativo.ts",
+   "bytes": 9139,
+   "sha256": "34348fe4dacc62e426b290e4f4c5d5f8d8ff85d5144517ec4d28a6b860b8bba4"
+  },
+  {
+   "ruta": "src/engine/planContextoHibrido.ts",
+   "bytes": 2862,
+   "sha256": "294e16a85365c93e484f153ade98670efed67bd28c379c45fa43341221938e0c"
+  },
+  {
+   "ruta": "src/engine/planDesdeProsa.ts",
+   "bytes": 3957,
+   "sha256": "95ee2cc5a4065bfdbe9ec1f66323921b882c6a6b9d808929f42b47576e6c46cc"
+  },
+  {
+   "ruta": "src/engine/planExecutors.ts",
+   "bytes": 30643,
+   "sha256": "911edb86ea80289a2f7d94bacb60070241ff3a456f1af5c7441d2bf7a93bff3c"
+  },
+  {
+   "ruta": "src/engine/planRelevo.ts",
+   "bytes": 1907,
+   "sha256": "de7263304a2718344c931c2cacade20ab9077e57c449b5dc63b160d1b05dad50"
+  },
+  {
+   "ruta": "src/engine/planRunner.ts",
+   "bytes": 24745,
+   "sha256": "f22e2f95ed2d0323619e36302c8c941a0d1698da466a208b92670d9d970b5112"
+  },
+  {
+   "ruta": "src/engine/plantillaDefecto.ts",
+   "bytes": 7993,
+   "sha256": "fc1a218ed48156961c10a2565aa999824a34538ac31a35476c70ec21974dbc85"
+  },
+  {
+   "ruta": "src/engine/plantillasJuego3DR14.ts",
+   "bytes": 27927,
+   "sha256": "82b96a014f45ea284d2da6426ac29b78918f90eb8ebbb2a2fabaa23e25fff663"
+  },
+  {
+   "ruta": "src/engine/plantillasMotorR45.ts",
+   "bytes": 8235,
+   "sha256": "5977647039b7a457f6a0afb1a544c44648fad795f59e6edaa02966483c7f25bf"
+  },
+  {
+   "ruta": "src/engine/plantillasProyecto.ts",
+   "bytes": 14660,
+   "sha256": "f1642fc5484356a51a9df9deb15f400a3e49bf97851ce2caa5ac7c72935fa8e8"
+  },
+  {
+   "ruta": "src/engine/plantillasWebComunesR14.ts",
+   "bytes": 13580,
+   "sha256": "59066829158da75d0291b1a7914044ec4c29988182ea02207bd88ebc28a1420a"
+  },
+  {
+   "ruta": "src/engine/plantillasWebEcommerceR14.ts",
+   "bytes": 17567,
+   "sha256": "72bea6200882692c8763b7b499442d790eed0a0344bbf2362736407fb5ca08b1"
+  },
+  {
+   "ruta": "src/engine/plantillasWebEditorialR14.ts",
+   "bytes": 14991,
+   "sha256": "4e07addbb200038d2033c099e60bb338cfd9f00e929a917b76af1319165944ff"
+  },
+  {
+   "ruta": "src/engine/plantillasWebLandingR14.ts",
+   "bytes": 16786,
+   "sha256": "23f6315e8d8971700163f4945d98c72a157cd6d281d7828f129aceaf78552a06"
+  },
+  {
+   "ruta": "src/engine/plantillasWebPortalR14.ts",
+   "bytes": 14129,
+   "sha256": "54b66cd739e3912afeeffbf106c0281d26681d71de22c0d912aae67e6e20a808"
+  },
+  {
+   "ruta": "src/engine/plantillasWebSaasR14.ts",
+   "bytes": 21507,
+   "sha256": "c90dc8b8eceb2b4aa89aba77f8899972fa361d5be43f9afcd735484569439fe8"
+  },
+  {
+   "ruta": "src/engine/pluginForja.ts",
+   "bytes": 15350,
+   "sha256": "0fbe373c60e6352a0d1d3b3802eeb0a64da251a052c55297d9212e9bc0f7cafc"
+  },
+  {
+   "ruta": "src/engine/preflightLocal.ts",
+   "bytes": 9516,
+   "sha256": "7b380c7d5bbaac325ffdcbeb53525306d6f551c1c4614ba88a7fd0a4682c6e7e"
+  },
+  {
+   "ruta": "src/engine/preguntaConOpciones.ts",
+   "bytes": 4798,
+   "sha256": "f22209eb57b49d72391140aab43847d68fffa981801d2e69a930719bc365215c"
+  },
+  {
+   "ruta": "src/engine/preparacionAgenteR20.ts",
+   "bytes": 735,
+   "sha256": "b20ecc5056f15d3bee5b26326b093741b36415bc33b2a338aef3f0f68dafe653"
+  },
+  {
+   "ruta": "src/engine/presionEquipo.ts",
+   "bytes": 6236,
+   "sha256": "e379f96be4125c5ed82970857c9b1b27d486f503f3e5c07928011ad3b399847b"
+  },
+  {
+   "ruta": "src/engine/presupuestoConn.ts",
+   "bytes": 11364,
+   "sha256": "4ddf446d258262be9bb4876bc91aeb21fc1c0d31c93538be8da2ac5b806efcb6"
+  },
+  {
+   "ruta": "src/engine/presupuestoReparacion.ts",
+   "bytes": 5887,
+   "sha256": "bd5fce775d9b954d768034204fb5dfd1cdfe6b84419943347d5d7ca72fa80e35"
+  },
+  {
+   "ruta": "src/engine/projectPorter.ts",
+   "bytes": 19580,
+   "sha256": "8a3ca503d922056a053a4052489b69de70f4efe710966cd1d961f67bd40d5feb"
+  },
+  {
+   "ruta": "src/engine/protocoloDirecciones.ts",
+   "bytes": 6955,
+   "sha256": "cbc7edf56f7aa109f7aca972fabf87bb64ac7f0f309893652ce8a4caa9a88a19"
+  },
+  {
+   "ruta": "src/engine/proyectoFuncional.ts",
+   "bytes": 6183,
+   "sha256": "64381bda4ff5a8938c60d19d95d9d0312cf191f117c8216297f0b6df2906a131"
+  },
+  {
+   "ruta": "src/engine/puenteAdaptativo.ts",
+   "bytes": 14424,
+   "sha256": "91b119508be710c6dbcd34b765522d698a4a4ac95ea7d6a9ecb04c1bb227dd6e"
+  },
+  {
+   "ruta": "src/engine/puenteIA.ts",
+   "bytes": 13168,
+   "sha256": "4b5bd88a798eadd50b59116a6ffcf5710dcd430d29444a58f86098b8fbd87ba3"
+  },
+  {
+   "ruta": "src/engine/puertosArranque.ts",
+   "bytes": 9687,
+   "sha256": "a70ded75d33537e7e6f87c136dbce59dc57cc5c210fafe9356d3e4ae65ce78ff"
+  },
+  {
+   "ruta": "src/engine/quirofano.ts",
+   "bytes": 61338,
+   "sha256": "689120d8bbcd6e05c19105905bb7178a54b3299563036bd7aae4068cafb7b813"
+  },
+  {
+   "ruta": "src/engine/raizDatos.ts",
+   "bytes": 7120,
+   "sha256": "88368c17c54b1f1eba018dadbdfccd2a8f94bba3f203959af2779e81f8d00a44"
+  },
+  {
+   "ruta": "src/engine/raizDeObra.ts",
+   "bytes": 7299,
+   "sha256": "1a9a63a5a1bf5b802b0de67607d74d7133fd7954eff27276914190263db5a146"
+  },
+  {
+   "ruta": "src/engine/raizEntregable.ts",
+   "bytes": 5289,
+   "sha256": "18e3c0a2cee5fce98dc05a5dfb7a2e2ff5e7ec02abc0ef821e3d3894f00dbbf6"
+  },
+  {
+   "ruta": "src/engine/raizInstalacion.ts",
+   "bytes": 7913,
+   "sha256": "8ec5a69392576e0a1e158e474b0c35fb244d7841d795fbb4ed18606591946a66"
+  },
+  {
+   "ruta": "src/engine/ranuraDirecta.ts",
+   "bytes": 6914,
+   "sha256": "50325d57cec1b9b138c089dd6bac588b1d4cee747f1f7055bb183d966b3ec6b8"
+  },
+  {
+   "ruta": "src/engine/ranuraUnificada.ts",
+   "bytes": 7271,
+   "sha256": "d45bb635523b88af91df1ed6f642b5fe4a261f3faff851e6ac44d7fcb2d477b4"
+  },
+  {
+   "ruta": "src/engine/reavivarServicio.ts",
+   "bytes": 6659,
+   "sha256": "71344b8ac7bc3a40e2e07f11a5c66412eb705b002249cc5db2bb62cd5280ac2e"
+  },
+  {
+   "ruta": "src/engine/recalceHibrido.ts",
+   "bytes": 7183,
+   "sha256": "4d57def9e3e31a158d66c02f63c4de5c619c3320769ca4d504dc3e1fc20f3948"
+  },
+  {
+   "ruta": "src/engine/recetarioUI.ts",
+   "bytes": 14214,
+   "sha256": "3758092d7d7dc62a87870a92ce92ef6058a3c736a73b13235bda5b42e1384c76"
+  },
+  {
+   "ruta": "src/engine/reconocimientoError.ts",
+   "bytes": 22083,
+   "sha256": "f570a8bd350dbaafdf5b8ebe1538b8df2a269872ec0cd3cb1d118529019e24a2"
+  },
+  {
+   "ruta": "src/engine/redaccionSecretos.ts",
+   "bytes": 5237,
+   "sha256": "7b71aae7f869313f5232ae27c6474da5bead9f7dca6c74015fcb62cc6bbfd0bd"
+  },
+  {
+   "ruta": "src/engine/redimensionPantalla.ts",
+   "bytes": 3475,
+   "sha256": "ce74b81b59c301946b796dd283b9217a5c3a8c540d45a775bce3016f349cdf65"
+  },
+  {
+   "ruta": "src/engine/reescrituraEntreTurnos.ts",
+   "bytes": 4553,
+   "sha256": "5a4922033091d77ce4f2da60235027bb80ac74141a96ef0895d9c28cb5f943e5"
+  },
+  {
+   "ruta": "src/engine/reflejo/cargadorEspejos.ts",
+   "bytes": 9679,
+   "sha256": "b59688be13d8195837898ed02958c3546256b95244f6c3123648be949c481f83"
+  },
+  {
+   "ruta": "src/engine/reflejo/consejo.ts",
+   "bytes": 29662,
+   "sha256": "44959a116440a54b9bfd9e4958102177fa8da6829f5cbd30f90f1563443594d9"
+  },
+  {
+   "ruta": "src/engine/reflejo/espejos.ts",
+   "bytes": 53870,
+   "sha256": "09a7faf03565787ea8c5490d21b0567074585df9f46c09e22c184a1fb9f23843"
+  },
+  {
+   "ruta": "src/engine/reflejo/espejosNuevos.ts",
+   "bytes": 21791,
+   "sha256": "aaf6d569d78133d575f8421162dc12807cad7fa127bbe6aae43a6d7d7c4b3244"
+  },
+  {
+   "ruta": "src/engine/reflejo/espejosServidor.ts",
+   "bytes": 19026,
+   "sha256": "d89512802ee5c8e4071c023d1fd6a450b56480eb040a8add9726193c452a89b1"
+  },
+  {
+   "ruta": "src/engine/reflejo/index.ts",
+   "bytes": 2428,
+   "sha256": "c0d7b42c67c2d3133561726000ca9861887c22f0716769f93fa916d9bcc210a7"
+  },
+  {
+   "ruta": "src/engine/reflejo/orquestador.ts",
+   "bytes": 59737,
+   "sha256": "e7f40b9ee2c08afc1642e213770ffd6fd7022061aeb19371dd590e8d020caadb"
+  },
+  {
+   "ruta": "src/engine/reflejo/poderes-espejos.ts",
+   "bytes": 38151,
+   "sha256": "537395bfb59bbb804028b13a1be6c3b3417bbbd74e9469737cd00ed883a09874"
+  },
+  {
+   "ruta": "src/engine/reflejo/pool.ts",
+   "bytes": 4029,
+   "sha256": "0f05fa3d8f71a83bb8fd13db60b85d82c8af17c9ea529a882dbf71363efc9b61"
+  },
+  {
+   "ruta": "src/engine/reflejo/salud.ts",
+   "bytes": 5146,
+   "sha256": "5be7079d46c2c9ee6b35229421f123d71b390492e545b0241a0e7adccf4c2a8f"
+  },
+  {
+   "ruta": "src/engine/reflejo/tablas-lite-v3.json",
+   "bytes": 359094,
+   "sha256": "ef98778584cf6c26a3cb3cac8ffb573e9faa6f30db79631541db33201815f4f8"
+  },
+  {
+   "ruta": "src/engine/reflejo/tablas-lite.json",
+   "bytes": 518358,
+   "sha256": "597c2a5720c3dc1e224ed10d97f847afcd08b82424ac92f58c7ec0977cd2a773"
+  },
+  {
+   "ruta": "src/engine/reflejo/tablas-max-v3.json",
+   "bytes": 2035995,
+   "sha256": "3de90e9bb104a765ec0351e2e617a97c6648778c649e3c4750b04cee423aa2a3"
+  },
+  {
+   "ruta": "src/engine/reflejo/tablas-max.json",
+   "bytes": 2265288,
+   "sha256": "2313bf005a073e0366964ae167f18f20fa53849798be4d4e8ad6b64a834d5447"
+  },
+  {
+   "ruta": "src/engine/reflejo/tablas-servidor.json",
+   "bytes": 8341,
+   "sha256": "c71b68d0ce23dc1c9cf1c157956b2af9f94375460a58a0dd2b5e434c9ce2c786"
+  },
+  {
+   "ruta": "src/engine/reformuladorConsultas.ts",
+   "bytes": 8988,
+   "sha256": "cce69b0ae926ad29ee199f985a7d06bc5bbfb54bc9c831948c2efad1b8da8e14"
+  },
+  {
+   "ruta": "src/engine/reglasArquitecto.ts",
+   "bytes": 10365,
+   "sha256": "16d6c849c0fecf55f3779810272c9fb044f2e17ad0124b84ae87a5477e2845f9"
+  },
+  {
+   "ruta": "src/engine/regresionVisual.ts",
+   "bytes": 4823,
+   "sha256": "79bc881798b17513f98d8f5aafac85100f1ffa501feb6c89d24cf7eb7f938b82"
+  },
+  {
+   "ruta": "src/engine/relevoFavoritos.ts",
+   "bytes": 11921,
+   "sha256": "ff92b604d6d9fa2625cae6fa2eb64ce56d36ed7e2f29a5e0f642458b4858be78"
+  },
+  {
+   "ruta": "src/engine/relevoInteligente.ts",
+   "bytes": 8469,
+   "sha256": "f8ded8301998abb6beac1293d48748e05c09f4898d6016d8aeb8b69302b3868a"
+  },
+  {
+   "ruta": "src/engine/relojModelos.ts",
+   "bytes": 15824,
+   "sha256": "797ebd08739a4af3577319e10b2dbd0de5136ce6481bc52525c3a9fe8f429007"
+  },
+  {
+   "ruta": "src/engine/rendimiento.ts",
+   "bytes": 15323,
+   "sha256": "d0289513e650201a5bebf688b761ab10acab7a2cdb6ef2174f1e1819e367400a"
+  },
+  {
+   "ruta": "src/engine/repeticionLectura.ts",
+   "bytes": 6823,
+   "sha256": "51c708140f2e1af7fc9e6074ffb976cabd60027159caa98bac073ff58de92577"
+  },
+  {
+   "ruta": "src/engine/resilience.ts",
+   "bytes": 11306,
+   "sha256": "96cfd820869b870e066a74933e2244297b0ff8fcb969f1e809638647aaac4da7"
+  },
+  {
+   "ruta": "src/engine/rotacionTrazas.ts",
+   "bytes": 7575,
+   "sha256": "e8be35739f15f185ff7f7055224ef2d3213fd9b2225360aa48c245d9047a058d"
+  },
+  {
+   "ruta": "src/engine/rutasAtomicas.ts",
+   "bytes": 15966,
+   "sha256": "b1641a6cf095532675a9e6d788046f20d4b2905240a8c30db84f886e3108f492"
+  },
+  {
+   "ruta": "src/engine/rutasSistema.ts",
+   "bytes": 14081,
+   "sha256": "214675429d3c7ebcbbfb5f5dc441de89f879d1e8dad3f8c5093cda12a61bc02b"
+  },
+  {
+   "ruta": "src/engine/saludoSinObra.ts",
+   "bytes": 343,
+   "sha256": "a13222b33e3fd7b3df5e1cf9619e44f2195dac81268ad7e5a3cda1999fd82782"
+  },
+  {
+   "ruta": "src/engine/sanacionAutomatica.ts",
+   "bytes": 5206,
+   "sha256": "9a4745a6f4eeb83e23960b95b76528b6489099e9e2bbb74fc8c3eb17a2c2e9ac"
+  },
+  {
+   "ruta": "src/engine/sandboxCompat.ts",
+   "bytes": 14028,
+   "sha256": "c197acc1bb3e34c317341abdbe58423f91e5f34eb76a539abb70df0a862853dc"
+  },
+  {
+   "ruta": "src/engine/sandboxTregua.ts",
+   "bytes": 1968,
+   "sha256": "00b4478439a22e5d57739b670684b8848ba020f266826983d7a784efa4e81f69"
+  },
+  {
+   "ruta": "src/engine/seguidorHilo.ts",
+   "bytes": 10061,
+   "sha256": "a5a015b506e96a775852ac4eba7619deca49fd6dd8a9b368cf63002545e1558e"
+  },
+  {
+   "ruta": "src/engine/selectorModelos.ts",
+   "bytes": 7726,
+   "sha256": "c4014e081f46d7e0bfb201a95e9ee1fda8288f2aca9336a4f0f62cdf66ee56ac"
+  },
+  {
+   "ruta": "src/engine/sesionEscribir.ts",
+   "bytes": 12724,
+   "sha256": "9800d7fc265e47d134d7d74dea3cfb2cc34b1ed6eae98b5628f2effa7bf5229f"
+  },
+  {
+   "ruta": "src/engine/sondaUnica.ts",
+   "bytes": 7660,
+   "sha256": "3fccdf96683c5469758d60a054c403fcf096b633d8cede0ae972dc3c1228fee0"
+  },
+  {
+   "ruta": "src/engine/sondeoEmbedderDirecto.ts",
+   "bytes": 5438,
+   "sha256": "95be249e80c809fd6444adc2fffc6337f13c8c4fee6607a8bc7466f96de2d6ac"
+  },
+  {
+   "ruta": "src/engine/superPrompt.ts",
+   "bytes": 24175,
+   "sha256": "f4fac1a7849ddd11e7dccdbff9601f03066aaa41aac0d33d650e3ee60a0eb670"
+  },
+  {
+   "ruta": "src/engine/symbolIndex.ts",
+   "bytes": 7426,
+   "sha256": "2a28b45d4abd215d3f16031f02e9c50c52e42657cfbe388d22363bc5e2792a1c"
+  },
+  {
+   "ruta": "src/engine/syntaxGuard.ts",
+   "bytes": 32035,
+   "sha256": "28256a3e2d403db0ef572a91463bc56504b9701dcd20d63e27441acade832bdc"
+  },
+  {
+   "ruta": "src/engine/tableroParalelo.ts",
+   "bytes": 13008,
+   "sha256": "ecc12320277af1bc9674aa9252d376672b2fa445fc71e7b27b7d161f4a883506"
+  },
+  {
+   "ruta": "src/engine/tarjetaFlotante.ts",
+   "bytes": 6291,
+   "sha256": "ae56a0b7c4b5ac1cd89283e8b9cd64141c2e55a5cdbdf1cba92ebcdd220b0f3b"
+  },
+  {
+   "ruta": "src/engine/taskPlanner.ts",
+   "bytes": 38298,
+   "sha256": "35db08acb381b9586ac9af6084e77bf544972c3bc4800eff93f23a77e48bc718"
+  },
+  {
+   "ruta": "src/engine/taskStore.ts",
+   "bytes": 19813,
+   "sha256": "2980c347748a5e434496d04f1ea0dcc26fd0b8320e7d738da51acaeb08f4e273"
+  },
+  {
+   "ruta": "src/engine/taskStoreFs.ts",
+   "bytes": 12856,
+   "sha256": "3287c32c968ea0633f6427c1f1888c41bb49257e08b1f8097c836dc10178fc3a"
+  },
+  {
+   "ruta": "src/engine/techoContexto.ts",
+   "bytes": 9085,
+   "sha256": "e16bee4cd3c47e9f0708780d98bfd647fbba962e34f7ad97001462d5098bbd0c"
+  },
+  {
+   "ruta": "src/engine/techoDelPrompt.ts",
+   "bytes": 4613,
+   "sha256": "aaffbb41903fc27bfdd9d292d0bfc6dbc394622d0175f1358fb9a7cf3c98c53b"
+  },
+  {
+   "ruta": "src/engine/telemetriaRelevo.ts",
+   "bytes": 4460,
+   "sha256": "0f444060bec7803704356c83348ce83bc7349b6e253355a6ba30fb3be9fa629b"
+  },
+  {
+   "ruta": "src/engine/tema.ts",
+   "bytes": 4453,
+   "sha256": "1fb678ea26841449dab605fd120c445676a4f9ac293fc9086aeaece34ab0ee17"
+  },
+  {
+   "ruta": "src/engine/terminalInteractivo.ts",
+   "bytes": 16023,
+   "sha256": "6ca47ac5d808cfaee16efeecfc033bf101d38f201d5773b690ca1244ebd14e40"
+  },
+  {
+   "ruta": "src/engine/testigoEscena.ts",
+   "bytes": 9319,
+   "sha256": "4779b57467dbf0e0bf3770151982728a5eee37153283948ad818b7d666190bbf"
+  },
+  {
+   "ruta": "src/engine/texturas.ts",
+   "bytes": 3111,
+   "sha256": "c9efbdd89612a8698e5cb8ba8fa0662dc53d571b48afe68f1563080dc67af288"
+  },
+  {
+   "ruta": "src/engine/thinkingMode.ts",
+   "bytes": 6721,
+   "sha256": "f3ceeb477ac79fe8fb882e7e2c1b8a090de7cc9757c5fa419190413b5d0cad01"
+  },
+  {
+   "ruta": "src/engine/toolRegistry.ts",
+   "bytes": 41684,
+   "sha256": "4b669527ec718edf6d87288f4d8a3f7b7e291f1b0d886da7da335786a0bbda48"
+  },
+  {
+   "ruta": "src/engine/toolchainPlan.ts",
+   "bytes": 7502,
+   "sha256": "0aecaa977d271bcd4501ce9af245e4c5a39c8c55f6f456a159f678d675003069"
+  },
+  {
+   "ruta": "src/engine/trabajoSeguro.ts",
+   "bytes": 11804,
+   "sha256": "65dde76db524fb57026d7c0f353f0e946c08f0ead2588e2933ba5fa85afaee88"
+  },
+  {
+   "ruta": "src/engine/turnoLargo.ts",
+   "bytes": 3575,
+   "sha256": "73b7b2d3724c06e3fefb6eb3d268f813eb50fc9a1ce89d581cfd94f234977319"
+  },
+  {
+   "ruta": "src/engine/validadorAST.ts",
+   "bytes": 20857,
+   "sha256": "b14d70a95a7fec29f73fc6ac4e3aaf5d50d701bb98026dc8b4c10d7ab7cd9a84"
+  },
+  {
+   "ruta": "src/engine/vectorCerebro.ts",
+   "bytes": 5476,
+   "sha256": "af3427272d8bf2844f34c66db9c671404aebec4b9c65a29ca85687c5e4392a42"
+  },
+  {
+   "ruta": "src/engine/ventanaMensajes.ts",
+   "bytes": 3250,
+   "sha256": "2cb754ac55ec245c27f1f856d456b36ae2ad7904a8c34167e9507a98a62a9228"
+  },
+  {
+   "ruta": "src/engine/viaRapidaPreview.ts",
+   "bytes": 11154,
+   "sha256": "4cad87962d6d1ae9de0c1e86d34a13779fff57c60b1e47d6208d4953272c2594"
+  },
+  {
+   "ruta": "src/engine/videoGen.ts",
+   "bytes": 24578,
+   "sha256": "0eb91dd0dd655780dd392005db37463a176051abcda27f8ce9f21265621e7dbf"
+  },
+  {
+   "ruta": "src/engine/vigilanteDeFallos.ts",
+   "bytes": 5689,
+   "sha256": "b88750b1300fe011553a11de6314669db7e8b6b7dcb9b237891a359a0419f516"
+  },
+  {
+   "ruta": "src/engine/vistaMovil.ts",
+   "bytes": 3715,
+   "sha256": "f252689476b6354e2298fcafa987b80651ac244edabaf554741206b86a330b36"
+  },
+  {
+   "ruta": "src/engine/vocabulario.ts",
+   "bytes": 9918,
+   "sha256": "b3ac32268a4f187a8e7b4f5d74d3e644aa5c9580408301bc2e10067284fcbc64"
+  },
+  {
+   "ruta": "src/engine/votacionConsejo.ts",
+   "bytes": 8642,
+   "sha256": "e9218be2473f97016c25a6ced70403fd0cd17956a24787be018261d7244c6605"
+  },
+  {
+   "ruta": "src/engine/vozDeTareas.ts",
+   "bytes": 4739,
+   "sha256": "97207262cc65ea683b108a300d707d136bc4c1db5345e22336629a24dff020cb"
+  },
+  {
+   "ruta": "src/engine/zipMinimo.ts",
+   "bytes": 10798,
+   "sha256": "47e3fc6445b36d921a3d19cd5a505ca1176eb49f7e32af7dc638ff699475ede9"
+  },
+  {
+   "ruta": "src/extraerFirmas.ts",
+   "bytes": 3183,
+   "sha256": "67488434ba067f30b018f6f07d18e44ee91cdd6b87c23b01353d50510dd6d117"
+  },
+  {
+   "ruta": "src/gestorArboles.ts",
+   "bytes": 9650,
+   "sha256": "ce74199fd986723f5ced67dc195aa64e932400913d8a139350e0c540da25564f"
+  },
+  {
+   "ruta": "src/grafoDependencias.ts",
+   "bytes": 4042,
+   "sha256": "20d9b40464f2941b35dca2259cd4b6b99a24ca31a1c1daedf779c985a1d8e8c7"
+  },
+  {
+   "ruta": "src/index.css",
+   "bytes": 60773,
+   "sha256": "dfac2816cb1efc6bd62610a7f332e777afb72cccf39a386b1c75682354f9cf56"
+  },
+  {
+   "ruta": "src/main.tsx",
+   "bytes": 1274,
+   "sha256": "4b9cf2505ea2af4faa65c0887b0115383cf8cd1222d290f95f8d649d1260079b"
+  },
+  {
+   "ruta": "src/matrizVerificacion.ts",
+   "bytes": 1122,
+   "sha256": "a5f6d2f85d4d52dd422e3f6b082e33d8f576a92a8a1297750f22a316b60bed60"
+  },
+  {
+   "ruta": "src/memoriaEstrategias.ts",
+   "bytes": 1438,
+   "sha256": "d248c45cafd1c7ecc88d26797a7be0d1afb94d14b0a6fd37f0a104a5a9c976c0"
+  },
+  {
+   "ruta": "src/motorContexto.ts",
+   "bytes": 1710,
+   "sha256": "c0b8dd1d8b51d3e2d713c2a447aa94f40b672f80daed95e94d8432db8a674ba9"
+  },
+  {
+   "ruta": "src/resumidorContexto.ts",
+   "bytes": 1560,
+   "sha256": "6f64f68b7bf8786253fcf51b490e70eb6c00027932be0db776e9fe05a7b710e6"
+  },
+  {
+   "ruta": "src/types.ts",
+   "bytes": 8944,
+   "sha256": "ee00225786e08e5a6bc9e59c485f635f98862256c3844a0af9a298ff956f6fcd"
+  },
+  {
+   "ruta": "src/types/arboles.ts",
+   "bytes": 2894,
+   "sha256": "8cfc9abf0eac6f29541209be7d666ce99a02c97cd3ee4549ec1d4cf12d6d399f"
+  },
+  {
+   "ruta": "src/types/js-yaml.d.ts",
+   "bytes": 1106,
+   "sha256": "64c73fefdcc5504c121796b2a03e2cbab608f27f53bec668d54d4f0e7fdc67b6"
+  },
+  {
+   "ruta": "src/utils/__init__.py",
+   "bytes": 146,
+   "sha256": "120ac104e9071deb998897a08aa6792004720ce0fb11b4f586716707809eddf6"
+  },
+  {
+   "ruta": "src/utils/arbolWorkspace.ts",
+   "bytes": 4409,
+   "sha256": "d5d42414cb168292eca233305320538897d9843226a6bfcee2b2f9891162fa8b"
+  },
+  {
+   "ruta": "src/utils/arranqueLimpio.ts",
+   "bytes": 5424,
+   "sha256": "0b6c427674bdd9e4fc36edbbfa4a7725bbd4d7d1319cf22647ea45b97850c3f0"
+  },
+  {
+   "ruta": "src/utils/attachmentProcessor.ts",
+   "bytes": 37762,
+   "sha256": "5dc52521be7c83d137ba6e208edb33887e0807d92a5356c00d9a59c9afe176f1"
+  },
+  {
+   "ruta": "src/utils/bloquesMarkdown.ts",
+   "bytes": 5925,
+   "sha256": "3cac8da67aa3485794d67148ffe839216f20cefe08850db580570170a80e0f9b"
+  },
+  {
+   "ruta": "src/utils/capacidadesMotor.ts",
+   "bytes": 4501,
+   "sha256": "14bdb0b2f9800a2444721e5def83f63c87e5fcbfe44a5610b9975e5ea695f1de"
+  },
+  {
+   "ruta": "src/utils/cerebroDbCliente.ts",
+   "bytes": 886,
+   "sha256": "6b8c3b21f41f9f0737a69a1861963f252ec06f7f97add8c556e0c8b5389f266d"
+  },
+  {
+   "ruta": "src/utils/chatResultados.ts",
+   "bytes": 16887,
+   "sha256": "09f972902ffbab2a0c5365ed8d4b14a226ef3a9a82ef87544497f4d7f3795e62"
+  },
+  {
+   "ruta": "src/utils/chatStorage.ts",
+   "bytes": 4055,
+   "sha256": "3df3f1923d7fc586ca13954b4577a36ce96a66d528159205bc44f05a7d4ebabb"
+  },
+  {
+   "ruta": "src/utils/codeParser.ts",
+   "bytes": 13133,
+   "sha256": "08f58ac35fcd66c05e7aa80cda57fb714b0434318bd4042e798684ee546ab367"
+  },
+  {
+   "ruta": "src/utils/colaVoz.ts",
+   "bytes": 3357,
+   "sha256": "1ef4bfd48d3554343f201a5762be803f778958e5158bcd02875b0953da1bcd71"
+  },
+  {
+   "ruta": "src/utils/contextCache.ts",
+   "bytes": 10077,
+   "sha256": "ca254520772ec7a90c3d9f0fb1681bdca3bc99dcf7d5b9eec6196531476335c8"
+  },
+  {
+   "ruta": "src/utils/engine.ts",
+   "bytes": 55657,
+   "sha256": "0098ad6b49e3514f180fee2a0df1ce465083f47daa2f5ddfc06dc1faa7178172"
+  },
+  {
+   "ruta": "src/utils/enjambreCliente.ts",
+   "bytes": 12126,
+   "sha256": "725fc29edfe695b670c49f9962891367b89181b3e22999f19986ba4f8e603aca"
+  },
+  {
+   "ruta": "src/utils/env_manager.py",
+   "bytes": 999,
+   "sha256": "1b52dc1cef5d7a98176fec728c669fab5360d92eb5b74c94824bb4759c9d1622"
+  },
+  {
+   "ruta": "src/utils/erroresProveedor.ts",
+   "bytes": 4691,
+   "sha256": "d97bc1083d40382144a5ae52e07ae606bda53bf1e7fdef55d18f86e0852e441e"
+  },
+  {
+   "ruta": "src/utils/espejoEditorObra.ts",
+   "bytes": 1531,
+   "sha256": "4632bf07f993873662cad7d201d4f39e50ca876a5692b615509ff5c1c12c01af"
+  },
+  {
+   "ruta": "src/utils/evolutionDB.ts",
+   "bytes": 4986,
+   "sha256": "8fc44bbafcd68051ab3ae48b3d580996181c4a178a7e85caa585730bbada9b77"
+  },
+  {
+   "ruta": "src/utils/extensionBridge.ts",
+   "bytes": 3891,
+   "sha256": "2bdf809ee8fe3e98dd8fbe1cf68323ed5ab07816f623a9e0d17b707c154a8b0d"
+  },
+  {
+   "ruta": "src/utils/extensionHost.ts",
+   "bytes": 3988,
+   "sha256": "aea1c00d8163d5dc25e96905b23f320151ee43a19d297a56692f2b2aa61d7c90"
+  },
+  {
+   "ruta": "src/utils/favoriteModels.ts",
+   "bytes": 16210,
+   "sha256": "ab248f9c406c83c0edbda6424120ae4d2f8c0812c6e352287e63b4ce6775e52e"
+  },
+  {
+   "ruta": "src/utils/favoritePrompts.ts",
+   "bytes": 3913,
+   "sha256": "601944bf6620296d49d5670e2cd52dd145c22910594cc60cf3201a48fb1d77bd"
+  },
+  {
+   "ruta": "src/utils/fileParser.ts",
+   "bytes": 18963,
+   "sha256": "4e6362692d4c6b807575770f17002459f66a1948053306f8479b0f4e88a70925"
+  },
+  {
+   "ruta": "src/utils/formatFixer.ts",
+   "bytes": 7078,
+   "sha256": "409348b31c4baf0c2011e544e15199ce4450bbd26f1d4549b6b69e9cf9223d87"
+  },
+  {
+   "ruta": "src/utils/formatoVozR7.ts",
+   "bytes": 1702,
+   "sha256": "d1af2b2ad58c84991c68ccc7183b5e58c8e31f94730bc0be8f5215760715bdde"
+  },
+  {
+   "ruta": "src/utils/idPedidoProveedor.ts",
+   "bytes": 5103,
+   "sha256": "14cd516dd9632911cda452a2eeec51328b251469692ddf34f46f52397f101487"
+  },
+  {
+   "ruta": "src/utils/indexedDBStorage.ts",
+   "bytes": 8805,
+   "sha256": "3e22db1363fb1bccef1ed201c6ee70735f02e5961dfe0aef57d23f4d0bfe78d0"
+  },
+  {
+   "ruta": "src/utils/languageMemory.ts",
+   "bytes": 6282,
+   "sha256": "3c758e41a568681f4d5eb544efa2746dbb6aee9f93f3b07fa3d3b82edfd3126e"
+  },
+  {
+   "ruta": "src/utils/localRAG.ts",
+   "bytes": 6096,
+   "sha256": "b3c99d47e58da1eeb6b436a2a9645f37787a7448f4c8ac53e6f74d9466c6d715"
+  },
+  {
+   "ruta": "src/utils/marcador.ts",
+   "bytes": 9658,
+   "sha256": "c640769e25eb219de5944f973405e8b907e9e7ce6be37049de84f03ab91d7ce2"
+  },
+  {
+   "ruta": "src/utils/markdownExport.ts",
+   "bytes": 7034,
+   "sha256": "5dfccd0cdce82f3e496a74ee20d3d65c0d446367c89836b346cbb628ab5603d3"
+  },
+  {
+   "ruta": "src/utils/memory.ts",
+   "bytes": 6840,
+   "sha256": "9ddaeeeb44c7005f687943a42a422f5497493bdeb2b5ce98d3f0a7607bb366d0"
+  },
+  {
+   "ruta": "src/utils/miniatura.ts",
+   "bytes": 3435,
+   "sha256": "2f482838e4cbb6e911aec0e7d4f47ade7914116081858575a54ab7c963575e46"
+  },
+  {
+   "ruta": "src/utils/multipartZip.ts",
+   "bytes": 8991,
+   "sha256": "bbbfdd33fa737925a2171e3fefd5376d1eea9692884874af022eed7d2d56ad9e"
+  },
+  {
+   "ruta": "src/utils/piezaEclectica.ts",
+   "bytes": 9681,
+   "sha256": "0f5d31c56acc29060aca3025343f7d9852ba5884f1e5d5f5253d9beb234f79c7"
+  },
+  {
+   "ruta": "src/utils/pluginLive.ts",
+   "bytes": 807,
+   "sha256": "f373a40362211fd53812fccdecace89d9f51466442a5925073daa17a247822bc"
+  },
+  {
+   "ruta": "src/utils/previewAntiCache.ts",
+   "bytes": 2500,
+   "sha256": "be64a1bf5bb169cfae3e1248face51565d89c85cfcb6c5024a47d409d5b63fd5"
+  },
+  {
+   "ruta": "src/utils/proSettings.ts",
+   "bytes": 13982,
+   "sha256": "cdbc6247954a53bb5b4499232f5c4454aec32737ab2959154c80256b45537fbf"
+  },
+  {
+   "ruta": "src/utils/prosaLegible.ts",
+   "bytes": 12392,
+   "sha256": "f7c2725d4dd3493f2b564e338e4dd22c517645d6440bf1dcb4f2b6d536e27b46"
+  },
+  {
+   "ruta": "src/utils/providerRouting.ts",
+   "bytes": 7639,
+   "sha256": "955c531d5f2a71fff0cddae7e998e9308433a533b862a42a7926a0a59bcebca2"
+  },
+  {
+   "ruta": "src/utils/repararImagenes.ts",
+   "bytes": 5685,
+   "sha256": "2322485b1cc220e2b14fcdbc45a7a65d603b3b60a8f84b0c5e1bf93221c91fe5"
+  },
+  {
+   "ruta": "src/utils/repeticionAnidada.ts",
+   "bytes": 5131,
+   "sha256": "b1587680ba65d3c6bf8b623ee0ee6128f9644533d5628035c7cf0449681b3fde"
+  },
+  {
+   "ruta": "src/utils/restorePoints.ts",
+   "bytes": 2557,
+   "sha256": "97b79d454dada68b84c9ee678c9bfa3a23226789ecaef10f88ceeaf2211e3d64"
+  },
+  {
+   "ruta": "src/utils/resumenEnLimpio.ts",
+   "bytes": 2284,
+   "sha256": "d374c69c9cd5a33a40c844488c4284218f6b678ca749747ec8db44209ef46735"
+  },
+  {
+   "ruta": "src/utils/selfHealing.ts",
+   "bytes": 6033,
+   "sha256": "69c7af6c1d78efabb3b5f29f967715f1a4d294ca7740e84487aea936cfc9ff47"
+  },
+  {
+   "ruta": "src/utils/selfImprovement.ts",
+   "bytes": 19917,
+   "sha256": "327df0407d6bf529fbcba0ed9ca4b9e7b2d998a910c2188d051a9b49b28c1eab"
+  },
+  {
+   "ruta": "src/utils/slmDetector.ts",
+   "bytes": 7594,
+   "sha256": "3b3dffb91b5cc908bce2accb6530043b694610d5f9d3bd84398bb14406265759"
+  },
+  {
+   "ruta": "src/utils/slmSystemPrompt.ts",
+   "bytes": 3708,
+   "sha256": "c444ff4d0a27d8f1d69faf0ba4343c9fdbb5ada5bd2de3d0fc6da1b053a41a7c"
+  },
+  {
+   "ruta": "src/utils/storage.ts",
+   "bytes": 9905,
+   "sha256": "17abba6042322b49c383ad9d6d28f42ef10cc6dc50f2c2e70544353c7fe77f7f"
+  },
+  {
+   "ruta": "src/utils/syntaxEngine.ts",
+   "bytes": 7400,
+   "sha256": "84ac27d66c8d2d9e7b508efe399404ec9eb84897d9587d49fe716d59fb1fb864"
+  },
+  {
+   "ruta": "src/utils/ttsConfig.ts",
+   "bytes": 5850,
+   "sha256": "021dcd6c9f2fe50dcd1de3899fb2376e5f6fec7df11c4c95cd694336c540443a"
+  },
+  {
+   "ruta": "src/utils/voz.ts",
+   "bytes": 19346,
+   "sha256": "6e8b04578e410ea2809126bfe588c028baf467526af13ec2529f9109a2db66ca"
+  },
+  {
+   "ruta": "src/utils/vozActiva.ts",
+   "bytes": 2177,
+   "sha256": "c97f66a266d4688c1df29ee2f78ec29423e48bb6e989924aa3ffb0a35cf893eb"
+  },
+  {
+   "ruta": "src/utils/vozEnVivo.ts",
+   "bytes": 1413,
+   "sha256": "8c948ce9305e23edfc0f588ab08b334c35784ea9f87418cdc2f4a05d018ace0e"
+  },
+  {
+   "ruta": "src/vite-env.d.ts",
+   "bytes": 38,
+   "sha256": "65996936fbb042915f7b74a200fcdde7e410f32a669b1ab9597cfaa4b0faddb5"
+  },
+  {
+   "ruta": "tests/abordaje.test.ts",
+   "bytes": 18259,
+   "sha256": "ef5394d0d17fb01475708ebb476866d19480fb9288eb0b2b536951aaf8744f2c"
+  },
+  {
+   "ruta": "tests/accesoHarnessR6.test.ts",
+   "bytes": 11524,
+   "sha256": "5a7caff3387d80e51b4047472c769502f55e2a786ed884aafff1ad5b59d540ff"
+  },
+  {
+   "ruta": "tests/accionesRapidas.test.ts",
+   "bytes": 11171,
+   "sha256": "ba3eddd018202c402afa92f91f7201813b1bbe5cf1f930a5b13e4357c84e5394"
+  },
+  {
+   "ruta": "tests/aclaracionesIntegracionR10.test.ts",
+   "bytes": 3289,
+   "sha256": "e1394af10446c1401a276dbf974e5f0c2c542173186c30030662ad7d9978ff05"
+  },
+  {
+   "ruta": "tests/aclaracionesR10.test.ts",
+   "bytes": 12692,
+   "sha256": "6c6c9cba11f46e5fc4e80cdac92252f218c0b1189d60eea719d484ccb0904529"
+  },
+  {
+   "ruta": "tests/admisionRam.test.ts",
+   "bytes": 4427,
+   "sha256": "1886cb0171d30251f4653253b9257974837c5a9db5c3189958dd59141af07a5d"
+  },
+  {
+   "ruta": "tests/aduanaForja.test.ts",
+   "bytes": 13177,
+   "sha256": "6c05c327d4cb91d43095b345d530cc30d5ee7e6e510228dd1c1c5e1743538bf5"
+  },
+  {
+   "ruta": "tests/aduanaModelos.test.ts",
+   "bytes": 5916,
+   "sha256": "7ab04f541fe940a7ee306166ab09d22e1bf6300cd4afbd62d0e6ccbe48ec1487"
+  },
+  {
+   "ruta": "tests/agenteCloudR20.test.ts",
+   "bytes": 7645,
+   "sha256": "17ac0eb674e7df86fe2224c91e96bba17c53c80575fb5fae0c5faa3a9d74b565"
+  },
+  {
+   "ruta": "tests/agenteLatenciaRojos1050.test.ts",
+   "bytes": 8467,
+   "sha256": "aed42662c30b9705af224802be0475d2e3aac3c20fc08415954078e71a0243d8"
+  },
+  {
+   "ruta": "tests/agentico.test.ts",
+   "bytes": 12163,
+   "sha256": "a3cd854304767a3ea0c206ed7a515cc6a1a04b5bd6de7ebffc76922abf064dbe"
+  },
+  {
+   "ruta": "tests/androidProyecto.test.ts",
+   "bytes": 44947,
+   "sha256": "8967c4297bbb1b1d070b22099f571602acffa71b40fbf2fa5d76e6d608e13c65"
+  },
+  {
+   "ruta": "tests/apkBuild.test.ts",
+   "bytes": 9922,
+   "sha256": "45d058e8af3b8203d010f367b39298ddf60141f7a59b08cf94d5ee80ca68917c"
+  },
+  {
+   "ruta": "tests/apkUnClic.test.ts",
+   "bytes": 9009,
+   "sha256": "0f5edfc7be3ac096050ab065251b8c2c95c537a9d30210df432fb6106038b58e"
+  },
+  {
+   "ruta": "tests/arbol.test.ts",
+   "bytes": 14508,
+   "sha256": "11fdaa85acb95e5540946184b4f81cd598535d557dfd9935c0ebddff3aa2c973"
+  },
+  {
+   "ruta": "tests/arbolWorkspace.test.ts",
+   "bytes": 3367,
+   "sha256": "dda052f6bb02ad56480f2296b0a3cfc1a5ef3719083105c3d27aaede4e8643bd"
+  },
+  {
+   "ruta": "tests/arraigo.test.ts",
+   "bytes": 15114,
+   "sha256": "6fba34b74d5ab1b46c98b25b71296bcfd4126d4e9bb3c5cabcd3f2e021f5dbfe"
+  },
+  {
+   "ruta": "tests/arranqueElectron.test.ts",
+   "bytes": 16699,
+   "sha256": "c8fa08ec8bb1daa821ae540031add17f6d25ee1d9b7ce13b295da885d0f9029d"
+  },
+  {
+   "ruta": "tests/arranqueLimpio.test.ts",
+   "bytes": 14791,
+   "sha256": "c9aa89c9c97941e5531b610b5a4b29b4338a51378fb35a0f65d7c80bb759261c"
+  },
+  {
+   "ruta": "tests/arranqueNoSecuestra.test.ts",
+   "bytes": 8711,
+   "sha256": "8f94e69fa76611ea9d95398e58cf490827ae0adf7480b97c9e7c6600a5dd5018"
+  },
+  {
+   "ruta": "tests/arranquePuertos.test.ts",
+   "bytes": 8908,
+   "sha256": "ecac67d9f217f6bc512827b8bf6464159098396d65be0737c750469e24293e0d"
+  },
+  {
+   "ruta": "tests/arranqueVentanas.test.ts",
+   "bytes": 9861,
+   "sha256": "d687b16c26af5d46d65f7ecd91d20386d8600b6baa02d91097a181e61f7015f0"
+  },
+  {
+   "ruta": "tests/aspecto.test.ts",
+   "bytes": 8771,
+   "sha256": "cc312e7d24b3413ccacffd5d9fea4d43781a44b6ecf98f665c61c8402a5618cc"
+  },
+  {
+   "ruta": "tests/aspectoSpecificidad.test.ts",
+   "bytes": 7720,
+   "sha256": "9e4bee9081ee83cbc2c70580b475793f73d47089a0f6fa709a8f4ee88b9843ff"
+  },
+  {
+   "ruta": "tests/aspectoV8.test.ts",
+   "bytes": 5725,
+   "sha256": "ad7ac106a4f2971cf7352429838fb5502654ec4c2aeafe2e494f4496fc463613"
+  },
+  {
+   "ruta": "tests/atascoSandbox.test.ts",
+   "bytes": 10903,
+   "sha256": "483a2a619490e794a15366fb93f331bc9dc7c065232d30ae907c2463fb91fd67"
+  },
+  {
+   "ruta": "tests/atribucionModelo1050.test.ts",
+   "bytes": 5347,
+   "sha256": "41dc07197dbda0f2e6c440e2273e1730ccf2498c8478bd45d31089f90494a586"
+  },
+  {
+   "ruta": "tests/audioChatR55.test.ts",
+   "bytes": 3947,
+   "sha256": "3e6804a7b473c2ddfd8491c1408d9e889a9f5fee6961a570565896b6a0f8557a"
+  },
+  {
+   "ruta": "tests/audioContinuoR58.test.ts",
+   "bytes": 2905,
+   "sha256": "1b00179a6600f28378a127e1695da0387b6913a25efdcf0edbebf04ba998a75d"
+  },
+  {
+   "ruta": "tests/auditoriaBucle.test.ts",
+   "bytes": 4044,
+   "sha256": "9751278210765e3366ed3a4a1bd5e87028b386c83766df43c7e1727be3707326"
+  },
+  {
+   "ruta": "tests/auditoriaSkills.test.ts",
+   "bytes": 10426,
+   "sha256": "2e0b47358cc81f686132d544ed3b284fa48ee399b38b9af48dbe0f5532bf2d9c"
+  },
+  {
+   "ruta": "tests/autoLlamado.test.ts",
+   "bytes": 9059,
+   "sha256": "d3053bfd184fa0584af7d84b711e4f81a55aa4bcb8af8fb98fee5eba40bda0c6"
+  },
+  {
+   "ruta": "tests/autoLlamadoLibro.test.ts",
+   "bytes": 6893,
+   "sha256": "10cefae6b52a9dc26a11f7b5451e6e6369e732d18ee126df7ad83410d84b2879"
+  },
+  {
+   "ruta": "tests/autoLlamadoTransporte.test.ts",
+   "bytes": 4536,
+   "sha256": "a7d59f94c1efb09ed06efcffb6878087f5f39f1e048d74117b1debee81334da2"
+  },
+  {
+   "ruta": "tests/autocorrector.test.ts",
+   "bytes": 9155,
+   "sha256": "98d883a2e03f64285a05b858c9c26ce3208339e0a3bde1d2e1f51d693993c9d6"
+  },
+  {
+   "ruta": "tests/autoevaluacion.test.ts",
+   "bytes": 11473,
+   "sha256": "f671f857a327d617e34b5ee22014e36f23f283a0be37eca58480a98ef8a33f98"
+  },
+  {
+   "ruta": "tests/automejora.test.ts",
+   "bytes": 15780,
+   "sha256": "3ede7d59d7e10f9b73a56b3b52b819af3e5317dcb66618319d1d607d86b645ab"
+  },
+  {
+   "ruta": "tests/autonomia_test.py",
+   "bytes": 19700,
+   "sha256": "1a2c4e66e502c4bacae49bba5ce1f3938df358cf1b2bfac342f0a23bddaac8ee"
+  },
+  {
+   "ruta": "tests/autovalido.test.ts",
+   "bytes": 23129,
+   "sha256": "00e42d1a1e03e10ba5aa9440673c413ce0d0fea5871f314eb93948701233218a"
+  },
+  {
+   "ruta": "tests/avisoVentana.test.ts",
+   "bytes": 2803,
+   "sha256": "bd8494f64257d3a5456685f79592d8049a4073b8b3d568f69f2da8c65d5a3131"
+  },
+  {
+   "ruta": "tests/avisoVentanaCableado.test.ts",
+   "bytes": 2667,
+   "sha256": "5988e9d25a9df5416e777377443b315b3b6fdeda03d606c81ee04b41062ccd41"
+  },
+  {
+   "ruta": "tests/bajoConsumo.test.ts",
+   "bytes": 21583,
+   "sha256": "e9a5c13e4449bf4262348f483f2e25b83be653e469102efb9b5996f26dc01a92"
+  },
+  {
+   "ruta": "tests/bancoHerramientas.test.ts",
+   "bytes": 11258,
+   "sha256": "a2a15045fd77b9354fcecb3f9e0a8588f8368384df3e5d8aee6382825bc3dd74"
+  },
+  {
+   "ruta": "tests/bloquesMarkdown.test.ts",
+   "bytes": 7241,
+   "sha256": "1688b75ad8e0247862cb37acc38aa68f894f736b1960486a1621f49b9da4f218"
+  },
+  {
+   "ruta": "tests/botones.test.ts",
+   "bytes": 6929,
+   "sha256": "bd346272950a9926227498c5b7513bb2309a34f90fa9b4a00ea25ad1b47fde9e"
+  },
+  {
+   "ruta": "tests/boveda.test.ts",
+   "bytes": 6105,
+   "sha256": "df415fb3214a051e80eb2874e7302651e1535b67dd7f4e7cce4145f09f5541be"
+  },
+  {
+   "ruta": "tests/brechaArranque.test.ts",
+   "bytes": 2403,
+   "sha256": "921fd65a259594b11ba2d89740af222195516bd8ce3694e0a7421494c47eff44"
+  },
+  {
+   "ruta": "tests/bucleAutonomo.test.ts",
+   "bytes": 37688,
+   "sha256": "89d2916788d6de046680b219d83ca55515c88f2376c543ab3ee2ae3424dacddc"
+  },
+  {
+   "ruta": "tests/bucleDeBloques.test.ts",
+   "bytes": 11294,
+   "sha256": "a463663b8eea87150f34d053209c40925b9708162cf91b14d2e095672f3d824c"
+  },
+  {
+   "ruta": "tests/buclesAutomaticos.test.ts",
+   "bytes": 10669,
+   "sha256": "22066e1d734778df98f329f03a2359303b9338dc7b7025826321ff1f24fe8fc1"
+  },
+  {
+   "ruta": "tests/busquedaWebNube.test.ts",
+   "bytes": 8116,
+   "sha256": "f6f01002305d7256f30234eabbd03a147818c5fc68b7100ea9c8ee514bcdad97"
+  },
+  {
+   "ruta": "tests/cabeceraModoSinIdiomas1050.test.tsx",
+   "bytes": 5680,
+   "sha256": "542392059ec79885d233ed4cdc492fbdcad528dbd3d0da3e4cbb90aa1c46343b"
+  },
+  {
+   "ruta": "tests/cableadoFases.test.mjs",
+   "bytes": 2990,
+   "sha256": "1f0e85280244b58317ad944d51b18cd83e5ddfd140f2265bd79f5a37760bab01"
+  },
+  {
+   "ruta": "tests/cacheEsquemasMcp.test.ts",
+   "bytes": 11238,
+   "sha256": "198fe3d534f497e80fa80600175a602f56c97317c38e6799506c248478dbae98"
+  },
+  {
+   "ruta": "tests/cacheEsquemasV2.test.ts",
+   "bytes": 13949,
+   "sha256": "43a47d8642a70cadee8702ee40c370749193d0ec5e17f78fd3cfa61180b0c735"
+  },
+  {
+   "ruta": "tests/calidadR47.test.ts",
+   "bytes": 5065,
+   "sha256": "f617022944596b9cf7fc57a0f7f6dac7da166af8454285154ce913ef47cb1a15"
+  },
+  {
+   "ruta": "tests/calidadVisual.test.ts",
+   "bytes": 5747,
+   "sha256": "7ab37dd1c01b0a4b7e19251a53f9ce828f483a5250d9b0bf7fdfccf893ab09ff"
+  },
+  {
+   "ruta": "tests/cambioModoR25.test.ts",
+   "bytes": 5168,
+   "sha256": "f57ac129509da2f7bc39390553358dc59b3ed229155fff5cd32c26d2224a94c2"
+  },
+  {
+   "ruta": "tests/cambios1050.test.ts",
+   "bytes": 13192,
+   "sha256": "e4b25156e724c64d1c2ce8edb64df548ceb1c0ed3c3396fb4f7604b1a26ab308"
+  },
+  {
+   "ruta": "tests/canalLocalR15.test.ts",
+   "bytes": 12705,
+   "sha256": "70703e63d2c1703cc8c4aab3b0404d0fcadf450f861b931f3b6ecd80005f5960"
+  },
+  {
+   "ruta": "tests/candadoLockfile.test.ts",
+   "bytes": 5357,
+   "sha256": "56e4c6ab23922059b7fbc35803e839fd52263598b8f7b850d8de1b8aa23eaacf"
+  },
+  {
+   "ruta": "tests/capacidadesOllama1050.test.ts",
+   "bytes": 8350,
+   "sha256": "b29beae3d37d490834aa43525816ac928a15dc8ba4e30603112dafba0211ecea"
+  },
+  {
+   "ruta": "tests/capasSkills.test.ts",
+   "bytes": 7723,
+   "sha256": "bf66b6391ac7edbdcf904ae34202f65962beceb8c35b10a753d291ad0341367f"
+  },
+  {
+   "ruta": "tests/catalogoContextoR2.test.ts",
+   "bytes": 8412,
+   "sha256": "d0a75d9752c7e8fdc758e681e74482d3c9d147ffb6fb0ab873ac02ee3a415c6e"
+  },
+  {
+   "ruta": "tests/catalogoHerramientas.test.ts",
+   "bytes": 4800,
+   "sha256": "c4e076f773ef3bbfe5c5a1172d76773e0600632518de4e0b8c4ad1237d6e26be"
+  },
+  {
+   "ruta": "tests/catalogoHonesto.test.ts",
+   "bytes": 10188,
+   "sha256": "8587f6199661103a72979e40b1de88e6bbbad7cdbdbd1b202845b0d270c9080b"
+  },
+  {
+   "ruta": "tests/catalogoNoCuelga.test.ts",
+   "bytes": 5845,
+   "sha256": "53791eb03ff61111c2513fb712e12e26196916b7e141fcaf7697a4032d2f9612"
+  },
+  {
+   "ruta": "tests/catalogoNube.test.ts",
+   "bytes": 7284,
+   "sha256": "2bee981b62ead56f73da2750a9a92e3aa8a933a7d5bb58a3c57728b9aa0a043a"
+  },
+  {
+   "ruta": "tests/catalogoProgresivoR7.test.ts",
+   "bytes": 5438,
+   "sha256": "2b98cdf6418b20c814bfd85c9ad44d656bc2f34226b23673f94c903fc177c31e"
+  },
+  {
+   "ruta": "tests/catalogoSinFusibles.test.ts",
+   "bytes": 10523,
+   "sha256": "6ae34912e9ecc450e6300f6bc9af9870a66a39edf80c5b1787d297065123c8df"
+  },
+  {
+   "ruta": "tests/censoSuites.test.mjs",
+   "bytes": 2047,
+   "sha256": "c7741a87c6aec1acfa393ae980f678bb467e9ec6b876312acb9ba01383c483f1"
+  },
+  {
+   "ruta": "tests/cercoDeAlcance.test.ts",
+   "bytes": 3661,
+   "sha256": "4cf3add1798fdd827c20302ae9de205b65d3d758ca63192f0081526132e0e575"
+  },
+  {
+   "ruta": "tests/cerebroDb.test.ts",
+   "bytes": 8529,
+   "sha256": "ca74933f21de517a5331b521dae0eea720016477607f8ea866d197ef02a9db66"
+  },
+  {
+   "ruta": "tests/cerebroModelo.test.ts",
+   "bytes": 9447,
+   "sha256": "02e7ad7c20d95d1c24ce5ca8cbb4d6481ff0c04cf783d78289b733fd3c94c02e"
+  },
+  {
+   "ruta": "tests/cerebroSemilla.test.ts",
+   "bytes": 5876,
+   "sha256": "b6e4314e1999f9a6f1cffd81f53e2fc6e9f2bc82fde1566315bff98868b019c9"
+  },
+  {
+   "ruta": "tests/cerradura.test.ts",
+   "bytes": 8158,
+   "sha256": "a263c51882f716130af2ab08fb9ab37559d162186be4e6dc0e36e3e20b8b76a8"
+  },
+  {
+   "ruta": "tests/certezaModelo.test.ts",
+   "bytes": 9647,
+   "sha256": "863770c8153a5ddaf639d3e1fb94fd9b08b7c6543abdba2ededdd76ebd5838e6"
+  },
+  {
+   "ruta": "tests/certezaPWA.test.ts",
+   "bytes": 6582,
+   "sha256": "2496843999312968018190713c95801d667aae2f21cc71bb2cba3a4ac328a9d5"
+  },
+  {
+   "ruta": "tests/chatLibreR24.test.ts",
+   "bytes": 12003,
+   "sha256": "fd35f6bc1b9ea1985d67e2fa67e6b184db22547560b56f10c85a296badd9af5c"
+  },
+  {
+   "ruta": "tests/chatOrders.test.ts",
+   "bytes": 13892,
+   "sha256": "c6a9663a1902f16ea512326695504f1aae0a5ff099d6b4d892debf748aa06e29"
+  },
+  {
+   "ruta": "tests/chatPersistencia1050R3.test.mjs",
+   "bytes": 7611,
+   "sha256": "faaeb2225b3213383a798463b5c3f95fa9545b5d027c9aad413e87fc1049b6f5"
+  },
+  {
+   "ruta": "tests/chatResultados.test.ts",
+   "bytes": 9857,
+   "sha256": "536cbf62602bd8cd683eae9e3f68e06386b5c351d2986afdfda4b8c943db5d0e"
+  },
+  {
+   "ruta": "tests/chatSinVallas.test.ts",
+   "bytes": 5231,
+   "sha256": "6260289314c3c98539744213bd012a0ed5346ac27cc8d6ac3daf727b3dc980a7"
+  },
+  {
+   "ruta": "tests/chatVozSelector1050.test.tsx",
+   "bytes": 7135,
+   "sha256": "cc06598bcb7187dd4b47ce6e073fe569e883f71b8898b997fbff6ce4d242e32a"
+  },
+  {
+   "ruta": "tests/cicloDecision.test.ts",
+   "bytes": 14438,
+   "sha256": "c6927dec124a6f9a559715646374395a2db0139a978db5e7eef627e122194caa"
+  },
+  {
+   "ruta": "tests/cicloHerramientasOpenAICompat.test.ts",
+   "bytes": 13314,
+   "sha256": "0211923cb9ca72bd7c751a33341042f13691fc7f58cadee6e4ccb3826d9ed678"
+  },
+  {
+   "ruta": "tests/cierreDeuda71b.test.ts",
+   "bytes": 6177,
+   "sha256": "f6481b7467ae82264d7749eeeb31b56fe74ccdd2a608e77832589e7c1c9e628d"
+  },
+  {
+   "ruta": "tests/clausulasAdjunto.test.ts",
+   "bytes": 9299,
+   "sha256": "ead14da35d9e38640bc9948a772bd667fa88e17f8972ee3b806f0210c8acd7f6"
+  },
+  {
+   "ruta": "tests/clienteMcp.test.ts",
+   "bytes": 11030,
+   "sha256": "a38b7180f5e815192f0c399cb7a2542b242b66ee9e5048a3b085153a07537ea7"
+  },
+  {
+   "ruta": "tests/cloudChatR19.test.ts",
+   "bytes": 4122,
+   "sha256": "940aa9edb1299502af77b86b7b7a4a854b5b04155853bda25dc671cef974fd51"
+  },
+  {
+   "ruta": "tests/cloudProveedorR5.test.ts",
+   "bytes": 6421,
+   "sha256": "78c16e262e0b42798e4b2eadd14d61f521a2aa305c2e355c825c07cc65f58950"
+  },
+  {
+   "ruta": "tests/cloudSinCorteR28.test.ts",
+   "bytes": 4151,
+   "sha256": "ebb980ab42d424331970bd8d10d6c4e295b970279dec2698f765a64dd6b16498"
+  },
+  {
+   "ruta": "tests/codeParser.test.ts",
+   "bytes": 6302,
+   "sha256": "9bc42f8e0351d0e9ffb5a3c477383ec5c178e9ea41c0c6b7fee58ad184d440f9"
+  },
+  {
+   "ruta": "tests/colaContextoR17.test.ts",
+   "bytes": 2460,
+   "sha256": "1c75f5bf57ab8946a37411f153a7a69ec89f48c22091261a9a21c49d23d85481"
+  },
+  {
+   "ruta": "tests/colaErrorL2.test.ts",
+   "bytes": 10966,
+   "sha256": "e4bc6d043f7af2acbdb3ec27f2640d09c0f6930168529809729e2e0bb6b0a809"
+  },
+  {
+   "ruta": "tests/colaFondo.test.ts",
+   "bytes": 5511,
+   "sha256": "5b0123a43ffdcfb77eb59cda01bf414f80013ce16bd47a8395c45946da0f3589"
+  },
+  {
+   "ruta": "tests/colaLanzarR9.test.ts",
+   "bytes": 3182,
+   "sha256": "0304f372c99400bee1fe8ddfe54e0604b85a31c894447cdda6f7e6bff0f119cd"
+  },
+  {
+   "ruta": "tests/colaVoces.test.ts",
+   "bytes": 6129,
+   "sha256": "d304991e64c521562571e4585243174d785760bdbb7574b64332f7627698a7b4"
+  },
+  {
+   "ruta": "tests/compatibilidadNativaR41.test.ts",
+   "bytes": 10448,
+   "sha256": "c0ead36fe0f40a9ccc467683a856ab485344a384d512a359c4b6d38f00f882d2"
+  },
+  {
+   "ruta": "tests/completitud.test.ts",
+   "bytes": 9022,
+   "sha256": "30c7b552b591355f8d60ee07bd319faa4918861bda3d060ad762e01b3b9bcf0f"
+  },
+  {
+   "ruta": "tests/comprehensive_e2e_test.py",
+   "bytes": 39630,
+   "sha256": "90415802eecb81b101e367cb7eb61a4a0df305ac4b4e3350811a94d2789f5304"
+  },
+  {
+   "ruta": "tests/concienciaArtista.test.ts",
+   "bytes": 11465,
+   "sha256": "c8c7a5f517fb26faf1ef271f7037c308b2b15085252ea88983cab0adeb70004d"
+  },
+  {
+   "ruta": "tests/concienciaCache.test.ts",
+   "bytes": 7748,
+   "sha256": "eb6a5d7424292b591f640d4cead846b8d31ce7aac147af01a6788aad231e89aa"
+  },
+  {
+   "ruta": "tests/concienciaSandbox.test.ts",
+   "bytes": 17961,
+   "sha256": "b8030ade83ae1be259216e8df7c8df0cb91832321bb3f0d5fa3f74bebbf08d79"
+  },
+  {
+   "ruta": "tests/concienciaVector.test.ts",
+   "bytes": 10209,
+   "sha256": "ba62bd6171332f642cd404cbc74f15b70aba3b76b792c1953d22898ee35420e1"
+  },
+  {
+   "ruta": "tests/conexionSalidaR59.test.ts",
+   "bytes": 7680,
+   "sha256": "5a2b91ada9c0857f9d18d59cf9d4872124edf6ddb713f08832106e85c0be81be"
+  },
+  {
+   "ruta": "tests/configAgente.test.ts",
+   "bytes": 5920,
+   "sha256": "90a17c29069b7f6949a7c54e7343870096a53f7d091594c2a8ee225f3ad58943"
+  },
+  {
+   "ruta": "tests/configEstructurada.test.ts",
+   "bytes": 4217,
+   "sha256": "7ed32c337bf9c8111628f6fd71d26d7debdba3330e9a25758cc70bcef01e8e00"
+  },
+  {
+   "ruta": "tests/consejo.test.ts",
+   "bytes": 2947,
+   "sha256": "22232a71da62ef747eb19d34e051828e14e82f301bfc41c0b36e6d92d3ab477d"
+  },
+  {
+   "ruta": "tests/consejoVotacion.test.ts",
+   "bytes": 13852,
+   "sha256": "6cabbf9e2e6049d6739e16a1a5fddea1ecd1b68c3f9d7140975a65bcf62bbaf9"
+  },
+  {
+   "ruta": "tests/consola-voz.test.ts",
+   "bytes": 17812,
+   "sha256": "98d53e6d9e49adcf5f85673cf68b0dd2885d89d559e8e08921cde390608585cf"
+  },
+  {
+   "ruta": "tests/contenedor.test.ts",
+   "bytes": 26040,
+   "sha256": "dc2a9ed764928728419c975812af1d93a505e213be154bbc7c13b68fd7002275"
+  },
+  {
+   "ruta": "tests/contextTelemetry.test.ts",
+   "bytes": 5766,
+   "sha256": "f2d2bf6cf7782c69a1cfdc55a25a0512d2cb975fea2366cabb74482e6d0b9851"
+  },
+  {
+   "ruta": "tests/contextoBucle.test.ts",
+   "bytes": 9042,
+   "sha256": "22ad5655b0b4079c36b8af0362475626d48ba18a97d37935d29638025e7d6fc1"
+  },
+  {
+   "ruta": "tests/contextoMedido.test.ts",
+   "bytes": 9611,
+   "sha256": "1856bf5f986eef50d63393c85b413dd977c0fb6d20400ab689897cac373fcfea"
+  },
+  {
+   "ruta": "tests/continuidadCloudR5.test.ts",
+   "bytes": 5066,
+   "sha256": "5c88266d578091b4110db741960d49711c016efb2ef695a46179c90b6012dbca"
+  },
+  {
+   "ruta": "tests/continuidadTurno.test.ts",
+   "bytes": 3686,
+   "sha256": "0b57451370adfca074775006541ebae6f46f25c0d345b878cf19d3ad3bc6b5d1"
+  },
+  {
+   "ruta": "tests/contratoAccion.test.ts",
+   "bytes": 18151,
+   "sha256": "90fbf24d7f7805c9afdfcdc4035361294efe896da162c19ff09428a4f846a421"
+  },
+  {
+   "ruta": "tests/contratoDeTurno.test.ts",
+   "bytes": 5857,
+   "sha256": "4e974b9360248b3ec22447bf69f35794b808d27d9e8cbf63910ee3e0fcf18f36"
+  },
+  {
+   "ruta": "tests/contratoUnidadesLocal1050.test.ts",
+   "bytes": 2556,
+   "sha256": "9912807c67486e0857755aa9596466af60064f2ecc03da577eb5dd0b28e1d1bb"
+  },
+  {
+   "ruta": "tests/controlRazonamiento.test.ts",
+   "bytes": 6063,
+   "sha256": "e481523c5af09461c71284ebb0b7a80c4821b6fc1d31791d4c160ddb1c6537bf"
+  },
+  {
+   "ruta": "tests/conversacionPrimero.test.ts",
+   "bytes": 7425,
+   "sha256": "7efd1c805276a51c07c6745ce97b563d8a626c0be1261bd60d9deb13d17f48e6"
+  },
+  {
+   "ruta": "tests/coreo.test.ts",
+   "bytes": 11507,
+   "sha256": "89994b34a95bcd99b896ca9e3ba93bd72a0907315d5c435d8255fdac395c0923"
+  },
+  {
+   "ruta": "tests/creadorEnCaliente.test.ts",
+   "bytes": 3965,
+   "sha256": "ae159d635a2e79e6da194f6835bc20fc26e45427779ae72a323157eb43666a5f"
+  },
+  {
+   "ruta": "tests/creadorWeb.test.ts",
+   "bytes": 47180,
+   "sha256": "7c912d300cdfa1eabb7e542f1a05602f72ef82864956f914e1e15a0ca3c13cfd"
+  },
+  {
+   "ruta": "tests/cuerpoPlegado.test.ts",
+   "bytes": 6578,
+   "sha256": "a2fa11d78b4d1176927031dd0109f91e921ba55922094dac4f2c76e0efb829a6"
+  },
+  {
+   "ruta": "tests/cuotaProveedor.test.ts",
+   "bytes": 9040,
+   "sha256": "1811e4ee8de7525b48c95f7174a3ac1582975a90723f51bc39a7b6ce0bf25024"
+  },
+  {
+   "ruta": "tests/degeneracionLineal.test.ts",
+   "bytes": 5475,
+   "sha256": "9cf32703d1cde6ae87b6ff2ceb4210b7d28974f01871aa6c2dd4e4029ef2b15c"
+  },
+  {
+   "ruta": "tests/dependenciasProyecto.test.ts",
+   "bytes": 13792,
+   "sha256": "b58b9706a0fb19d265666a0d0139b11541014b0bca291b0df0ac41f2f51db2c6"
+  },
+  {
+   "ruta": "tests/derivaDocumental.test.ts",
+   "bytes": 14573,
+   "sha256": "fc13bbdc67db3c656631b8a829ff0e30c5cb3ba221a973ca1e7ce507762fcc50"
+  },
+  {
+   "ruta": "tests/detenerConservarR9.test.ts",
+   "bytes": 2416,
+   "sha256": "d8380ac591f79ef81553dee74c74ffa50189b050cce9321fb85dc163f82efe33"
+  },
+  {
+   "ruta": "tests/devSinVite.test.ts",
+   "bytes": 5294,
+   "sha256": "bf30ed7cd9816364e04a03b12d5a0086a5cff98470438499f210302205fa1f26"
+  },
+  {
+   "ruta": "tests/diagnosticoInferenciaR17.test.ts",
+   "bytes": 1959,
+   "sha256": "c39b1f0128593e886dbe9749ef9ea3e1e5dc3ae3f3df29657e0295a8e3fe17d7"
+  },
+  {
+   "ruta": "tests/diagnosticoR29.test.ts",
+   "bytes": 9594,
+   "sha256": "2079217b9aa6bf6d2d32b19b5da5b3b99edb80f2e12f1f8467672d41a36f266c"
+  },
+  {
+   "ruta": "tests/diagnosticosEditor.test.ts",
+   "bytes": 5362,
+   "sha256": "4acc59d7fb68ec21d1ac2a06b5ff2f4ceb4abe18519c2e73345d86c207f351b3"
+  },
+  {
+   "ruta": "tests/direccionOllama.test.ts",
+   "bytes": 7962,
+   "sha256": "22fa604f475c60b41fec99dd10749143f9be32741da49db9b0e0664bab2a01e2"
+  },
+  {
+   "ruta": "tests/disciplinaChat.test.ts",
+   "bytes": 4106,
+   "sha256": "a4b6c15597ed7d3b1bc258592c321b7dd7e178e639b35968a01aa6be4aebd487"
+  },
+  {
+   "ruta": "tests/disparadorChat.test.ts",
+   "bytes": 5149,
+   "sha256": "c08b7a3a71b8457d7aaa83bb86e4742572b727d835867a0322da24d410e9d63e"
+  },
+  {
+   "ruta": "tests/dobleArbolArchivos.test.ts",
+   "bytes": 10198,
+   "sha256": "f3fdcf971842a160872e11f4ba9d3faa5e992be6de8c8ebbb7c333e7e967a47e"
+  },
+  {
+   "ruta": "tests/ecoLog.test.ts",
+   "bytes": 9118,
+   "sha256": "7e7d2ca06818013de1b51e69383e44c272ace868baa7072be91b5aafe518ac47"
+  },
+  {
+   "ruta": "tests/ecoRespuestas.test.ts",
+   "bytes": 6348,
+   "sha256": "de28a0d368f075f12a7fb6806d150bde50199010acfc43b9530d74cb59f68adc"
+  },
+  {
+   "ruta": "tests/editorBarraR56.test.ts",
+   "bytes": 4261,
+   "sha256": "cfd40adad601e072c997529392faa62bb57630244b65b1eba689edb3527b2d37"
+  },
+  {
+   "ruta": "tests/editorEntregaR13.test.ts",
+   "bytes": 7083,
+   "sha256": "e365c5b28368eb15b03e439976e1511d37790f379c5a4f37df4b9e2dfc2079a9"
+  },
+  {
+   "ruta": "tests/editorInternoR12.test.ts",
+   "bytes": 5103,
+   "sha256": "a55dfb73d4e03987502569c50919c3a96411610a01ab255decd090914c3fb206"
+  },
+  {
+   "ruta": "tests/ejecucionEspeculativa.test.ts",
+   "bytes": 10339,
+   "sha256": "76b186e1e1c36208ed1e48eddeec82a0eacdcf362d37a2ec1a15205da686fe7b"
+  },
+  {
+   "ruta": "tests/ejecucionFantasma.test.ts",
+   "bytes": 4839,
+   "sha256": "dbf9d07f9eb038e1d323424e7b327eb5cfc28fad804475ce8c0bffa29f00d564"
+  },
+  {
+   "ruta": "tests/ejecucionReal.test.ts",
+   "bytes": 8508,
+   "sha256": "9f74e7ff10b252b29b40830b38cddfb24da38cfdc940bbdb882350b404f4c86e"
+  },
+  {
+   "ruta": "tests/electronBinR11.test.mjs",
+   "bytes": 5498,
+   "sha256": "230e0ee6d0f64ca0f99cca1814d1437b4001555fa3a9a6d32c193d47e54a4e98"
+  },
+  {
+   "ruta": "tests/embedderLocal.test.ts",
+   "bytes": 8379,
+   "sha256": "e22ca23839bfbc738f4785dcc050517a628aad5406b3c73ac975883e9f535468"
+  },
+  {
+   "ruta": "tests/embedderResidencia.test.ts",
+   "bytes": 22720,
+   "sha256": "8ec374e719b19e51b14574522ac1049d2bce05b473ed0c68e70745a8a19aea71"
+  },
+  {
+   "ruta": "tests/empaquetadoDist.test.ts",
+   "bytes": 7995,
+   "sha256": "c191f66e6386b5837a375c632d96e3de86cbddc1dec24fcf99fa5e4fafa2decd"
+  },
+  {
+   "ruta": "tests/empaquetadoReceta.test.ts",
+   "bytes": 6410,
+   "sha256": "a9731aaa862894764cd685865c7d4d9efa80a2bdd8c956c7a18cfc1fca1d564e"
+  },
+  {
+   "ruta": "tests/empaquetadoSinBasura.test.ts",
+   "bytes": 6791,
+   "sha256": "54a0606ad7695386c4ee2574004096c64a0847dd296d525c2e4a30190a820ef9"
+  },
+  {
+   "ruta": "tests/enjambreEclectico.test.ts",
+   "bytes": 47318,
+   "sha256": "0cb0fe12c2ace607a4198ee6d9584af732cf2b1e50dd8a23efab71c3f4c547df"
+  },
+  {
+   "ruta": "tests/enjambreEjecutor.test.ts",
+   "bytes": 13580,
+   "sha256": "16a2d838013cabd3745f38e541a790162a59589aa2e43e5820beabbcfdcf1caa"
+  },
+  {
+   "ruta": "tests/enrutadorModelo.test.ts",
+   "bytes": 2912,
+   "sha256": "43784393aab56ae9e402bad91c785596255cd45ac599c7ffce08e4cb5b4db4ee"
+  },
+  {
+   "ruta": "tests/entradaIntacta.test.ts",
+   "bytes": 6299,
+   "sha256": "25848b9cf7b67fd97cb0ebab7cdaa2ea3e20aa01b90439af19d983c8f25552fb"
+  },
+  {
+   "ruta": "tests/entregaAutoverificada.test.ts",
+   "bytes": 6466,
+   "sha256": "954cf28702e9c983fde0730bba03056496b60cf05585f961cce02f957e0085b1"
+  },
+  {
+   "ruta": "tests/entregaFuncional.test.ts",
+   "bytes": 15651,
+   "sha256": "b967ff9200d3cd17f32cf120374736aaee6268eb1946be22758021e340f3bc9e"
+  },
+  {
+   "ruta": "tests/entregaIncrementalAutorrevision.test.ts",
+   "bytes": 4777,
+   "sha256": "0a399e8cde1abdd753d88d78a3ee8c76d992f20f305665341a06bde81a11daab"
+  },
+  {
+   "ruta": "tests/entregable.test.ts",
+   "bytes": 12785,
+   "sha256": "1700607363d8c5997ef49a43faf6227e79b981ba4258cea371b46ef7d4cb2694"
+  },
+  {
+   "ruta": "tests/entregableSinSecuestro.test.ts",
+   "bytes": 10001,
+   "sha256": "0d350bca6d7e4589e3a9a7deea7339655b6cc34e36664dcd9284d16ff170e22e"
+  },
+  {
+   "ruta": "tests/entregableZip.test.ts",
+   "bytes": 12812,
+   "sha256": "8ea8ecf0de3e9b9db0f16fd7d7b4eb8e8e002c75e7ce7d2b6c87857bbce6e1c6"
+  },
+  {
+   "ruta": "tests/erroresProveedor.test.ts",
+   "bytes": 2680,
+   "sha256": "eaa1acf46272ef666adcf9f6ec2247c0439074b689d37e53ad3108d3c96ae045"
+  },
+  {
+   "ruta": "tests/escalaTipografica.test.ts",
+   "bytes": 8490,
+   "sha256": "14d0625a5b46ac782c5a961cd0c4a2c637f5ec96a70cbca2792a178b5c58f890"
+  },
+  {
+   "ruta": "tests/escaleraContexto.test.ts",
+   "bytes": 4003,
+   "sha256": "390d36d96f8e0ea5832e585e6b8151040ad520d4418f8ec9e55ef1b87e556879"
+  },
+  {
+   "ruta": "tests/escaleraFirmas.test.ts",
+   "bytes": 9818,
+   "sha256": "b28f7e89c1e341901c6f993d5d943b7ad2e5e6ed5bd5c26b834c28959ae77f1e"
+  },
+  {
+   "ruta": "tests/escena3dCableada.test.ts",
+   "bytes": 27779,
+   "sha256": "6b19a177c1d0870870eb06175f3c75136c656afe1fa4059170424da3b6193dc7"
+  },
+  {
+   "ruta": "tests/escrituraArchivo.test.ts",
+   "bytes": 8186,
+   "sha256": "d274ff91c549d9ba504d6c34e28e91fd27383fc413bfd8f0c9fea9cedf05d96b"
+  },
+  {
+   "ruta": "tests/espejo.test.ts",
+   "bytes": 13097,
+   "sha256": "efc1a0d671f5d4fb4f13a59b0315eeb8d1b011634939be4e0a11cc1ff1bf4e48"
+  },
+  {
+   "ruta": "tests/espejoDiscoReal.test.ts",
+   "bytes": 16548,
+   "sha256": "abd32d3a4fa17a7f541e24a7ad04bee91c2d7b11567b1e3a8dbbc64a59d55c9a"
+  },
+  {
+   "ruta": "tests/espejoSync.test.ts",
+   "bytes": 9200,
+   "sha256": "70c4936a86af7a3c49855d05eadcc0ab1a4780ba57150f56a7b667bb68276f4c"
+  },
+  {
+   "ruta": "tests/espejoTachaDeclaradas.test.ts",
+   "bytes": 4816,
+   "sha256": "415bf49d25b0ab3defa28a9536100a9f3d00cfeeee0f4745c7770c696191b3b8"
+  },
+  {
+   "ruta": "tests/espejos-personalizados.test.ts",
+   "bytes": 8401,
+   "sha256": "dbb8903ab4f166a21bebcef7639ace6a90ca81c5793c061fc05f3e2f492796bb"
+  },
+  {
+   "ruta": "tests/espejos.test.ts",
+   "bytes": 17332,
+   "sha256": "3190516b58167f776f9f29dba9893bcf72cef1c2953c2d6718a3ec8ce200f598"
+  },
+  {
+   "ruta": "tests/espejosPoderesCableados.test.ts",
+   "bytes": 10214,
+   "sha256": "168150363580f70845bb5ce301ec66be96e31099c6300144a51506dea5cd4f4c"
+  },
+  {
+   "ruta": "tests/espejosServidor.test.ts",
+   "bytes": 5484,
+   "sha256": "c5365ae3d74af442c353507954d52b419519fa2877442739982e411d149dc5cf"
+  },
+  {
+   "ruta": "tests/espejosServidorCableado.test.ts",
+   "bytes": 7977,
+   "sha256": "e3882be3871bbf414663694a9c51ea4398a6c65a86ed4dc9d14965766df5f1fc"
+  },
+  {
+   "ruta": "tests/esperaManual1050.test.ts",
+   "bytes": 4620,
+   "sha256": "c68696ada3426e92e474b647b6f50b3f802dc79950297948cb7fe55d68e5c558"
+  },
+  {
+   "ruta": "tests/esperaNube.test.ts",
+   "bytes": 14907,
+   "sha256": "febf569d3e026b6dec89c00593950160570b1f027a15aea440726570289da689"
+  },
+  {
+   "ruta": "tests/esqueletosR46.test.ts",
+   "bytes": 6540,
+   "sha256": "657f9257335c265d85f2e16d701f30b25f01807aa870aa81422e9491121b3fbf"
+  },
+  {
+   "ruta": "tests/esquemasR48.test.ts",
+   "bytes": 4196,
+   "sha256": "17b8a706239a37695d65626d9c8ab2589ea3fe51a0ef237fe12985fd08764904"
+  },
+  {
+   "ruta": "tests/estabilidadOllamaR26.test.ts",
+   "bytes": 3547,
+   "sha256": "86d19fc69b03afc566a7045fd5b67a74180ef9f84c2c47870bbb6a8733ccccdd"
+  },
+  {
+   "ruta": "tests/estado.test.ts",
+   "bytes": 13600,
+   "sha256": "7f4f5372fb10083cfbecebc4ae90cc7c39cf6a3bfdd304c679d62d0ae3fada63"
+  },
+  {
+   "ruta": "tests/estadoPacksMcp.test.ts",
+   "bytes": 7539,
+   "sha256": "bb82cda5d9e9a8ff9115019a7a81d5b8f3a7729489a3d1b2c236d03e98601df5"
+  },
+  {
+   "ruta": "tests/estadoRescate.test.ts",
+   "bytes": 6979,
+   "sha256": "cc2f106bba804244c96dbfde080f13202a38658d40e630de429e2585ad318223"
+  },
+  {
+   "ruta": "tests/estadoSandbox.test.ts",
+   "bytes": 11079,
+   "sha256": "701c7ec7cb4b2d8f47b05274c963e5a282285268a718447b46aa5d5a9bcb819b"
+  },
+  {
+   "ruta": "tests/evidenciaTurno.test.ts",
+   "bytes": 12180,
+   "sha256": "8bb427e36cb12060e2162355473d9729fbddd151b91c78222374bd12f5545791"
+  },
+  {
+   "ruta": "tests/exe_orquestacion_test.py",
+   "bytes": 5334,
+   "sha256": "775deef52526cd8f5f48da856b3cb9c6c9775123ee85151ae2c4375456bf1a15"
+  },
+  {
+   "ruta": "tests/explicarDecision.test.ts",
+   "bytes": 12894,
+   "sha256": "880157a82d162d0a6502d216156749d817500c3d696d49fe52602032ba8018e0"
+  },
+  {
+   "ruta": "tests/export.test.ts",
+   "bytes": 11058,
+   "sha256": "38825440b8dd915128a50ed72692c80749532575748ea4b757ee872e49aa1e99"
+  },
+  {
+   "ruta": "tests/exportarApk.test.ts",
+   "bytes": 8253,
+   "sha256": "c4c1f9a6e14cc1c14f15847f8e32d06279f6de25ed4a5924e939a021d733f899"
+  },
+  {
+   "ruta": "tests/exportarContexto.test.ts",
+   "bytes": 6231,
+   "sha256": "286dec7af909e5cc091d9171a8005e4cf054721c82236743503e7f99d98a81fe"
+  },
+  {
+   "ruta": "tests/falloVisible.test.ts",
+   "bytes": 7968,
+   "sha256": "13aca4f000e4f5839cd0cf5c7634d87af5c1bfb500db8cb80ecae59429926a70"
+  },
+  {
+   "ruta": "tests/fichaUnica.test.ts",
+   "bytes": 9450,
+   "sha256": "59bb75e42ee826497eee6d98e19d083c6e56d01b2d8622ab82daec579ce2e921"
+  },
+  {
+   "ruta": "tests/fichasModelosR49.test.ts",
+   "bytes": 4214,
+   "sha256": "7002158ce23511eaade1366f1e853e096862fdd71320b1187b5a64fb9517efa3"
+  },
+  {
+   "ruta": "tests/fixtureEsquemasR48.json",
+   "bytes": 5334,
+   "sha256": "4ce8e8ccd28144d6193a7ed50518e1ca6a521a41be9cbe41cf9d251b9e6f0fd3"
+  },
+  {
+   "ruta": "tests/fixtures/banco-herramientas.json",
+   "bytes": 8665,
+   "sha256": "f65c5c163990ea72944831d2629705b61558c4e784ab431fa17c1fbb3dc9b054"
+  },
+  {
+   "ruta": "tests/fixtures/browserR53.json",
+   "bytes": 1698004,
+   "sha256": "e9a84eedf967802b4bf7a193e54bb546e0fca28e859b7148b910518d335b5846"
+  },
+  {
+   "ruta": "tests/fixtures/degeneracion-fim-262k.txt",
+   "bytes": 267264,
+   "sha256": "579fd9620ab2d26f7d904eb175fe0a3c4156e3080afdf27f7b3612ae8c774609"
+  },
+  {
+   "ruta": "tests/fixtures/eco-actual-msg23.txt",
+   "bytes": 10641,
+   "sha256": "886b1b2a7c1243cf176704fcc7a7baef680581645655d8a1c9387fe71f43e93c"
+  },
+  {
+   "ruta": "tests/fixtures/eco-anterior-msg21.txt",
+   "bytes": 10668,
+   "sha256": "38eb04e5a1fb16904b83ee792dabe20b8535580f166b2cfdb17a9a27763b4717"
+  },
+  {
+   "ruta": "tests/fixtures/no-eco-msg19.txt",
+   "bytes": 17711,
+   "sha256": "422f865e3bc3eea0efe7c9bf36a90e955ae5ef692823fcaefa567f4261ed9c7e"
+  },
+  {
+   "ruta": "tests/fixtures/no-eco-msg9.txt",
+   "bytes": 5570,
+   "sha256": "ccc23cd01d7317bb8f8cedccf86ebca619b372950e3ebc2caf482a1b812ffe35"
+  },
+  {
+   "ruta": "tests/fixtures/sesion-1792793541672-msg17-degenerado.txt",
+   "bytes": 102997,
+   "sha256": "6869566d90ed4322854f687e041c1885c438a295495fa56cf6c3df1eaefa012c"
+  },
+  {
+   "ruta": "tests/fixtures/superficie-v1.83.0.json",
+   "bytes": 689,
+   "sha256": "53ff0d0adccceb838be813ff9a7192add857cee49b8f64b2754d6d3341bdd868"
+  },
+  {
+   "ruta": "tests/fluidezNativa.test.ts",
+   "bytes": 5943,
+   "sha256": "1d4100e926c8107a3e8762e3b47377b52dfc3f0922715e9fa9c692c21fb7f3a5"
+  },
+  {
+   "ruta": "tests/focoPreview.test.ts",
+   "bytes": 3058,
+   "sha256": "a026b68e2bbabc7c20b3d6dd88783ef23228276bb714b418c69864d62af94307"
+  },
+  {
+   "ruta": "tests/focoProxy1050.test.ts",
+   "bytes": 3973,
+   "sha256": "2dfb9b9c75493ba3b075320890325d37c61a0fb0af173e246a8240f536d6b319"
+  },
+  {
+   "ruta": "tests/fondo.test.ts",
+   "bytes": 5114,
+   "sha256": "5f86a82c3e05f39f296d19dfadbfc7319c4d82b72cdf6db6890e7794b3979e72"
+  },
+  {
+   "ruta": "tests/fondoPeso.test.ts",
+   "bytes": 9680,
+   "sha256": "895960dd6508062fec272379b8bd7b9affa1275cf3605651b54827ad6fe197e1"
+  },
+  {
+   "ruta": "tests/formato.test.ts",
+   "bytes": 11273,
+   "sha256": "3245e70a7e71d12af3dd3a6f78027be6bc5ccb39df896c69278241cb8fc32dc7"
+  },
+  {
+   "ruta": "tests/formatoAtributo_v1_66_0.test.ts",
+   "bytes": 5935,
+   "sha256": "aa7b98da59065fe765020b5823780e4f5d98af6c79dc6af15ddcbf8e6b1d8f9a"
+  },
+  {
+   "ruta": "tests/formatoVozR7.test.ts",
+   "bytes": 2861,
+   "sha256": "106544b9f506ea81a5d032a8c6bc31c8beeefc45fd26a025685613eceac5a56c"
+  },
+  {
+   "ruta": "tests/fuentesIdeR30.test.ts",
+   "bytes": 7117,
+   "sha256": "647774cf9d1f472cf16a943581902659228ab3eeeeef32a3d8f67ebaf5548fa2"
+  },
+  {
+   "ruta": "tests/fusibleGemini.test.ts",
+   "bytes": 7255,
+   "sha256": "77564f6f804ad2228107fcb990a8a89cf748d6768e8d5f8920ed49bfdb6410f2"
+  },
+  {
+   "ruta": "tests/fusibleProveedores.test.ts",
+   "bytes": 7371,
+   "sha256": "efa88252c0c304ef8d0fe6741785ff555092fb840eaca7ac5cb9594c3b237944"
+  },
+  {
+   "ruta": "tests/generalistaFlujo.test.ts",
+   "bytes": 6887,
+   "sha256": "39b7a9e83a999120b781ab708b5c91043300f9a7efdd3a21597109fc4ae18e19"
+  },
+  {
+   "ruta": "tests/gobernante.test.ts",
+   "bytes": 6911,
+   "sha256": "1eb76356aec8f1573bba797483b2d1ba3e4285e57c17dd861525d6e6abc414b8"
+  },
+  {
+   "ruta": "tests/goteo.test.ts",
+   "bytes": 6330,
+   "sha256": "6ce46f80f7576c7d42e706eb634894c9848a0c6cacf3e90f77976e511a4a4e22"
+  },
+  {
+   "ruta": "tests/grafoProyecto.test.ts",
+   "bytes": 9767,
+   "sha256": "53ca35623f56d53f8b80eb4ff3d61a62cdcd4c52bac425487c46ba42769dcce7"
+  },
+  {
+   "ruta": "tests/grafoRico.test.ts",
+   "bytes": 7288,
+   "sha256": "d9513c7cffd73304989e4fbbb7d29fa81db9e80686dccffc8d4054fe1d3fa13b"
+  },
+  {
+   "ruta": "tests/grupo.test.ts",
+   "bytes": 7456,
+   "sha256": "0df973c491ca18e1b01833f1d75f916654afbbf7eeaa2e69905910402d3cb884"
+  },
+  {
+   "ruta": "tests/guard.test.ts",
+   "bytes": 6266,
+   "sha256": "42b21dea0281c09519f6bd4434146be4b75f67af8fe75c3accb240addd1d2349"
+  },
+  {
+   "ruta": "tests/guardaEgreso.test.ts",
+   "bytes": 10982,
+   "sha256": "16775f9e9804eb04d69b0e9bfcde771494544283cdc20b8b91df1c8ecd5c37a0"
+  },
+  {
+   "ruta": "tests/guardiaPlanHilo1050.test.ts",
+   "bytes": 9389,
+   "sha256": "e79916b40e23c3b6e8487d276d4f0c39c084dbb7f38554a9560d937e389b9de5"
+  },
+  {
+   "ruta": "tests/guardiaTrabajoR11.test.ts",
+   "bytes": 9800,
+   "sha256": "3a4e684b76dc87ec395b34649882f66b04a19e83d171d180460257f1d49fc840"
+  },
+  {
+   "ruta": "tests/hechosEntorno.test.ts",
+   "bytes": 4448,
+   "sha256": "f257655a09d6b4724af4c64005f3c67264dde77ec2d60d1da678c7814e588e2a"
+  },
+  {
+   "ruta": "tests/helpers/httpLocalAislado.ts",
+   "bytes": 1753,
+   "sha256": "0bf32c26e0c9597a274a7e0de00f5c697837878743ed4f2628c8ac127b3d5f86"
+  },
+  {
+   "ruta": "tests/hemisferios.test.ts",
+   "bytes": 5343,
+   "sha256": "c3a2e2c2fb24f0f5e801f1a91e1cd453e02920956d94a57fe016a0f7897c0005"
+  },
+  {
+   "ruta": "tests/herramientasEvidenciaR12.test.ts",
+   "bytes": 5808,
+   "sha256": "e9d897e1e1e66804902fe98a088793534cffe6a2787e9f8ee7202b64e9c61393"
+  },
+  {
+   "ruta": "tests/herramientasNube.test.ts",
+   "bytes": 6268,
+   "sha256": "a275e52d350c89cb59bc00b8559722e7d7b826c9be91181b47227d6934c649ad"
+  },
+  {
+   "ruta": "tests/herramientasParaTodos.test.ts",
+   "bytes": 9418,
+   "sha256": "fc69e21e9854278d62d5a943910d844c32fc17814b6b24554a76ef8a9428ef75"
+  },
+  {
+   "ruta": "tests/herramientasPequenasVacio1050.test.ts",
+   "bytes": 7359,
+   "sha256": "83c8f9dd5710c3db1f245c4fee4373a7789ccc912f9bb53d9376f2138b3634f0"
+  },
+  {
+   "ruta": "tests/hibridoCloudCd1050.test.ts",
+   "bytes": 19568,
+   "sha256": "9f2f5a50200a936ec0a01367a3741776a454211ac583ae52daff622f5b23b42c"
+  },
+  {
+   "ruta": "tests/hibridoNativo.test.ts",
+   "bytes": 10613,
+   "sha256": "67b129431cc86439817262bb11575c3d8ad3095c2caeb4e502f9dda9777a992e"
+  },
+  {
+   "ruta": "tests/hindsightHibrido.test.ts",
+   "bytes": 36543,
+   "sha256": "2d97a183010f72e9369a81c637aacc0d9ac2481beb644ec75e8a038fe9a322c0"
+  },
+  {
+   "ruta": "tests/hindsightPresupuesto1050.test.ts",
+   "bytes": 3479,
+   "sha256": "1c1880be084f158fcfb87d6270e520d19d0ec3e5660cc397ea85f3a47485fe22"
+  },
+  {
+   "ruta": "tests/hindsightResolucionR16.test.ts",
+   "bytes": 2184,
+   "sha256": "3aa9391420f073aa2ba98c00622d4d4f4e9c6d22f5b5fc8d5870b28aec194960"
+  },
+  {
+   "ruta": "tests/historialExportMesa1050.test.ts",
+   "bytes": 5639,
+   "sha256": "b4d1c17221a6f0bc2f40ea7cb25fc0e969f56d5a338d91dece5efbcab2a123f8"
+  },
+  {
+   "ruta": "tests/hojaDeRuta.test.ts",
+   "bytes": 9100,
+   "sha256": "ade926d14ef64a6a7a82e1e36bb4cd3441ae9e40fde30be794b373c66f94787e"
+  },
+  {
+   "ruta": "tests/hojaRutaFormatoChat.test.ts",
+   "bytes": 11708,
+   "sha256": "d7cd72e4636bc5e7f4c87f887e625506452da73a36edbac056995fe7bed28719"
+  },
+  {
+   "ruta": "tests/hojaRutaPersistente1050.test.ts",
+   "bytes": 14051,
+   "sha256": "fe0e5ff23c880e04bd68c250367047e7664fd8feaa76b48e9c04009c2ac83cde"
+  },
+  {
+   "ruta": "tests/hojaRutaPuertos.test.ts",
+   "bytes": 11151,
+   "sha256": "dd486a35a25d2c2c41a12fe9e59ef30cd0942a06ab6ba7e441a753706d8ab2af"
+  },
+  {
+   "ruta": "tests/hormaChat.test.ts",
+   "bytes": 9453,
+   "sha256": "f554d674e781999a6f607bb6a6d1cfde11a27e64c1ea19204d7ce1d91aaa5ee1"
+  },
+  {
+   "ruta": "tests/huesoObra.test.ts",
+   "bytes": 5518,
+   "sha256": "246e77434a44c3b70d2e8b7df863ee387f7c768ccd9382409486280c356c73aa"
+  },
+  {
+   "ruta": "tests/idPedidoProveedor.test.ts",
+   "bytes": 3294,
+   "sha256": "4e819a2d5402945557c7a791879fcbf7454959fa6d21cd07b69f83d1dd8f7186"
+  },
+  {
+   "ruta": "tests/identidadR35.test.tsx",
+   "bytes": 7453,
+   "sha256": "c1d77b3fa2a24839cd57520478aaae00d076283f396835750b4f0442d2d1bc2e"
+  },
+  {
+   "ruta": "tests/imagen-v5.test.ts",
+   "bytes": 5859,
+   "sha256": "8723b984ce3dcae4fda94fa93009e54af01f6e588cae01ca83f94da13753e134"
+  },
+  {
+   "ruta": "tests/imagen.test.ts",
+   "bytes": 32746,
+   "sha256": "243c948510c986de59a828d88705f7a0106e5194627031ee9e6042cc03da74a4"
+  },
+  {
+   "ruta": "tests/importaciones.test.ts",
+   "bytes": 5740,
+   "sha256": "5490014622353eaa8bbc46affc4148cf454ef28293ab43d697d6c09bac86dc55"
+  },
+  {
+   "ruta": "tests/importsVivos.test.ts",
+   "bytes": 6915,
+   "sha256": "3da61a301c195bb0f1e155e620beb7217c392b61fea08c26e69834899fefd84f"
+  },
+  {
+   "ruta": "tests/indicadorServicios.test.ts",
+   "bytes": 10335,
+   "sha256": "c7fa9576280d823a4076102bb0e35f290c31bf59ebbe14cc0fbd6636aa0f31b3"
+  },
+  {
+   "ruta": "tests/inferenceBuffer.test.ts",
+   "bytes": 16037,
+   "sha256": "cc177b9a3724ea81eb57406ff47ba919ada9502c72a5127c5b677dfeae309cca"
+  },
+  {
+   "ruta": "tests/inferenceBufferPayloads.test.ts",
+   "bytes": 7857,
+   "sha256": "85cdbd071e00fe49946915e178e53d7b10bd57ff8f3d30e2d80ea850ca66066f"
+  },
+  {
+   "ruta": "tests/ingenieroSenior.test.ts",
+   "bytes": 7070,
+   "sha256": "d9ca2442ef185a4a202b2572adaa10e88c2b777360d35674d368d78858e6dce4"
+  },
+  {
+   "ruta": "tests/ingenieroSeniorEvolucion.test.ts",
+   "bytes": 5618,
+   "sha256": "d5629e1020290daf8bd3584b0241dd09836174acf4006b2b4aafc6f042c6f2a8"
+  },
+  {
+   "ruta": "tests/interfaz.test.ts",
+   "bytes": 12914,
+   "sha256": "5615249651f4b95d9ac49dfdd83818d0a91ff1157ef1e6f11ce09655b5b89afc"
+  },
+  {
+   "ruta": "tests/interfazR42.test.ts",
+   "bytes": 3337,
+   "sha256": "c55496d5c4b50815a54c4d7ea240ce994421b08d075b3722df229c37d0167ef0"
+  },
+  {
+   "ruta": "tests/interfazR54.test.ts",
+   "bytes": 2906,
+   "sha256": "914e35aa4c7d44069412bddb49a4be595fe2f76fcbf15b087f7e3d019f4ba00f"
+  },
+  {
+   "ruta": "tests/interruptorQuirofano.test.ts",
+   "bytes": 15247,
+   "sha256": "8a21c99cfa8db0b331e75f9a59bdc80d074c7b1b1f95063ffb73f910d9f50f45"
+  },
+  {
+   "ruta": "tests/interruptoresServicios.test.ts",
+   "bytes": 8698,
+   "sha256": "7cfea666ce9c5f1437e8722aa08d216ded38beaf08bf276381bef6d26cc3659d"
+  },
+  {
+   "ruta": "tests/inventarioEntidades.test.ts",
+   "bytes": 13706,
+   "sha256": "14383b509c7fb2fb414a7f8cc49528fe375c0cfcbfb0fa62fc98f81c6bbdf8b0"
+  },
+  {
+   "ruta": "tests/inventarioHerramientas.test.ts",
+   "bytes": 7508,
+   "sha256": "12ad667a1c227716d365f8845b8be262cc4c171fccc1e23ddaa7cd8fc6dbbd09"
+  },
+  {
+   "ruta": "tests/inventarioLimpieza1050.test.ts",
+   "bytes": 4549,
+   "sha256": "2a23752d5efd0efc3ac6118f335e51cb90de2fab81e38960870f3eba2ee3b840"
+  },
+  {
+   "ruta": "tests/jsonParcial.test.ts",
+   "bytes": 2827,
+   "sha256": "bf94c7efc66e849dfd6452b0664f03b0fa7b449bb636e94141a3622d722d0abe"
+  },
+  {
+   "ruta": "tests/keepAliveOllama.test.ts",
+   "bytes": 6352,
+   "sha256": "bae1be657f36a0081cd65af7f284a813cf004f926d98bb8aa863faf782e6de36"
+  },
+  {
+   "ruta": "tests/lanzadorEtiquetas.test.ts",
+   "bytes": 6526,
+   "sha256": "8a5e82a49b50334050964ca2f05a98ca7d6362a6a8dd060558f2d9e5f1379e73"
+  },
+  {
+   "ruta": "tests/lanzadorRepliegue.test.ts",
+   "bytes": 6822,
+   "sha256": "3de8112c48ef7971248dc010a5754ec453c3faa163fb4c7ae64a29f1638455d6"
+  },
+  {
+   "ruta": "tests/lanzarAvanceR9.test.ts",
+   "bytes": 3097,
+   "sha256": "394ec3836ac07173fa81fb25f7cd48de547c447a91aac15b25ac73c0104329e2"
+  },
+  {
+   "ruta": "tests/lanzarEnCola.test.ts",
+   "bytes": 6177,
+   "sha256": "6e78d2cc5397358ac80f881e8b4e4ebbda4bbfdb5c34649d9d40a568edbe394a"
+  },
+  {
+   "ruta": "tests/latenciaRam1050.test.ts",
+   "bytes": 5494,
+   "sha256": "98dec3fd1dae4bded26c887bf9c00b747282fe6ed45f187a749befd631a83a1b"
+  },
+  {
+   "ruta": "tests/libertadCreacionR21.test.ts",
+   "bytes": 14783,
+   "sha256": "30c2314385c9f7b6a049dcbad9985b70cb147c0e6a1a17d1c09d36033d0ce28d"
+  },
+  {
+   "ruta": "tests/limpiarConversacionR24.test.ts",
+   "bytes": 4111,
+   "sha256": "3d62cb547cf546428bb2ab3aa8c53b8ac8f304fa7ec6f335a2fa0488523e5d76"
+  },
+  {
+   "ruta": "tests/limpiezaTarea.test.ts",
+   "bytes": 6735,
+   "sha256": "ee630e264fa4c6099c1d390b57779bd378dc1f6f32322c9939ebbefbd80272d3"
+  },
+  {
+   "ruta": "tests/localConversacionR57.test.ts",
+   "bytes": 14901,
+   "sha256": "657bacc6622db32fbc682b715792ed5da1218e8e509d84e7d86a66e705121f40"
+  },
+  {
+   "ruta": "tests/manualPerfeccion.test.ts",
+   "bytes": 8981,
+   "sha256": "4155c29e821337b9ddc0f70e69aa4e72648e3dc8ffe38f465122ee4a9cbc446a"
+  },
+  {
+   "ruta": "tests/manualesCobertura.test.ts",
+   "bytes": 11402,
+   "sha256": "3af0872ad2848101a95e5345fa62514ee3eefaa46d71f95074e65a37ec6ec632"
+  },
+  {
+   "ruta": "tests/marcadorFavoritos.test.ts",
+   "bytes": 3903,
+   "sha256": "529c9c36d62e39a8300be01145ac77e9166611dc9428d913568733e55980b5f2"
+  },
+  {
+   "ruta": "tests/marcadorNoMarcaAuto.test.ts",
+   "bytes": 7269,
+   "sha256": "74cbb749522f37fbb9db220f3c3134b65ccc99d58a44ee7a0befa30286f4b94e"
+  },
+  {
+   "ruta": "tests/matrizVerificacion.test.ts",
+   "bytes": 3576,
+   "sha256": "a35025dd18a78a39e0cfd763f895a58b91ae86109e4b9100bfd50f8648cbf40d"
+  },
+  {
+   "ruta": "tests/mcpPerezoso.test.ts",
+   "bytes": 9043,
+   "sha256": "e899cecc4ed652ec50a9cdc48239d3d3189047299e080736f9aa8a1767a92abd"
+  },
+  {
+   "ruta": "tests/mcp_puente_test.py",
+   "bytes": 12423,
+   "sha256": "63bc8de3fd222a7512aba6111933cbe1bdc359b0c46a4a4473c59f61126ea044"
+  },
+  {
+   "ruta": "tests/medirFluidez.test.ts",
+   "bytes": 3735,
+   "sha256": "2dfa90d08ce2213b34d3c94ac75c3dae373c539804cbb20c35cb45800b5b455d"
+  },
+  {
+   "ruta": "tests/memoria3.test.ts",
+   "bytes": 5048,
+   "sha256": "fcd2f2893404d32362a65c7d3a7870b7fdfa542327ea226d02c62cd4b73a5b9a"
+  },
+  {
+   "ruta": "tests/memoriaUnica.test.ts",
+   "bytes": 7377,
+   "sha256": "d37811a9e5fd85d524b2b24de730e9e91bab5e5e82153ea270ecc21be5cd5b4f"
+  },
+  {
+   "ruta": "tests/menuPaletaR34.test.ts",
+   "bytes": 3363,
+   "sha256": "27438675eaadf0db3f447ad54bbd879ce23ee51ffdeba82c535be66dcbb2d7c2"
+  },
+  {
+   "ruta": "tests/mesa-render-r41.html",
+   "bytes": 2189,
+   "sha256": "725e42188320ed9a7fbc743fb1d99ed93cc9a5367eaaa1a596b4157af0e95a78"
+  },
+  {
+   "ruta": "tests/metricasInferencia.test.ts",
+   "bytes": 8203,
+   "sha256": "fa05f2ba975761ef59cc6b4a25a28f6c553ec5b027c30e31db7d4494aafc2035"
+  },
+  {
+   "ruta": "tests/mock_ollama.py",
+   "bytes": 6060,
+   "sha256": "86b921f4bc699115b4bee066ba37292814f75b636d29f38e071d792d0e858fd5"
+  },
+  {
+   "ruta": "tests/modeloResidente1050.test.ts",
+   "bytes": 4257,
+   "sha256": "c147f3ce78056dae53b5f39c4e6c823ff41891722fe2e9acb77da3e89482b33b"
+  },
+  {
+   "ruta": "tests/modelosYArranque.test.ts",
+   "bytes": 13805,
+   "sha256": "5cc5d08eaef747ebf25e07abeaf748080ee895de63f5dfed14c34e61b0a835c5"
+  },
+  {
+   "ruta": "tests/motor-datos.test.ts",
+   "bytes": 25515,
+   "sha256": "4f9c47de3709c34df9e2c6fad786570ec2f4bd7cced9d5202edd7e069c7a18f7"
+  },
+  {
+   "ruta": "tests/motor-estructura.test.ts",
+   "bytes": 13811,
+   "sha256": "f58e8c94078c3286079f6b566183adfaabd42271b68ef0c36a39fb66a06a2062"
+  },
+  {
+   "ruta": "tests/motorCertezaValidacionBucleContexto.test.ts",
+   "bytes": 9672,
+   "sha256": "c28033178993204f8aa76aa51c1f66255848d1218d75d6108c571932b0a9e9ea"
+  },
+  {
+   "ruta": "tests/motorCertezaX5.test.ts",
+   "bytes": 14216,
+   "sha256": "032ef8bd2db5c697e9d5e7310f3f4ae5b2117396a4d7cca993138539a8c2a7e6"
+  },
+  {
+   "ruta": "tests/motorContexto.test.ts",
+   "bytes": 17362,
+   "sha256": "7527225d2feb286b04cfbdcdf9b4311b37a7c28bf8cc974566e59ad5818fb38c"
+  },
+  {
+   "ruta": "tests/motorEvidencia.test.ts",
+   "bytes": 5662,
+   "sha256": "f7182f5da95569a2132bca028fc6a4924205c3f8c54bbb1412944d5bc2344ebb"
+  },
+  {
+   "ruta": "tests/motorRecuperacion.test.ts",
+   "bytes": 6031,
+   "sha256": "fd12edc55d2d75fda4f2be3fbf4f921a06536c1e1ad23d18227a633070417951"
+  },
+  {
+   "ruta": "tests/motorVivo.test.ts",
+   "bytes": 16475,
+   "sha256": "a1a6646c001e7c76f8301deff3a9f83d4c2b5f4f0d3c038ee3e24f69b32082a2"
+  },
+  {
+   "ruta": "tests/multiagenteRelevo.test.ts",
+   "bytes": 12872,
+   "sha256": "68eda6119b15b361ac96fe624250202ceade4715c83b73b510f4b79b64fa22bc"
+  },
+  {
+   "ruta": "tests/multipartZip.test.ts",
+   "bytes": 6145,
+   "sha256": "bbdfb1f3e3150e57619801e5db74b43014773f9cb50bb8804f6751e987ba9277"
+  },
+  {
+   "ruta": "tests/navegadorReal.test.ts",
+   "bytes": 4118,
+   "sha256": "eac9272fdc4d4bea4d925e893ec812b456f8992d7472b73cc0225ccf02fd1e2e"
+  },
+  {
+   "ruta": "tests/normalizarOllama.test.ts",
+   "bytes": 7606,
+   "sha256": "b9ef498375da4419a8ddca9db959404bc33ccb7930d532763d4fc93c76b2d591"
+  },
+  {
+   "ruta": "tests/ollamaArgsEditor1050.test.ts",
+   "bytes": 4293,
+   "sha256": "260a95fb73699dd0e0b50c4de49bed9ac101552eb2e1dd78475ada2633f6aaa1"
+  },
+  {
+   "ruta": "tests/ollamaCompatTools.test.ts",
+   "bytes": 4102,
+   "sha256": "4dc07c6d05dc730e90dff8dfeec498767650e848300e94c0419e91bdba7c20b2"
+  },
+  {
+   "ruta": "tests/ollamaPugil.test.ts",
+   "bytes": 2567,
+   "sha256": "893a34aeafc306697f35af3d7124611a03ab315366655086dbb5040cce5945d3"
+  },
+  {
+   "ruta": "tests/opcionesInterfaz.test.ts",
+   "bytes": 3544,
+   "sha256": "772925c51ecb494f8d421ed3feb9bcc42bb34309cf8a41e5827ea3a61797b23d"
+  },
+  {
+   "ruta": "tests/ordenDeObra.test.ts",
+   "bytes": 23203,
+   "sha256": "257f6fdb48bd494d45e1999b18ddc700b4a9b25290369f2779b54aeafafc7dc1"
+  },
+  {
+   "ruta": "tests/ordenDelPrompt.test.ts",
+   "bytes": 13816,
+   "sha256": "1b6d8d5ea64868e3b4c23732282f5903e703475c6a020294e69098fc068c54bd"
+  },
+  {
+   "ruta": "tests/ordenPromptCableado.test.ts",
+   "bytes": 6686,
+   "sha256": "9fbaa4cbf3815c0033246d4023b738507a6fcf5ebfc896324d1c89e4f7f2afd8"
+  },
+  {
+   "ruta": "tests/ouroboros.test.ts",
+   "bytes": 18344,
+   "sha256": "53eaf1a99145eef7ecebd756f7794262861173b412dea6d212916a2e7ef87ef2"
+  },
+  {
+   "ruta": "tests/packDocumentos.test.ts",
+   "bytes": 14687,
+   "sha256": "ab724024b00f7f254e14302c342e18a79ea02956b5723490fa9963b64038374f"
+  },
+  {
+   "ruta": "tests/paleta.test.ts",
+   "bytes": 29188,
+   "sha256": "6ec4d69f786236ecd36b840fb30c29f5e9ca194deb357c7669e28f62d6fb3c53"
+  },
+  {
+   "ruta": "tests/panel.test.ts",
+   "bytes": 7017,
+   "sha256": "156c68212c2a2cb280d0bb78a2304875eefa466fcd09d8b9f9303f5fe87c6f41"
+  },
+  {
+   "ruta": "tests/pantallaCompleta.test.ts",
+   "bytes": 11525,
+   "sha256": "0ed3902d463e56ae5e7f9d842eeb705247d11350c1ecd618a61548c3209bcbce"
+  },
+  {
+   "ruta": "tests/parcheComunicacion1050.test.ts",
+   "bytes": 4225,
+   "sha256": "f4e0d6f0c2737a8bb2c1aa1e4b68b1d647d45f6923f6c9802faafb4367591821"
+  },
+  {
+   "ruta": "tests/parcheRango.test.ts",
+   "bytes": 8671,
+   "sha256": "ca115f49d3f702ee682a1981bd5908d562f54f4a4aada159d19ca2522f15b44e"
+  },
+  {
+   "ruta": "tests/parchesSemilla.test.ts",
+   "bytes": 10792,
+   "sha256": "b3791845660cb21f98ce66dc811143407edd8892080b4784dc1f33032ef007f3"
+  },
+  {
+   "ruta": "tests/parteAbordaje.test.ts",
+   "bytes": 2872,
+   "sha256": "dfeb8f82b93a53d86ca3b7cad9748516cc639065c2101cdcb194bb5e223be0d3"
+  },
+  {
+   "ruta": "tests/patronesFallo.test.ts",
+   "bytes": 7694,
+   "sha256": "be6502b8ea1b155699336c084bc86b9f349b9317cfac517877bab0b3bd8227ec"
+  },
+  {
+   "ruta": "tests/payloadsInferencia.ts",
+   "bytes": 7336,
+   "sha256": "a2d1eb9576ed2f63d8ea6718433a51270b506014f2a407d6ffe5cd3368138213"
+  },
+  {
+   "ruta": "tests/pcerebro1050.test.ts",
+   "bytes": 12635,
+   "sha256": "37105d825e0356f712fef9aadfc29eb11efaeae26416ba0a91dc0950f835cd71"
+  },
+  {
+   "ruta": "tests/pcerebroAgente.test.ts",
+   "bytes": 7005,
+   "sha256": "dcc172233b4c107f7baa0aef1efb5fa424319ec43db36ed16b11c798fc81f9f9"
+  },
+  {
+   "ruta": "tests/pcerebroCerebro.test.ts",
+   "bytes": 24926,
+   "sha256": "32de2a597eb2e6140fd6fe16fcbf4aa2f758f68472d98b41b99258f0e202d24b"
+  },
+  {
+   "ruta": "tests/pcerebroCrearL2.test.mjs",
+   "bytes": 2472,
+   "sha256": "576f8710cce598a0789f8117d66437fb54a9d674b1374230d383205b5ee515fe"
+  },
+  {
+   "ruta": "tests/pcerebroEjecutor.test.ts",
+   "bytes": 4372,
+   "sha256": "656ea20f2a76141f8c9a5532138cc15076e88d82eef24f10d8c74b973a428a05"
+  },
+  {
+   "ruta": "tests/pcerebroNativo.test.ts",
+   "bytes": 10963,
+   "sha256": "59583f4635b2c32e4de39e9b99c231de041e1748bb52e45721e64ea0c6bdc008"
+  },
+  {
+   "ruta": "tests/pcerebroNativoIntegrado.test.ts",
+   "bytes": 5483,
+   "sha256": "8edc33d5918974ae40f4593d7d17503907e9b3113bebe0d37b52a84fda2135c3"
+  },
+  {
+   "ruta": "tests/pcerebroRapidezR15.test.ts",
+   "bytes": 9797,
+   "sha256": "4b61a42ef5e16ddf9d058aa89fa93a86e53a02683257ea90def667b12857aab6"
+  },
+  {
+   "ruta": "tests/pcerebroSeleccionL2.test.ts",
+   "bytes": 5643,
+   "sha256": "ad67457ba0984e2541fd9570d8d9c826e2ae8ab2f9334fa9aaa0455ef9371d56"
+  },
+  {
+   "ruta": "tests/pedidoDirectoR17.test.ts",
+   "bytes": 10615,
+   "sha256": "386eca4865c579340c4dda7113eab855ba0f1a23fb749866a3bbab80d7493ff3"
+  },
+  {
+   "ruta": "tests/pedidoEditorR14.test.ts",
+   "bytes": 10423,
+   "sha256": "2a7cef34eaea2da739740af1c5325ce1cb6ccc7e83969d9717e5eb406a52da89"
+  },
+  {
+   "ruta": "tests/peluza.test.ts",
+   "bytes": 6267,
+   "sha256": "d5791a053686291577155da09f51efc3688f6237c9d7d915cc6c9a5d24362aca"
+  },
+  {
+   "ruta": "tests/pensamientoChat.test.ts",
+   "bytes": 6363,
+   "sha256": "743f41e72669ca2dbd39d69e23d214cd0018094f4229b26582eb6bcc3a100f07"
+  },
+  {
+   "ruta": "tests/perfilLocal1050.test.ts",
+   "bytes": 29461,
+   "sha256": "7220f1dfd4f76a0d18401fce6bf8b54ac971d36a2d4986f6c161be61b3cbf67f"
+  },
+  {
+   "ruta": "tests/perfilParches.test.ts",
+   "bytes": 8490,
+   "sha256": "445d4fcd420171ca9783f9104181acddd639c18d4da34807663d0301545c326e"
+  },
+  {
+   "ruta": "tests/permisos.test.ts",
+   "bytes": 8156,
+   "sha256": "d55d61611791eeaaacacfadec57634cc80b0d7894096f0853ac1a51031e49b66"
+  },
+  {
+   "ruta": "tests/persistencia.test.ts",
+   "bytes": 14464,
+   "sha256": "8d9514d0c4aacc02303c7966f0a75204ce30198a324153921516d78e113c598b"
+  },
+  {
+   "ruta": "tests/persistenciaHibrida.test.ts",
+   "bytes": 16289,
+   "sha256": "018a36237b282398169f581a7164f5e8a711cc4c4f1d841bb2a9c181496426b0"
+  },
+  {
+   "ruta": "tests/piezaEclectica.test.ts",
+   "bytes": 7320,
+   "sha256": "bde94729c2f7b6690994322568c2a158d578bdd337261657e9f2892e7b8c6efe"
+  },
+  {
+   "ruta": "tests/pivotProveedores.test.ts",
+   "bytes": 11884,
+   "sha256": "797cbecfb3d796d0069fdb99f566df96e9ca26d6fcc34dce483013751d1ad171"
+  },
+  {
+   "ruta": "tests/planAdaptativo.test.ts",
+   "bytes": 9119,
+   "sha256": "62b9c1f8e49e37f938f83fac0b6c645d67cf8326cee0910eaea1535a645b29b6"
+  },
+  {
+   "ruta": "tests/planAutomaticoPleno1050.test.ts",
+   "bytes": 3741,
+   "sha256": "f1ae20672436800410a7877187221a0484e35c39bc93b0539494068e62b3bd25"
+  },
+  {
+   "ruta": "tests/planDesdeProsa.test.ts",
+   "bytes": 3025,
+   "sha256": "fa6a8c2a42784a2dbdf65fb8e4c466f56a75365c05fe61058d2316e00387dd4e"
+  },
+  {
+   "ruta": "tests/planEscrituraCableada.test.ts",
+   "bytes": 4265,
+   "sha256": "45410d22c307bc71cfc8396da466d145eb0c8683988fac2dab455c1bc69bbb74"
+  },
+  {
+   "ruta": "tests/planRelevo1050.test.ts",
+   "bytes": 3899,
+   "sha256": "bd6edeb9eb08a86b14379f9868f607e28d0651aa88728398f6038b1584bf0c14"
+  },
+  {
+   "ruta": "tests/planRelevoRouter1050.test.ts",
+   "bytes": 4316,
+   "sha256": "e42efd4a889c9ccce658cc45e4a2bde4b53fe52388c73dc5bac25f749484cf90"
+  },
+  {
+   "ruta": "tests/planificacionPanel.test.ts",
+   "bytes": 9811,
+   "sha256": "de0c633cd7b70ee87c0b68cea4afbae350d4e5343e119973d1c210c7eb6ba035"
+  },
+  {
+   "ruta": "tests/planner.test.ts",
+   "bytes": 21165,
+   "sha256": "b14ca48b36cd394e6cf555f91b20ddea7014a4a0c8fd6f7af7e28bb912926730"
+  },
+  {
+   "ruta": "tests/plantillaDefecto.test.ts",
+   "bytes": 4298,
+   "sha256": "a50e78045bbbd15ad4602c0281099facd5c3e079a13a4047876153ad5cc8d96e"
+  },
+  {
+   "ruta": "tests/plantillasComplejasR14.test.ts",
+   "bytes": 7005,
+   "sha256": "73bdd18f7485fcf1d96fc97a7612f4988569431155f99cd67992855cfe6323ef"
+  },
+  {
+   "ruta": "tests/plantillasMotorR45.test.ts",
+   "bytes": 4995,
+   "sha256": "9ef15fc549b55274361306c0c16c3f62139c024842c5091c3944a87967b878c2"
+  },
+  {
+   "ruta": "tests/plazoApiStream.test.ts",
+   "bytes": 7358,
+   "sha256": "e8504ce720381838c46a1e706ae92335f9c405f86a878b09aab174fa2ff4b855"
+  },
+  {
+   "ruta": "tests/pluginForja.test.ts",
+   "bytes": 9475,
+   "sha256": "bc5d24fc2c0bebd6809d9689e5d9b99770c8ac21d17e02d666d8413af2aaa899"
+  },
+  {
+   "ruta": "tests/preguntaConOpciones.test.ts",
+   "bytes": 3500,
+   "sha256": "310404b803410cbf06a81f8b0076054d2c06cd3216dd29e068c3d03b79aacd20"
+  },
+  {
+   "ruta": "tests/presionEquipo.test.ts",
+   "bytes": 6310,
+   "sha256": "cdf8e1e320e1f3b450375f5c2ccf388f0f84aa4e3021efe1da1b8055d5569cb6"
+  },
+  {
+   "ruta": "tests/presupuestoConn.test.ts",
+   "bytes": 7784,
+   "sha256": "55931211d393e38450418f1ee18e53b13874dbf7e4ef2b4909b27a94c4d707b5"
+  },
+  {
+   "ruta": "tests/presupuestoHuerfanos.test.mjs",
+   "bytes": 11945,
+   "sha256": "4805bbbf269cf89c5e557578b4757603bc76d123fe1b0487ea9c5d5ff3dc6163"
+  },
+  {
+   "ruta": "tests/presupuestoReparacion.test.ts",
+   "bytes": 3239,
+   "sha256": "b7f4495e31fe2e2994bd00890be4d21f002b0bd3aae5d41356c22dda4d8c914f"
+  },
+  {
+   "ruta": "tests/previewAntiCache.test.ts",
+   "bytes": 1979,
+   "sha256": "31e422bb31812b084f6d4ada358187e6329e3f503c9dc2e7e78aa16ffd97187a"
+  },
+  {
+   "ruta": "tests/previewEnSuLugar.test.ts",
+   "bytes": 1785,
+   "sha256": "77b77866397ee04e5940ebe9fd4b15dc5aaf0c6416ea953e55c335d8f65cda97"
+  },
+  {
+   "ruta": "tests/previewIdentidad.test.ts",
+   "bytes": 9707,
+   "sha256": "45c500f1b1c30ca9c69d01c521301dbc0ac0d1939839935a3a1a80ba2c7850e7"
+  },
+  {
+   "ruta": "tests/previewR50.test.ts",
+   "bytes": 5846,
+   "sha256": "401ad4c0818c840c722ecae32fec974071f223e713805211d58c65099a225335"
+  },
+  {
+   "ruta": "tests/previewR51.test.ts",
+   "bytes": 4499,
+   "sha256": "9cff815fbe0db07224d9f41e55583a6081bc856223ee83e0b0991c7c37c07206"
+  },
+  {
+   "ruta": "tests/previewR52.test.ts",
+   "bytes": 4389,
+   "sha256": "f73a13426abd993113142eaff7deb3cf7e2ceb26f4f73c8dbdbe70ef734ba922"
+  },
+  {
+   "ruta": "tests/previewSinTopeR60.test.ts",
+   "bytes": 3057,
+   "sha256": "a6a0432a3c1ed50c2a3e563105003ceb9b6400b4a1911e2420b5b61c4c9ded2a"
+  },
+  {
+   "ruta": "tests/promptDirecciones.test.ts",
+   "bytes": 1809,
+   "sha256": "f12d2015d4897df685b2de1da05c203dc95b3adf94a06108d141409e880f0f96"
+  },
+  {
+   "ruta": "tests/prosaLegible.test.ts",
+   "bytes": 8773,
+   "sha256": "82d63946fb5f7998c18ec2896cbfd49c2184ed948bbf0aed8897e7d33f0dcf82"
+  },
+  {
+   "ruta": "tests/protocoloDirecciones.test.ts",
+   "bytes": 3700,
+   "sha256": "79be27b0fd96ba116356c32caee69453ccaf6fdcf18b6eb21552d87fd4dba866"
+  },
+  {
+   "ruta": "tests/providerRouting.test.ts",
+   "bytes": 8983,
+   "sha256": "86021d2775c435e150b2f55ae44e3264a7c91c27b2f5e5e433d5522f7b77cfa6"
+  },
+  {
+   "ruta": "tests/proyectoFuncional.test.ts",
+   "bytes": 5684,
+   "sha256": "85028666ebe0affcea6fa4934ddd860d646849c20c19c4ca86cde6e8fc4ef518"
+  },
+  {
+   "ruta": "tests/puente.test.ts",
+   "bytes": 16469,
+   "sha256": "0cd2ae4f2e7e3c0f7b56e5f43c85fc6efdd47a1cd7b84b70fbca19b19fe9136f"
+  },
+  {
+   "ruta": "tests/puenteAmpliadoR12.test.ts",
+   "bytes": 5403,
+   "sha256": "12898784c9f91d62b62a22bff4329f242f70cd8d92bcb773e97b0237ae26ed7c"
+  },
+  {
+   "ruta": "tests/puentePersistenteR20.test.ts",
+   "bytes": 5859,
+   "sha256": "15061fe6e801ec405169b7736b1a31507554dc3c41f706f07145a5c621ec3b96"
+  },
+  {
+   "ruta": "tests/puenteToolsCall.test.ts",
+   "bytes": 14884,
+   "sha256": "7f78e9545441647b079b281b8009e1adbd6533a7326dfaacb6692fc520d952b0"
+  },
+  {
+   "ruta": "tests/puente_autocura_test.py",
+   "bytes": 4785,
+   "sha256": "3d21e71ab8c23b65ea19d260053ced8e5003379157a6f0b539ce80aea75490be"
+  },
+  {
+   "ruta": "tests/puertosArranque.test.ts",
+   "bytes": 20042,
+   "sha256": "d23d12b358e15f919039a8c719534f63d513021441df31e1cc932ba7b34bc988"
+  },
+  {
+   "ruta": "tests/puertosCableados.test.ts",
+   "bytes": 21736,
+   "sha256": "ae02034b6d24e692bb6d7974eee4b56486d6628f2bbaacfe6b22fe8b1b9f1f8a"
+  },
+  {
+   "ruta": "tests/quirfanoPuertas.test.ts",
+   "bytes": 3388,
+   "sha256": "f4d99f5cf323a1f55c83f9e48d09b1e1000ad4afc9da9a359ea40cb2dc62a0de"
+  },
+  {
+   "ruta": "tests/quirofano.test.ts",
+   "bytes": 28637,
+   "sha256": "5c1b168bb430ff7f39c8ebbe8cf462c44bf3030319ab875b70590ed17baaba81"
+  },
+  {
+   "ruta": "tests/raizDatos.test.ts",
+   "bytes": 4997,
+   "sha256": "2ffdcafef582b52677ba5399802797c9bfc87bf95531a1266f425a794b660066"
+  },
+  {
+   "ruta": "tests/raizDeObra.test.ts",
+   "bytes": 11853,
+   "sha256": "561bcfebe0c443f43e8d049c8d1a788c5bca90d1889070fddf7fdd39e38bdc3a"
+  },
+  {
+   "ruta": "tests/raizEstableR32.test.ts",
+   "bytes": 4417,
+   "sha256": "c1f1f58d4ea3310f23ac18c7e8f163073255fca82289bf1fb6e4410a6cd62320"
+  },
+  {
+   "ruta": "tests/raizInstalacion.test.ts",
+   "bytes": 13365,
+   "sha256": "107f43c34a9e2adc09e0eb319eedaa9018f704ee4beada658a6448c0064ff4cb"
+  },
+  {
+   "ruta": "tests/raizUnicaPCerebro1050.test.ts",
+   "bytes": 9631,
+   "sha256": "d576ce435fad0782c0b2ac892dc56118e8cbf26663e25d3fdb36642d80efc254"
+  },
+  {
+   "ruta": "tests/ranuraDirecta.test.ts",
+   "bytes": 6555,
+   "sha256": "6b9626c02eae883afe566f8b4b02da9783c6e8e34ccde9d7286509fe7821b3bf"
+  },
+  {
+   "ruta": "tests/ranuraUnificada.test.ts",
+   "bytes": 5368,
+   "sha256": "eca5417c16616ae2af62da3d3635e65d29f3601d1479c46f78d7a8062dab86de"
+  },
+  {
+   "ruta": "tests/ranuraVozEclectica.test.ts",
+   "bytes": 5538,
+   "sha256": "2eb715497b1895f8a913f2370bc01b4843a798b7a7a89a328f86d29a58dc1c36"
+  },
+  {
+   "ruta": "tests/reavivarServicio.test.ts",
+   "bytes": 8342,
+   "sha256": "5c5710aa31153ea7f3e1fd37014ada48aac929f23a3df6bb667aeb23166fe711"
+  },
+  {
+   "ruta": "tests/recalceHibrido.test.ts",
+   "bytes": 8780,
+   "sha256": "d63e9483b572247e2ee7419a592953fe0b6a493bb1cab46f31ebb255049aca51"
+  },
+  {
+   "ruta": "tests/reconocimientoError.test.ts",
+   "bytes": 7665,
+   "sha256": "fdf6df3889c0b38a9d558cf2a1ff757dff38037445ed19c8d1b9279622c34d54"
+  },
+  {
+   "ruta": "tests/redimensionPantalla.test.ts",
+   "bytes": 6337,
+   "sha256": "72be4f72729b1817c30c63744d54eb528b31ca0f71c1f94ec4b9aa4492a6bdd9"
+  },
+  {
+   "ruta": "tests/reempujeR40.test.ts",
+   "bytes": 6024,
+   "sha256": "a6b7c24e37fcf1052d97f344d97944c27a0ba8f0449ecc6883c806a603b364d9"
+  },
+  {
+   "ruta": "tests/reempujeStreamR40.test.ts",
+   "bytes": 1967,
+   "sha256": "003e1959aca8112eed039cb3e7bd0a608eb16d2ada6a7ea06d7db2026d5eb9b3"
+  },
+  {
+   "ruta": "tests/reescrituraEntreTurnos.test.ts",
+   "bytes": 6646,
+   "sha256": "122724f145c13e7f989e842d51fc2b9a60dd37763fbaf1684704f547a67697e6"
+  },
+  {
+   "ruta": "tests/reescrituraIdenticaCircuito.test.ts",
+   "bytes": 4594,
+   "sha256": "aa3e47ef86aaed23a609fa148df975c4d9acd5372535262219f203dcc3fd47c5"
+  },
+  {
+   "ruta": "tests/reflejo.test.ts",
+   "bytes": 8990,
+   "sha256": "914e92865cb022c10d1fe46b5c09a6c47e75d5049e742bb5b443307e0ef23f01"
+  },
+  {
+   "ruta": "tests/reflejo5.test.ts",
+   "bytes": 8677,
+   "sha256": "f20217e0cebc57b05ed22aeed276993a9c5ee73df21e6ed82ae5e73450086f75"
+  },
+  {
+   "ruta": "tests/reformuladorConsultas.test.ts",
+   "bytes": 5673,
+   "sha256": "fcbe827411f6b999601203e2c8aa7da066cacfe9118c823efee9d5a18a9f3da4"
+  },
+  {
+   "ruta": "tests/regresionR53.test.ts",
+   "bytes": 9491,
+   "sha256": "d4ad3a5de14807904c8800eb35963c22801c7786a2ba157911955762d33396d2"
+  },
+  {
+   "ruta": "tests/relevoFavoritos.test.ts",
+   "bytes": 6106,
+   "sha256": "2bef35403af4caee1593130658f071e3c5c9f9122a6584ad937d7b2798cded65"
+  },
+  {
+   "ruta": "tests/relevoInteligente.test.ts",
+   "bytes": 6744,
+   "sha256": "573a1a0e38a4a50c48f1104624b6c407f34a19f66acc737212d0e943868cb8a1"
+  },
+  {
+   "ruta": "tests/relevoPorDiseno.test.ts",
+   "bytes": 5811,
+   "sha256": "a07c1dce437e61aa0c3e11df32faa373c3880ab3bd061dabf839af0c80e70bb7"
+  },
+  {
+   "ruta": "tests/relojModelos.test.ts",
+   "bytes": 14937,
+   "sha256": "acce56fed418f741596e220df6a5e9feda8e23f2cec52865eb514b3af685005c"
+  },
+  {
+   "ruta": "tests/rendimiento.test.ts",
+   "bytes": 8442,
+   "sha256": "b02c3bada4856a84044eb5ca383f10d5ed878ed5bf05c7613caabf62dafb9fc8"
+  },
+  {
+   "ruta": "tests/repararImagenes.test.ts",
+   "bytes": 3420,
+   "sha256": "a2a680054ae23a850bf4c2496ec9f1c9765f212b2ee43482d1985508a21e2957"
+  },
+  {
+   "ruta": "tests/repeticionLectura.test.ts",
+   "bytes": 6525,
+   "sha256": "5b076a8ac9a83a2d8612b0d0b46781e1656ed3a3e28789c01cbd6985326973ad"
+  },
+  {
+   "ruta": "tests/repeticionSufijoCreciente.test.ts",
+   "bytes": 4901,
+   "sha256": "91f488e1c6d24c59e5b4fd0bc656b559e723adff924c0401642273e97b9b544d"
+  },
+  {
+   "ruta": "tests/resiliencia.test.ts",
+   "bytes": 20856,
+   "sha256": "fc58d40a1a52886bab2c61a0c90a16e367c3fedb2084e50ace83dd45e91ca379"
+  },
+  {
+   "ruta": "tests/respaldoNube.test.ts",
+   "bytes": 4566,
+   "sha256": "300350e03fe8dc9c7af3028aa1b829241ea5e45c3a3e5ef8b67ab73d15e4dcb4"
+  },
+  {
+   "ruta": "tests/respuestaDirectaLocal1050.test.ts",
+   "bytes": 11016,
+   "sha256": "14777513b4b1c7308e6f3f603ca549b7e8a7721a6cea82b2014255853eef6ae4"
+  },
+  {
+   "ruta": "tests/restauracion.test.ts",
+   "bytes": 8343,
+   "sha256": "7ed7bbee73a5683317d8953292c4028da37a6738e93a251c4bf2b257197e0c90"
+  },
+  {
+   "ruta": "tests/restauracionArbolR10.test.ts",
+   "bytes": 7168,
+   "sha256": "873ec67cd5ac3933937185373c41186f3db7f851315ec28fb173d7705e3b9d4b"
+  },
+  {
+   "ruta": "tests/resumenEnLimpio.test.ts",
+   "bytes": 4520,
+   "sha256": "9b10fd62544bedc3a761100bcdb803f03cc1d82f0f245cacd4c35cb0f405174b"
+  },
+  {
+   "ruta": "tests/ritualParsea.test.mjs",
+   "bytes": 3785,
+   "sha256": "7c06b6ff8b4f8d1849651678c242028582e7a5b2abdffbe9cbd01203ce739787"
+  },
+  {
+   "ruta": "tests/rojosWindows1050.test.ts",
+   "bytes": 2814,
+   "sha256": "365a7100cda27479e78ea7a2fea7d971298e35977b91ba3c028de3776a62d699"
+  },
+  {
+   "ruta": "tests/rotacionTrazas.test.ts",
+   "bytes": 8693,
+   "sha256": "16bfb1b6afd1826b0cc1060420c36c56e3fd129eff9df7ec5307b019e463774e"
+  },
+  {
+   "ruta": "tests/roundtrip.test.ts",
+   "bytes": 16749,
+   "sha256": "974e162146a769d99d3ac460f7952ef09eed64145bb9813a248ae3860a95a039"
+  },
+  {
+   "ruta": "tests/runner.test.ts",
+   "bytes": 15109,
+   "sha256": "dc84bba5f5f0ae4074429adbf8514fbea87c8869bd47847784bd0f9a037cb7a4"
+  },
+  {
+   "ruta": "tests/rutaCanonicaEditor.test.ts",
+   "bytes": 5210,
+   "sha256": "b46edacb8ae4bb4853cbcb6dacbce4dd2832d0fb6cbe97f119a77720d29f4cec"
+  },
+  {
+   "ruta": "tests/rutaTrabajo.test.ts",
+   "bytes": 21019,
+   "sha256": "9b057594d714cb88426d0c0ed4536514ff635ab82aaa8734ad44e5814538f5bd"
+  },
+  {
+   "ruta": "tests/rutasAisladasDirectas.test.ts",
+   "bytes": 17588,
+   "sha256": "3d1979f688ce64f5b21d1a3b8a2a187cf07fba8724e3f66824277d185d29e2ba"
+  },
+  {
+   "ruta": "tests/rutasAtomicas.test.ts",
+   "bytes": 12505,
+   "sha256": "a1fe78328b080102a3ccba9540c16aea797c24caafbbe551b471fd08bc48bd16"
+  },
+  {
+   "ruta": "tests/rutasEspejosDerivadas.test.ts",
+   "bytes": 5028,
+   "sha256": "84c8adb11d89238ec84d78d367bd2c00be2e4cf35a5bac3cdbcf4ba368532b59"
+  },
+  {
+   "ruta": "tests/rutasSistema.test.ts",
+   "bytes": 33926,
+   "sha256": "f9f9bc163a9a87e798384201ea2668e25f2db6c7f09018ae0052866e03172feb"
+  },
+  {
+   "ruta": "tests/sanacionAutomatica.test.ts",
+   "bytes": 6769,
+   "sha256": "9f21d84a9d5d86886a4c083b59fb37628f25dad6b7c40d1510ca9c356dc055c7"
+  },
+  {
+   "ruta": "tests/sandboxAcl.test.ts",
+   "bytes": 6958,
+   "sha256": "0bc62b8e2e07977a4e1df2f404ebc050aa904482034745bfd5bc8be1c23287c3"
+  },
+  {
+   "ruta": "tests/sandboxCompat.test.ts",
+   "bytes": 6290,
+   "sha256": "6d05a85b01d384c750c65446d959ba68db6357c84fea99bf7edd393aab3ac37a"
+  },
+  {
+   "ruta": "tests/sandboxContrato.test.ts",
+   "bytes": 12730,
+   "sha256": "386a057674aadc28951a4c0ce8f8b0b7c27ac05056d2c7c44814d440376401bb"
+  },
+  {
+   "ruta": "tests/sandboxRaizAnidada.test.ts",
+   "bytes": 7239,
+   "sha256": "83cc3319a9d8fdfb8d18350e68328805438ffb7e8b415f64271f774d18fa1ed8"
+  },
+  {
+   "ruta": "tests/sandboxTregua.test.ts",
+   "bytes": 2354,
+   "sha256": "9438fe16b2e772ebbddef0d69f75bb099a7e56f83ea5ccf1d3a5359940325340"
+  },
+  {
+   "ruta": "tests/sanearJsTipado.test.ts",
+   "bytes": 5664,
+   "sha256": "05db14dbf202cf9cc417e5872b47704ff10b4a549f799a81dc8d03c12f196ab8"
+  },
+  {
+   "ruta": "tests/secretosUnificada.test.ts",
+   "bytes": 10939,
+   "sha256": "f226a645e3ec8ac46fecf08834b2f8398ac2e9d63447b4a9d20fc61418142667"
+  },
+  {
+   "ruta": "tests/seguidorHilo.test.ts",
+   "bytes": 10261,
+   "sha256": "f79b636f6481b5c80e81e8a34f42d1dd95f6cb54d5a0db5a9481544767ca8697"
+  },
+  {
+   "ruta": "tests/seguridadPuente.test.ts",
+   "bytes": 23664,
+   "sha256": "8f268735e84d4013988f58729bb0736d537d0e3d7a6a34c1524ba3af7ecac0f4"
+  },
+  {
+   "ruta": "tests/seleccionManualCloud1050.test.tsx",
+   "bytes": 11139,
+   "sha256": "a1e5ce445edb3eef6bfe0c06fb200f4f51fd4a73421f4fdf74953ad6fe770d06"
+  },
+  {
+   "ruta": "tests/selectorModelos.test.ts",
+   "bytes": 9388,
+   "sha256": "6539aa6f20bf9416a33ac0b67bc88da344f0d37113fec240229d83a9e43ee511"
+  },
+  {
+   "ruta": "tests/sesionVisible.test.ts",
+   "bytes": 4246,
+   "sha256": "b09e9d26627015dd4a4e353dc8a059a1922f8b976f9d8df2453464a8de28bc06"
+  },
+  {
+   "ruta": "tests/sesionWrite.test.ts",
+   "bytes": 11186,
+   "sha256": "ec5319afdf612796d6b9f4aa7cb1ac21c9ff8bc264ef2c669fb78b9ab7ea78f5"
+  },
+  {
+   "ruta": "tests/sinClaves.test.ts",
+   "bytes": 13401,
+   "sha256": "1fc1223388a4df7aa076f53cf589ef50efce65c7f9a427b0d6466dd93b6731d2"
+  },
+  {
+   "ruta": "tests/sincroniaGraciaArranque.test.ts",
+   "bytes": 6439,
+   "sha256": "984074641c0bf8da435f403473b2b88c96b5f4575877aa3dba51942db691877d"
+  },
+  {
+   "ruta": "tests/skillsPropias.test.ts",
+   "bytes": 9612,
+   "sha256": "9c93b74b8fd59fca04051eafb4f36de6f8b75a131c413aad4aec8be1fa243a86"
+  },
+  {
+   "ruta": "tests/sondaUnica.test.ts",
+   "bytes": 15057,
+   "sha256": "8f3feee1fffa901a50acf494984309a63fa8f84f72cab8b12cb9ee2c85e64dd3"
+  },
+  {
+   "ruta": "tests/soporteInventarioLimpieza.ts",
+   "bytes": 500,
+   "sha256": "9332378de3814d5c56b9c79c02213cae2c550683e5097d30ecd3328b85f96b9c"
+  },
+  {
+   "ruta": "tests/soporteLanzarR11.ts",
+   "bytes": 2137,
+   "sha256": "6659a336ef7f50db2ac983b87dd09c50676451aa587dca55ff72a389802248a5"
+  },
+  {
+   "ruta": "tests/soporteOllama1050.ts",
+   "bytes": 4930,
+   "sha256": "b58f40eb5cf3ea36169f7b4934c91cdde638f1bddda2b22b55a65535d7c158f9"
+  },
+  {
+   "ruta": "tests/store.test.ts",
+   "bytes": 20792,
+   "sha256": "5cdc7138c3f42f319773f95bded0a7ce030d08c1db8ee3fd61f94e0d04312d00"
+  },
+  {
+   "ruta": "tests/subagentesOllama1050.test.ts",
+   "bytes": 5465,
+   "sha256": "a7bb39c8ae2b19d2d8f10ed2e2dfeebefbb9d9614784b764ed8705a2d24b0abe"
+  },
+  {
+   "ruta": "tests/superficie.test.ts",
+   "bytes": 5122,
+   "sha256": "13bf10f2bb461a73467e8a8d97b987a10072e89b9ec6a89a80761186066dbb2f"
+  },
+  {
+   "ruta": "tests/superficieRutas.test.ts",
+   "bytes": 18358,
+   "sha256": "76794db3fac6f2dcce7ab6a499522dda76b9b6d6e6b81e3be00f2f9e00843039"
+  },
+  {
+   "ruta": "tests/syntaxGuardProfundo.test.ts",
+   "bytes": 9595,
+   "sha256": "5dcc3d6745b8a770040ef6e0b49084a3ded9ad73be79436e9e556664596aae94"
+  },
+  {
+   "ruta": "tests/tableroParalelo.test.ts",
+   "bytes": 4843,
+   "sha256": "6033810188c5fc6eb94be61252d535f8d6ac1c767c749f55969237a9af95654c"
+  },
+  {
+   "ruta": "tests/tarjetaFlotante.test.ts",
+   "bytes": 11694,
+   "sha256": "69bc85074e15c646d2b48866d60aa682d97b5e17440dff6231e388e625e35318"
+  },
+  {
+   "ruta": "tests/techoContexto.test.ts",
+   "bytes": 17014,
+   "sha256": "b4ff255aef0eba6911c5d77d8cfc0d6802b8f3661abb9f2542744211756a1a05"
+  },
+  {
+   "ruta": "tests/techoDelPrompt.test.ts",
+   "bytes": 5513,
+   "sha256": "f7030f35d23eb33cd0d1e5bb44967db6ae3ae37d6d4ec6292d83faec6066896c"
+  },
+  {
+   "ruta": "tests/telemetriaHonest.test.ts",
+   "bytes": 10081,
+   "sha256": "8338ae5c777e263360471411625288074f98268dce47a3e535e6c5e2c559a94d"
+  },
+  {
+   "ruta": "tests/telonPrevio.test.ts",
+   "bytes": 2470,
+   "sha256": "303bdca32e814a019f3f82ec999f91acf2983f1e18329690404831e5cf15663f"
+  },
+  {
+   "ruta": "tests/terminalInteractivo.test.ts",
+   "bytes": 3553,
+   "sha256": "ee38d66df1829dff23956e3838223447848d6cb7d806ed3c0649eab28f38ea83"
+  },
+  {
+   "ruta": "tests/terminalShellSeguro.test.ts",
+   "bytes": 3294,
+   "sha256": "1c0f7de3200fe68b6225dddc6c6454a975c833ea5d553bd08425a55ad4771810"
+  },
+  {
+   "ruta": "tests/texturas.test.ts",
+   "bytes": 6561,
+   "sha256": "55cbf64eb9342f068cd7621d93f2d692efb272ebe34e1f84794acac7c537938f"
+  },
+  {
+   "ruta": "tests/tmp_horma2.mjs",
+   "bytes": 708,
+   "sha256": "547abaa74df57ca5f8c2e692ca26e9c3fd7b202c1f6ff65bddc4a837c5e2aad2"
+  },
+  {
+   "ruta": "tests/tmp_resolve.mjs",
+   "bytes": 477,
+   "sha256": "e43169f1cbb4e4b422cc895852560d7f524748a824f3512e0e036175a6c66b0d"
+  },
+  {
+   "ruta": "tests/toolCallsTextuales.test.ts",
+   "bytes": 10518,
+   "sha256": "fec515c6146bf990cc1ba0c918be00dd6d61472c2ae135e66951309d4092c996"
+  },
+  {
+   "ruta": "tests/topeAdjuntos.test.ts",
+   "bytes": 9934,
+   "sha256": "6a44ad40fc17761242c18ba70434c66aa7ab9dd8f13bef10a76fd74d4b264cc7"
+  },
+  {
+   "ruta": "tests/trabajoFondo.test.ts",
+   "bytes": 7357,
+   "sha256": "70b2000e05d445c58c3c48bdc51b727206904d755a21aefece71c0120360d68a"
+  },
+  {
+   "ruta": "tests/trabajoNuevo1050.test.ts",
+   "bytes": 6408,
+   "sha256": "1049130c929c0737c6ff3b00231f7a7cf98aee7da816b3db365b1dfa1e005d87"
+  },
+  {
+   "ruta": "tests/trabajoSeguro.test.ts",
+   "bytes": 8070,
+   "sha256": "2851964d870d619426e41abf347531e3b58022de7684d21f5d46930577bc2396"
+  },
+  {
+   "ruta": "tests/transporteColaR8.test.ts",
+   "bytes": 5846,
+   "sha256": "452f31d4251500de23b930292eecdbe0f0931ebb7d5d588ec38f4621db8985b6"
+  },
+  {
+   "ruta": "tests/ttsErrores.test.ts",
+   "bytes": 19110,
+   "sha256": "f9481ee9144266792da072b2903bf18d9c548189b3ecd6b5fb2335aed6b0030e"
+  },
+  {
+   "ruta": "tests/turnoLargo.test.ts",
+   "bytes": 3019,
+   "sha256": "608ec8764a22fd728a69dab504c284741d33a4ebb2f6ba5904962ca19f00b846"
+  },
+  {
+   "ruta": "tests/unaListaDePuertos.test.ts",
+   "bytes": 9636,
+   "sha256": "ed9f3ce961d13f0f09f4e8a80f545bc528e311970dbb38c9074d08b9df8fa140"
+  },
+  {
+   "ruta": "tests/unificacionR44.test.ts",
+   "bytes": 5086,
+   "sha256": "e35829de72307da19b31a2e284d8a24d3bc43b3b3be73db75b391d2e3d530b16"
+  },
+  {
+   "ruta": "tests/unificadaCarga.test.ts",
+   "bytes": 4676,
+   "sha256": "329a1105a911262069912cac05202207b4410902cccc60c2ee7ce01cd3833bac"
+  },
+  {
+   "ruta": "tests/unificadaVisible1050.test.ts",
+   "bytes": 4401,
+   "sha256": "6be2acd9ac539de2756f6040da63884bcfaa3b7ce6542bb35fc1d8c583a96aa5"
+  },
+  {
+   "ruta": "tests/v1661_buclesYReloj.test.ts",
+   "bytes": 10878,
+   "sha256": "6ef8476f782bff9dbb0468aeb5aa8936a2feab33aeb40b1e55f3365981bc4523"
+  },
+  {
+   "ruta": "tests/validacionIntegradaR11.test.ts",
+   "bytes": 1642,
+   "sha256": "abe78e849749a1828f3c862a4087fd3fc879ec1e909116375d3f7a2fa4884327"
+  },
+  {
+   "ruta": "tests/validacionPortatilR13.test.ts",
+   "bytes": 2498,
+   "sha256": "15ae01b934724cafcdc9050dd88d06c00243d044ddeee871aca5f6dbc5fd3d2c"
+  },
+  {
+   "ruta": "tests/validadorAST.test.ts",
+   "bytes": 9596,
+   "sha256": "ac01e78ef81c161ba766dc216b5f77b70dba70a4bb1fcf2e9c55bdc6fcdcda20"
+  },
+  {
+   "ruta": "tests/vallasVivas.test.ts",
+   "bytes": 9997,
+   "sha256": "eb49871b1d8d6dbc101f4074a6ca80b28f47682f03df43b43095bb781a650a58"
+  },
+  {
+   "ruta": "tests/ventanaContexto.test.ts",
+   "bytes": 12087,
+   "sha256": "bf5ade23fd8f112d3fab1b4e50e87d3ca6f8748c9a3b0838c9682c5d94f45ad4"
+  },
+  {
+   "ruta": "tests/ventanaMensajes.test.ts",
+   "bytes": 6486,
+   "sha256": "d85b53bb6f2e62debb97cad353825ac658a38d2388e979c8d1f15f08b1fa5f3e"
+  },
+  {
+   "ruta": "tests/ventanillaSesion.test.ts",
+   "bytes": 5306,
+   "sha256": "acf117716e1dff4047c3d7541fd2d992fee2a70bf8b29e027f1163f271de013b"
+  },
+  {
+   "ruta": "tests/viaRapidaPreview.test.ts",
+   "bytes": 16185,
+   "sha256": "704c006a5d773ed97fa565c9d8b234663baa9fb1061a35bed8cb18da8114fb09"
+  },
+  {
+   "ruta": "tests/vistaMovil.test.ts",
+   "bytes": 3361,
+   "sha256": "a8280ef3119841b9a1cdf09a9051acdb13fcde45a8c3dbb23ba8c361620cfdc0"
+  },
+  {
+   "ruta": "tests/voz.test.ts",
+   "bytes": 14928,
+   "sha256": "74bab64d42ac44ac9b94950c20db879c786a4e3bc75148fe66d45d7e4106f445"
+  },
+  {
+   "ruta": "tests/vozPreviewR8.test.ts",
+   "bytes": 2175,
+   "sha256": "47aafbff1d4c7c8629e6b65cd967769b1c9da3880260126e36fec44b5363b141"
+  },
+  {
+   "ruta": "tests/watchdogTurno.test.ts",
+   "bytes": 8566,
+   "sha256": "1764ffe7cce819ab23705a9f2a9b060304f160827874ef15b1d91e2a98e8f171"
+  },
+  {
+   "ruta": "tests/zipDocx.test.ts",
+   "bytes": 19159,
+   "sha256": "2c6d98d3f903e78c3550bb8d0294257480154a63559cb4a68275285cae166449"
+  }
+ ]
+}

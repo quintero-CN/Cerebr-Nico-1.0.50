@@ -1,0 +1,11 @@
+# TITULO: Cómo se hace el pan, en 40 segundos
+# PERSONAJE: narrador | Narrador | sapi:Microsoft Sabina Desktop|vel 0|tono 0
+# PERSONAJE: nico | Nico | sapi:Microsoft Helena Desktop|vel 2|tono -12
+# ESCENA: mesa de madera con harina y agua, luz de tarde, foto realista | movimiento
+narrador: Todo empieza con harina, agua y sal.
+nico: ¿Y la levadura?
+narrador: También. Pero primero, las manos.
+# ESCENA: primer plano de manos amasando, masa elástica, luz cálida | movimiento
+narrador: Diez minutos de amasado hasta que la masa se despegue sola.
+# ESCENA: horno de barro abierto con el pan dorado, vapor, foto realista
+narrador: Y el horno hace el resto.

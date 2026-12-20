@@ -1,0 +1,17 @@
+{
+  "id": "06-look-documental",
+  "herramienta": "video_render",
+  "cuando": "Explicativo, entrevista, algo que tiene que verse limpio y creíble.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "final",
+    "efectos": {
+      "fundidoEntrada": 0.4,
+      "fundidoSalida": 0.4,
+      "contraste": 1.04,
+      "saturacion": 1.06,
+      "vineta": 0.25
+    }
+  },
+  "mirar": "Que el fundido de salida no se coma el último subtítulo."
+}

@@ -8,10 +8,10 @@ import type { Contenido } from '../server/pcerebroCerebro.ts';
 import { resolverDestinoPCerebro } from '../server/pcerebro.ts';
 
 const INFO = {
-  desktop: 'C:\\Users\\usuario\\Desktop',
-  documents: 'C:\\Users\\usuario\\Documents',
-  downloads: 'C:\\Users\\usuario\\Downloads',
-  temp: 'C:\\Users\\usuario\\AppData\\Local\\Temp',   // existe en el puente, NO permitida
+  desktop: 'C:\\Users\\BirdBox\\Desktop',
+  documents: 'C:\\Users\\BirdBox\\Documents',
+  downloads: 'C:\\Users\\BirdBox\\Downloads',
+  temp: 'C:\\Users\\BirdBox\\AppData\\Local\\Temp',   // existe en el puente, NO permitida
   ok: true,
 };
 const puente = async () => INFO;
@@ -25,7 +25,7 @@ test('write con texto: la acción pasa por el resolver REAL y queda confinada', 
   assert.equal(s?.tipo, 'accion');
   const a = aAccion(s!)!;
   assert.equal(a.path, 'Desktop\\nota.txt');
-  assert.equal(resolverDestinoPCerebro(a.path, INFO), 'C:\\Users\\usuario\\Desktop\\nota.txt');
+  assert.equal(resolverDestinoPCerebro(a.path, INFO), 'C:\\Users\\BirdBox\\Desktop\\nota.txt');
 });
 
 test('list sin nombre: la raíz que produce aAccion la acepta el resolver real', async () => {
@@ -33,11 +33,11 @@ test('list sin nombre: la raíz que produce aAccion la acepta el resolver real',
   const a = aAccion(s!)!;
   assert.equal(a.path, 'Desktop\\');
   const destino = resolverDestinoPCerebro(a.path, INFO);
-  assert.equal(destino.replace(/[\\/]+$/, ''), 'C:\\Users\\usuario\\Desktop');
+  assert.equal(destino.replace(/[\\/]+$/, ''), 'C:\\Users\\BirdBox\\Desktop');
 });
 
 test('el resolver real sigue confinando y rechazando lo que escapa', async () => {
-  assert.equal(resolverDestinoPCerebro('Documents\\sub\\a.txt', INFO), 'C:\\Users\\usuario\\Documents\\sub\\a.txt');
+  assert.equal(resolverDestinoPCerebro('Documents\\sub\\a.txt', INFO), 'C:\\Users\\BirdBox\\Documents\\sub\\a.txt');
   assert.throws(() => resolverDestinoPCerebro('Desktop\\..\\..\\Windows\\x.dll', INFO));
 });
 
@@ -308,7 +308,7 @@ test('C2 orden real con nombre sin comillas autoriza el vacío', async () => {
   const s = await proponerPCerebro(p, { puente, razonar: async () => json({ tipo: 'accion', intent: 'write', carpeta: 'Desktop', nombre: 'prueba-evo.txt' }) });
   assert.equal(s?.tipo, 'accion');
   assert.equal(aAccion(s!)?.content, '');
-  assert.equal(resolverDestinoPCerebro(aAccion(s!)!.path!, INFO), 'C:\\Users\\usuario\\Desktop\\prueba-evo.txt');
+  assert.equal(resolverDestinoPCerebro(aAccion(s!)!.path!, INFO), 'C:\\Users\\BirdBox\\Desktop\\prueba-evo.txt');
 });
 test('C2 orden negativa real sigue bloqueada aunque el nombre tenga punto', async () => {
   const p = 'generá un archivo llamado prueba-negativa.txt en el escritorio sin contenido pero no lo escribas';
@@ -356,7 +356,7 @@ test('C3 no inventa intención en consultas o referencias a archivos', async () 
 test('C3 orden completa se resuelve sin modelo y usa el resolver real', async () => {
   let llamadas=0; const s=await SES().resolver('generá un archivo llamado prueba-evo.txt en el escritorio sin contenido.',{puente:async()=>{llamadas++;return INFO;}});
   assert.equal(s?.tipo,'accion');assert.equal(aAccion(s!)?.content,'');assert.equal(llamadas,1);
-  assert.equal(resolverDestinoPCerebro(aAccion(s!)!.path!,INFO),'C:\\Users\\usuario\\Desktop\\prueba-evo.txt');
+  assert.equal(resolverDestinoPCerebro(aAccion(s!)!.path!,INFO),'C:\\Users\\BirdBox\\Desktop\\prueba-evo.txt');
 });
 test('C3 negativa explícita no genera propuesta ni consulta al puente', async () => {
   let llamadas=0;const s=await SES().resolver('generá un archivo llamado prueba-negativa.txt en el escritorio sin contenido pero no lo escribas',{puente:async()=>{llamadas++;return INFO;}});

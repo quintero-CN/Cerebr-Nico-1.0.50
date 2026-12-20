@@ -50,7 +50,7 @@ c("la cadena vacía sigue vacía", citarSiHaceFalta("") === "");
 console.log("\n2) `interpretar`: el .py pelado vuelve con su intérprete\n");
 
 {
-  const IT = "C:\\Users\\usuario\\Downloads\\CerebroNico-IDE-v2.0.0\\app\\runtime\\python-embed\\python.exe";
+  const IT = "C:\\Users\\BirdBox\\Downloads\\CerebroNico-IDE-v2.0.0\\app\\runtime\\python-embed\\python.exe";
   const salida = interpretarComando("scripts\\hindsight_daemon.py --port 5100", IT);
   c("★ se pone el intérprete delante del .py", salida.startsWith(IT), salida);
   c("y el .py queda citado (es lo que el .bat hacía a mano)", /"scripts\\hindsight_daemon\.py"/.test(salida), salida);
@@ -71,7 +71,7 @@ for (const s of SERVICIOS_VENTANA) {
     id: s.id,
     comando: interpretarComando(s.comando, "C:\\runtime\\python-embed\\python.exe"),
     carpeta: "C:\\Cerebronico\\logs\\arranque",
-    raizProyecto: "C:\\Users\\usuario\\Downloads\\CerebroNico-IDE-v2.0.0\\app",
+    raizProyecto: "C:\\Users\\BirdBox\\Downloads\\CerebroNico-IDE-v2.0.0\\app",
     plataforma: "win32",
     comSpec: "C:\\Windows\\System32\\cmd.exe",
     sep: "\\",

@@ -1,0 +1,14 @@
+{
+  "id": "01-fundido-clasico",
+  "herramienta": "video_render",
+  "cuando": "Todas las fronteras entre escenas, sin pensarlo. Es el valor por defecto que no cansa.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "proxy",
+    "transicion": {
+      "nombre": "fade",
+      "duracion": 0.5
+    }
+  },
+  "mirar": "Que ninguna frontera quede en `omitidas`. Si quedan, el guion no tiene aire: pausá la escena."
+}

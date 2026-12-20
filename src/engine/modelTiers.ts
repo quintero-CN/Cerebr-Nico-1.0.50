@@ -965,10 +965,14 @@ export function buildOllamaOptions(
  * Preferencias explícitas de salida se conservan. No recorta historial/archivos.
  */
 export function buildChatOllamaOptions(modelName:string,temperature:number|undefined,cores:number,ramGb?:number):Record<string,unknown>{
+  const perf=getModelProfile(modelName,ramGb);
   const opts=buildOllamaOptions(modelName,temperature,cores,ramGb);
-  if(getModelProfile(modelName,ramGb).remote)return opts;
-  opts.num_ctx=4096;
-  if(typeof PREFERENCIA_MOTOR.numPredict!=='number')opts.num_predict=(getModelProfile(modelName,ramGb).paramsB ?? 4)<=1 ? 256 : 512;
+  if(perf.remote)return opts;
+  // R15-CANAL-2 · en tiny/micro el chat no necesita 4096 de ventana para un
+  // turno corto, y cada token de prompt se paga en CPU. 2048/256 baja el
+  // prefill a la mitad sin tocar a los modelos capaces.
+  opts.num_ctx=perf.tier==='tiny' ? 2048 : 4096;
+  if(typeof PREFERENCIA_MOTOR.numPredict!=='number')opts.num_predict=(perf.paramsB ?? 4)<=2 ? 256 : 512;
   return opts;
 }
 
@@ -1003,11 +1007,17 @@ export function trimMessagesToBudget<T extends { role?: string; content?: string
   const droppedMessages: T[] = rest.slice(0, rest.length - kept.length);
 
   // Último recurso: truncar mensajes larguísimos (un archivo pegado entero)
+  // R20 · SOLO SI NO ENTRA. Antes se truncaba por mensaje con
+  // `budget / max(2, kept.length)`: con UN mensaje de 9.000 caracteres y un
+  // presupuesto de 11.287 lo partía al medio igual (9.000 < 11.287), y el
+  // usuario veía «[…recortado…]» en un turno que entraba holgado. Un recorte
+  // que no hacía falta es una pérdida silenciosa disfrazada de prudencia.
   let truncated = false;
-  const perMessage = Math.max(800, Math.floor(budgetChars / Math.max(2, kept.length)));
+  const totalKept = size([...system, ...kept]);
+  const perMessage = Math.max(800, Math.floor(budgetChars / Math.max(1, kept.length)));
   const fixed = kept.map((m) => {
     const c = m.content || "";
-    if (c.length > perMessage) {
+    if (totalKept > budgetChars && c.length > perMessage) {
       truncated = true;
       return { ...m, content: c.slice(0, perMessage) + "\n\n[…recortado para no saturar el contexto del modelo local…]" };
     }

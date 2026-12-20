@@ -4,7 +4,7 @@
 > ideas para perfeccionar CerebroNico».
 > **Estado del caso `dsh`:** NO analizable. Los volúmenes
 > `dsh-latest-windows-x64.7z.001/.002/.003` no existen en el disco (búsqueda
-> recursiva en `C:\Users\usuario\Downloads\*.7z*` → solo `app.7z`, `v2.0\*.7z.00x`).
+> recursiva en `C:\Users\BirdBox\Downloads\*.7z*` → solo `app.7z`, `v2.0\*.7z.00x`).
 > `7z` no está instalado; `tar.exe` de Windows no lee 7-Zip. Llegaron al editor
 > como texto pegado por chat, no como archivos reales.
 > Lo que este documento hace en su lugar: contrastar el estado MEDIDO de

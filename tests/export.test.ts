@@ -86,7 +86,7 @@ function t2_herramientas(): void {
   const completa = evaluarHerramientas({
     nodeVersion: "v22.21.1",
     javaVersion: "openjdk version 17.0.9",
-    androidHome: "C:\\Users\\usuario\\AppData\\Local\\Android\\Sdk",
+    androidHome: "C:\\Users\\BirdBox\\AppData\\Local\\Android\\Sdk",
     plataformasSdk: ["android-34", "android-36"],
     tieneGradle: true,
     tieneAdb: true,

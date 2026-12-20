@@ -1,0 +1,15 @@
+{
+  "id": "04-tutorial-barrido",
+  "herramienta": "video_render",
+  "cuando": "Tutorial o lista de pasos. El barrido marca 'siguiente punto' sin dramatismo.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "proxy",
+    "transicion": {
+      "nombre": "wipeleft",
+      "duracion": 0.22,
+      "modo": "estricto"
+    }
+  },
+  "mirar": "En modo estricto, si falla es porque falta silencio: es un dato del guion, no del render."
+}

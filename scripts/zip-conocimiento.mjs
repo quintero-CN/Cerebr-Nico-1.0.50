@@ -4,8 +4,8 @@ import path from "node:path";
 import zlib from "node:zlib";
 import crypto from "node:crypto";
 
-const SRC = "C:/Users/usuario/Downloads/CN-cerebro-vacio";
-const ZIP = "C:/Users/usuario/Downloads/CN-cerebro-vacio.zip";
+const SRC = "C:/Users/BirdBox/Downloads/CN-cerebro-vacio";
+const ZIP = "C:/Users/BirdBox/Downloads/CN-cerebro-vacio.zip";
 
 function crc32(buf) {
   let c, crc = 0xffffffff;

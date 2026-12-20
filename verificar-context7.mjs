@@ -62,7 +62,7 @@ function citarParaCmd(arg) {
 // ── Arranque con el MISMO camino que el módulo ──────────────────────────────
 const COMANDO = "npx";
 const ARGS = ["-y", "@upstash/context7-mcp"];
-const RAIZ = "C:\\Users\\usuario\\Downloads\\untitled";
+const RAIZ = "C:\\Users\\BirdBox\\Downloads\\untitled";
 
 const resuelto = resolverEjecutableWindows(COMANDO);
 let comandoFinal = resuelto || COMANDO;

@@ -89,7 +89,9 @@
     "electron:bin": "node scripts/electron-bin.mjs",
     "prep:sdk": "node scripts/preparar-sdk.mjs",
     "predist": "node scripts/preflight-dist.cjs && node scripts/preparar-python-embed.mjs && npm run build",
-    "test:parche-ollama": "tsx tests/parcheComunicacion1050.test.ts"
+    "test:parche-ollama": "tsx tests/parcheComunicacion1050.test.ts",
+    "canal:r15": "node scripts/canal-local-r15.mjs",
+    "test:canal:r15": "tsx tests/canalLocalR15.test.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",
@@ -147,6 +149,7 @@
       "package.json",
       "node_modules/**/*",
       "agent_bridge_5000.py",
+      "puente_operaciones_r12.py",
       "scripts/cerebro_motor.py",
       "scripts/hindsight_daemon.py",
       "scripts/creador_daemon.py",

@@ -91,7 +91,7 @@ const CLAVE_OR = "sk-or-v1-" + "0123456789abcdef".repeat(4); // 64 hex, forma re
     comprobar("la reafirmación carga la cuenta de lo callado", /×18 repetida\(s\) en silencio/.test(gritos[1] || ""), gritos[1]);
     comprobar("y el cuerpo sigue sanitizándose igual (el eco calla, no censura)", !String(G.sanearInit(init).body).includes(CLAVE_OR));
     // Otro hecho (otra regla/otro destino) sí tiene que oírse.
-    const otro = { method: "POST", body: JSON.stringify({ model: "m", messages: [{ role: "user", content: "mi ruta es C:\\Users\\usuario\\secreto.txt" }] }) } as unknown as RequestInit;
+    const otro = { method: "POST", body: JSON.stringify({ model: "m", messages: [{ role: "user", content: "mi ruta es C:\\Users\\BirdBox\\secreto.txt" }] }) } as unknown as RequestInit;
     const antes = gritos.length;
     G.sanearInit(otro);
     comprobar("★ un hallazgo DISTINTO se anuncia de inmediato (el eco no es mordaza)", gritos.length === antes + 1, `gritos=${gritos.length - antes}`);

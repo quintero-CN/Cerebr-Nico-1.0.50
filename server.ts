@@ -1,3 +1,4 @@
+console.info("[pc-build] R15-CANAL-2 2026-12-18 · contexto local podado, modo liviano por perfil");
 import {fuentesBrowser} from './server/entradasBrowser';
 import {contextoCalidadR47} from './src/engine/calidadJuegoR47';
 import {contextoTexturas} from './src/engine/manualTexturas';
@@ -15,7 +16,7 @@ import {incorporarAclaracionesR10} from './server/aclaracionesR10';
 import {permisoPCR12,esCarrilEditorR12,seleccionarEditorR12,PROTOCOLO_EDITOR_R12} from "./server/editorInternoR12"; import { GuardLecturasFallidasR11 } from "./src/engine/guardiaTrabajoR11"; import { registrarControlPCerebro, motivoBloqueoPCerebro, turnoPCerebro, escribirPCChat, esHerramientaInternaDirecta, esPedidoAccionNativo } from "./server/pcerebroControl";
 import { registrarRutasPCerebro } from "./server/routers/pcerebro";
 import { esRechazoLongitudPCerebro, comprobarPresupuestoPCerebro } from "./server/pcerebroVerificacion";
-import { envolverStreamLocal, registrarControlLocal, esChatLigeroLocal, requiereDespachoPCChat, requiereDespachoDirectoR17, atenderChatLocal } from "./server/perfilLocal"; import { crearFetchLocal, puntoSeguroLocal } from "./server/inferenciaLocal";
+import { envolverStreamLocal, registrarControlLocal, esChatLigeroLocal, requiereDespachoPCChat, requiereDespachoDirectoR17, atenderChatLocal } from "./server/perfilLocal"; import { crearFetchLocal, puntoSeguroLocal } from "./server/inferenciaLocal"; import {pedirAlPuente} from "./server/puenteCliente";
 import { validarRespuestaLocal } from './server/salidaLocal'; import {normalizarRespuestaOllama,herramientasConPlan,ProgresoOllama,requiereRamLocal} from './server/protocoloOllama';
 import {sesionNavegacionHoja,resultadoHojaCorrecto,registrarHojaRuta,validarPasoHoja,registrarPasoHoja,planGuardado,hayHoja,motivoHoja,restaurarPlanEnMesa} from './server/hojaRutaPersistente';
 import { firmaArgsOllama } from "./server/firmaArgsOllama";
@@ -273,6 +274,16 @@ import {
   ES_HERRAMIENTA_DOCUMENTOS,
   ejecutarHerramientaDocumentos,
 } from "./src/engine/packDocumentos";
+// R22-NATIVO · VIDEO Y AUDIO — las 21 herramientas del taller de R22 dejan de
+// vivir solo en el CLI (`npx tsx scripts/video-herramientas.ts`) y pasan a ser
+// herramientas del motor: mismo registro, mismo despacho, misma raíz de obra
+// confirmada que `write_file`. El criterio sigue en `src/engine/video/*` y el
+// mundo en `scripts/video-mundo.ts`; acá solo se registra y se despacha.
+import {
+  registrarPackVideo,
+  ES_HERRAMIENTA_VIDEO,
+  ejecutarHerramientaVideo,
+} from "./src/engine/packVideo";
 // v1.23.0 · COMPLETITUD — contraste plan ↔ manifiesto ↔ disco para el acta.
 import { rutasMencionadasEnPlan, verificarCompletitud, informeCompletitud } from "./src/engine/completitud";
 // v1.23.0 · PUERTAS DE OBRA — la política de puertas del quirófano (compilación
@@ -1554,28 +1565,26 @@ const BRIDGE_URL = `http://127.0.0.1:${WORKER_PORT}`;
 // lo pasa al puente por ACCESS_TOKEN + lo envía en la cabecera de cada llamada.
 const BRIDGE_TOKEN = nodeCrypto.randomBytes(18).toString("hex");
 async function bridgeFetch(path: string, body?: any, timeoutMs = 12000): Promise<any> {
-  const freno = motivoBloqueoPCerebro(true); if (freno) return {ok:false,error:freno}; if(path==="/api/fs/write" && String(body?.path||"").replace(/\\/g,"/").replace(/\/[^/]*$/, "").toLowerCase()===String(PROJECT_ROOT).replace(/\\/g,"/").replace(/\/+$/, "").toLowerCase()) return {ok:false,error:"No se escriben archivos sueltos en la raíz de datos; creá una carpeta de proyecto."};
-  const controller = new AbortController();
-  let t:ReturnType<typeof setTimeout>|undefined;
-  try {
-    if (turnoPCerebro() && motivoBloqueoPCerebro(true) === null) {const deps=depsPuente();if(!deps)throw new Error('Gestor del puente no disponible.');await asegurarPuenteAutomatico(deps);const bloqueo=motivoBloqueoPCerebro(true);if(bloqueo)throw new Error(bloqueo);}
-    t=setTimeout(() => controller.abort(),timeoutMs);
-    const res = await fetch(`${BRIDGE_URL}${path}`, {
-      method: body !== undefined ? "POST" : "GET",
-      headers: { "Content-Type": "application/json", "X-Cerebro-Token": BRIDGE_TOKEN },
-      body: body !== undefined ? JSON.stringify(body) : undefined,
-      signal: turnoPCerebro() ? AbortSignal.any([controller.signal, turnoPCerebro()!.control.signal]) : controller.signal,
-    });
-    const datos = await res.json();
-    if(path!=="/api/health" || !res.ok || !(datos?.ok===true||datos?.success===true)) console.log(`[pc-rutas] puente rutaHttp=${path} HTTP=${res.status} ok=${datos?.ok === true || datos?.success === true}`);
-    if (!res.ok) return { ...datos, ok: false, error: datos?.error || `HTTP ${res.status}` };
-    return datos;
-  } catch (err: any) {
-    console.warn(`[pc-rutas] puente rutaHttp=${path} fallo=${err?.name || "Error"}`);
-    return { ok: false, error: `Puente 5000 no disponible (${err?.message || "conexión fallida"})` };
-  } finally {
-    clearTimeout(t);
+  // /api/health no se frena por el modo PC: el saludo del puente tiene que poder
+  // contestar aunque el control esté cerrado, o un puente vivo se lee como caído.
+  if(path!=="/api/health"){const freno = motivoBloqueoPCerebro(true); if (freno) return {ok:false,error:freno};}
+  if(path==="/api/fs/write" && String(body?.path||"").replace(/\\/g,"/").replace(/\/[^/]*$/, "").toLowerCase()===String(PROJECT_ROOT).replace(/\\/g,"/").replace(/\/+$/, "").toLowerCase()) return {ok:false,error:"No se escriben archivos sueltos en la raíz de datos; creá una carpeta de proyecto."};
+  // R20-PUENTE · un puente que se cae un instante ya no rompe el turno: se
+  // reintenta lo repetible (leer/listar/info/escribir el mismo contenido) con
+  // espera corta y, antes del segundo intento, se re-asegura el puente UNA vez.
+  // /api/exec y /api/fs/delete NUNCA se repiten: dos veces es ejecutar dos veces.
+  const deps = turnoPCerebro() && motivoBloqueoPCerebro(true) === null ? depsPuente() : null;
+  if (deps) {
+    await asegurarPuenteAutomatico(deps);
+    const bloqueo = motivoBloqueoPCerebro(true);
+    if (bloqueo) throw new Error(bloqueo);
   }
+  const r = await pedirAlPuente({
+    url: BRIDGE_URL, path, token: BRIDGE_TOKEN, body, timeoutMs,
+    senal: turnoPCerebro()?.control.signal,
+    reparar: async () => { const d = depsPuente(); if (d) await asegurarPuenteAutomatico(d); },
+  });
+  return r.ok ? r.datos : { ok: false, error: r.error };
 }
 // ============================================================
 // AGENTE: llamada a herramientas (tool calling) para Ollama
@@ -1675,13 +1684,14 @@ const AGENT_TOOLS = [
     type: "function",
     function: {
       name: "update_task",
-      description: "Actualizar el estado de una tarea del plan",
+      description: "Actualizar una tarea del plan. completed exige acciones correctas registradas; usa los IDs evidencia_accion devueltos por herramientas. Escritura y verificación pueden citar acciones distintas. Un rechazo indica lo que falta: no repitas formatos sin nueva evidencia.",
       parameters: {
         type: "object",
         properties: {
           task_id: { type: "string", description: "identificador de la tarea" },
           status: { type: "string", enum: ["pending", "in_progress", "completed"] },
-          evidencia: { type: "string", description: "Para completed, cita la herramienta y ruta/comando correctos registrados para esta tarea; una promesa no es prueba." },
+          evidencia: { type: "string", description: "Para completed explica el cumplimiento y cita herramientas/rutas; no basta una promesa." },
+          acciones_evidencia: {type:"array",items:{type:"string"},description:"IDs evidencia_accion de acciones correctas de esta misma hoja/revisión. Permite asociar explícitamente a esta tarea una acción que se asignó automáticamente a otra."},
         },
         required: ["task_id", "status"],
       },
@@ -1840,6 +1850,10 @@ registerBuiltinPacks();
 registrarPackTerminal();
 // v1.71.0 · DOCUMENTOS: generar_pdf / generar_docx / generar_xlsx.
 registrarPackDocumentos();
+// R22-NATIVO · VIDEO Y AUDIO: motor_estado, video_pista_*, audio_*, video_render,
+// video_adaptar… (21 herramientas). Se registran como pack BUILTIN «video»: no
+// gastan los huecos reservados a los packs externos/MCP.
+registrarPackVideo();
 // v1.0.20 · RUTAS: `contexto_rutas` y `abrir_proyecto` — dos llamadas baratas
 // (pocos tokens de entrada/salida) para que el modelo NO tenga que combinar
 // cuatro consultas ni adivinar dónde escribe. Sobreviven al recorte de modelos chicos.
@@ -1992,7 +2006,17 @@ process.once("exit", () => { try { cerrarTodosMcp(); } catch {} });
  */
 function getToolsForModel(_modelName: string, pcMode: boolean, _declarado?: ModelProfile, capacidad?: CapacidadHerramientasOllama): any[] {
   if (capacidad && capacidad.herramientas !== true) return []; // Capacidad del protocolo, no permiso. No recorte por nombre.
-  return toOllamaTools(getActiveToolSpecs({pcMode,vision:capacidad?.vision ?? true,network:pcMode && process.env.OFFLINE_MODE !== "1",git:true,sandbox:true}).filter(s=>!s.pack.startsWith("ext:")||openExtensionPanels.has(s.pack.slice(4))));
+  const specs = getActiveToolSpecs({pcMode,vision:capacidad?.vision ?? true,network:pcMode && process.env.OFFLINE_MODE !== "1",git:true,sandbox:true});
+  const perfil = _declarado || getProfile(_modelName);
+  // R17-CATALOGO: el tope de modelo pequeño existía en toolRegistry pero este
+  // camino lo salteaba: un 1.7B recibía el registro entero (114 herramientas).
+  // Se aplica antes del manual y del transporte; la selección por tarea viene
+  // después, en planDeAbordaje.filtrar.
+  const base = perfil.toolCapable && perfil.paramsB !== null ? selectToolsForModel(specs, perfil) : specs;
+  // Las manos PC no son HUESO_DE_OBRA: si el tope las dejó afuera, se reponen
+  // sólo las cinco esenciales, sin duplicar ni habilitar permisos nuevos.
+  const completas = completarHerramientasPC(base, specs, pcMode);
+  return toOllamaTools(completas.filter(s=>!s.pack.startsWith("ext:")||openExtensionPanels.has(s.pack.slice(4))));
 }
 
 function isVisionModelName(modelName: string): boolean {
@@ -2802,7 +2826,8 @@ async function executeToolCall(name: string, args: any): Promise<string> {
   try {
     let salida = await executeToolCallInterno(name, args);
     try {const d=JSON.parse(salida);if(!resultadoHojaCorrecto(d))salida=JSON.stringify({...d,ok:false});} catch { /* conservar resultados de texto del despachador */ }
-    registrarPasoHoja(name,args,salida);
+    const evidenciaAccionR12=registrarPasoHoja(name,args,salida);
+    if(evidenciaAccionR12){try{const dato=JSON.parse(salida);if(dato&&typeof dato==='object'&&!Array.isArray(dato))salida=JSON.stringify({...dato,evidencia_accion:evidenciaAccionR12});}catch{/* conservar texto del despachador */}}
     anotarHerramienta(name, salida, String(args?.command ?? args?.cmd ?? args?.comando ?? args?.instruccion ?? "").trim());
     return salida;
   } catch (e: any) {
@@ -2861,6 +2886,13 @@ async function executeToolCallInterno(name: string, args: any): Promise<string> 
     if (name === "generar_textura") return ejecutarTextura(args, PORT, process.env.ACCESS_TOKEN);
     if (ES_HERRAMIENTA_DOCUMENTOS(name)) {
       return ejecutarHerramientaDocumentos(name, args, { resolverRutaSegura: resolveSafePath });
+    }
+    // R22-NATIVO · VIDEO Y AUDIO — la raíz es la MISMA obra confirmada que usa
+    // `write_file` (`resolveSafePath(".")`): si no hay obra abierta, lanza y la
+    // herramienta devuelve {ok:false} con el motivo. Nunca escribe en la
+    // carpeta de instalación.
+    if (ES_HERRAMIENTA_VIDEO(name)) {
+      return ejecutarHerramientaVideo(name, args, { resolverRaizObra: () => resolveSafePath(".") });
     }
 
     // SERVIDORES MCP (v1.0.28) — las herramientas de mcp_servers.json se
@@ -3589,10 +3621,20 @@ async function callOllamaNonStreaming(
   for (let attempt = 0; attempt < maxAttempts; attempt++) {
     if (isAborted()) return null;
     const controller = new AbortController();
-    const cancelId = setInterval(() => { if (isAborted()) controller.abort(); }, 100);
+    // R19-COLGADO: el vigilante de cancelación nace DENTRO del try. Antes nacía
+    // antes y, si algo lanzaba entre el setInterval y el try (pasó con
+    // controlPensamientoOllama: ReferenceError en un banco de pruebas), el
+    // intervalo de 100 ms quedaba vivo para siempre y el proceso NUNCA salía:
+    // `npm run validar` se quedaba esperando a un hijo que ya había terminado de
+    // probar y no terminaba de morir. Un temporizador con dueño incierto es un
+    // cuelgue silencioso.
+    let cancelId: any = null;
     // CLOUD-R5: EOF, error o Detener; sin plazo artificial de inferencia.
     const timeoutId = undefined;
+    const thinkAgente = controlPensamientoOllama(model);
+    if (thinkAgente.think !== undefined) console.info(`[pc-agente-R16] modelo=${model} think=${thinkAgente.think}`);
     try {
+      cancelId = setInterval(() => { if (isAborted()) controller.abort(); }, 100);
       const res = await fetch(`${targetUrl}/api/chat`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -3603,6 +3645,10 @@ async function callOllamaNonStreaming(
           stream: false,
           // keep_alive: deja el modelo cargado en RAM (evita recargas lentas que cuelgan la UI)
           keep_alive: getProfile(model).keepAlive,
+          // R16: el carril de agente tambien apaga el pensamiento cuando el
+          // inventario declara el interruptor. Sin esto qwen3:1.7b razonaba
+          // minutos con 15 contratos y la UI parecia colgada.
+          ...(thinkAgente as any),
           ...(herramientas.length ? { tools: herramientas } : {}),
           // v2.0 — el bucle de agente usa las mismas opciones por perfil que el
           // streaming: contexto y tope de salida acordes al tamaño del modelo.
@@ -3628,7 +3674,7 @@ async function callOllamaNonStreaming(
       if (attempt < maxAttempts - 1) await sleepMs(150 * (attempt + 1));
     } finally {
        clearTimeout(timeoutId);
-       clearInterval(cancelId);
+       if (cancelId !== null) clearInterval(cancelId);
     }
   }
   if (lastErr) console.warn(`Ollama (agente) no disponible en ${targetUrl}:`, lastErr.message);
@@ -3702,7 +3748,13 @@ async function cuerpoBucleAgente(
   // nombre del modelo no cambia dentro del turno; si Ollama no lo reporta queda
   // null y no se inventa nada (esa es la diferencia entre techo y capricho).
   const contextoRealModelo = await contextoDeclaradoDeOllama(targetUrl, model, fetchImpl);
-  let maxSteps = PASOS_BASE; // v1.16.0: crece con el plan, topado por bucleAutonomo
+  // R15-CANAL-2 · un tiny/micro no gana nada con 10 pasos de agente: cada paso
+  // es una inferencia NO-streaming y la UI no recibe un solo token hasta que
+  // termina el bucle entero. Dos pasos alcanzan para un turno corto y acotan la
+  // espera; los modelos capaces conservan PASOS_BASE.
+  const perfilBucle = getProfile(model);
+  const topePasosChico = perfilBucle.tier === "tiny" || perfilBucle.tier === "micro";
+  let maxSteps = topePasosChico ? 2 : PASOS_BASE; // v1.16.0: crece con el plan, topado por bucleAutonomo
   const plan: TareaPlan[] = planGuardado();
   restaurarPlanEnMesa(plan,onTask);
   const progresoO = new ProgresoOllama(); const catalogoPrevioR7=tools; tools=herramientasConPlan(tools||AGENT_TOOLS,AGENT_TOOLS); heredarCatalogoLocal(catalogoPrevioR7,tools);
@@ -3798,6 +3850,7 @@ async function cuerpoBucleAgente(
 
   for (let step = 0; step < maxSteps; step++) {
     if (!await puntoSeguroLocal(isAborted)) return null;
+    console.info(`[pc-agente-R15] modelo=${model} paso=${step + 1}/${maxSteps} mensajes=${messages.length} herramientas=${(tools || AGENT_TOOLS).length} stream=false`);
     messages.push(...incorporarAclaracionesR10(turnoPCerebro()?.id));
 
     const resp = await callOllamaNonStreaming(targetUrl, model, messages, temperature, isAborted, vigilanteO.seguidos >= UMBRAL_SIN_HERRAMIENTAS ? [] : tools || AGENT_TOOLS, fetchImpl, opcionesSolicitadas);
@@ -9651,6 +9704,17 @@ registrarControlLocal(app, sandboxAuthorized); app.post("/api/ai/stream", envolv
           return carrilEditorR12 ? seleccionarEditorR12(disponibles) : disponibles; // Carril interno separado del permiso PC.
 
         },
+        // R17-CATALOGO: la selección por tarea se aplica al conjunto REAL del
+        // turno, antes del manual y del transporte. Antes sólo se usaba dentro
+        // de prepararCatalogoLocal, después de que el manual ya había nombrado
+        // las 114 herramientas. En local se paga en prefill; en nube no se toca.
+        filtrar: (lista: any[]) => {
+          if (turnoPCerebro()?.localVerificado !== true || carrilEditorR12) return lista;
+          const pedido = String(prompt || "");
+          const porTarea = seleccionarHerramientasSesion(lista, pedido, pcMode);
+          if (porTarea.length !== lista.length) console.info(`[pc-herramientas-R17] catalogo=${lista.length} porTarea=${porTarea.length} pedidoChars=${pedido.length} transporte=mismo-conjunto`);
+          return porTarea;
+        },
         ejecutables: getAllToolNames(),
         descripcionDe: (n: string) => getToolSpec(n)?.description,
         esExterna: (n: string) => esPackExterno(getToolSpec(n)?.pack || ""),
@@ -10961,7 +11025,11 @@ registrarControlLocal(app, sandboxAuthorized); app.post("/api/ai/stream", envolv
       // modelo de 250 MB entre al bucle de agente y deje la UI sin responder.
       const profile = getProfile(modelForOllama);
 
-      const localLiviano = false; // conservar las opciones explícitas y el historial de esta sesión
+      // R15-CANAL-2 · un modelo tiny/micro en una PC de 8 GB NO puede pagar
+      // el system completo + 6 turnos: en CPU eso son minutos de prefill antes
+      // del primer token. El modo liviano ya existía pero estaba clavado en
+      // false; ahora lo decide el perfil medido (tier/RAM), no una suposición.
+      const localLiviano = modoLivianoLocal(profile, RAM_GB);
       const sysLivianoLocal =
         `Eres el asistente de CerebroNico. Respondé de forma clara, breve y útil, en el mismo idioma del usuario. ` +
         `Hoy es ${fechaDelSistema}, ${horaDelSistema}.`;
@@ -11040,7 +11108,16 @@ registrarControlLocal(app, sandboxAuthorized); app.post("/api/ai/stream", envolv
       const turnosHistOllama = localLiviano
         ? Math.min(profile.historyTurns, 2)
         : profile.historyTurns;
-      for (const h of fullHistory) messagesPayload.push({ ...h });
+      // R15-CANAL-2 · ESTA PODA ANTES NO SE EJECUTABA: los dos presupuestos se
+      // calculaban y el bucle empujaba TODO el historial igual. En una sesión
+      // larga, qwen3:1.7b pagaba el prompt entero en CPU antes de emitir un
+      // carácter y la UI parecía colgada. Ahora se recorta de verdad, dejando
+      // el system y los turnos más recientes.
+      const systemEfectivoChars = String(localLiviano ? sysLivianoLocal : (consolidatedSystemInstruction || "")).length;
+      const presupuestoHistorialOllama = Math.max(500, presupuestoCharsOllama - systemEfectivoChars - String(fullUserPrompt || "").length);
+      const podaHistorial = trimMessagesToBudget(fullHistory, presupuestoHistorialOllama, turnosHistOllama);
+      for (const h of podaHistorial.messages) messagesPayload.push({ ...h });
+      console.info(`[pc-contexto-R15] modelo=${modelForOllama} liviano=${localLiviano} historialEntrada=${fullHistory.length} historialEnviado=${podaHistorial.messages.length} descartados=${podaHistorial.dropped} charsHistorial=${podaHistorial.messages.reduce((n:number,m:any)=>n+String(m.content||"").length,0)} presupuesto=${presupuestoHistorialOllama} systemChars=${systemEfectivoChars} turnoChars=${String(fullUserPrompt||"").length}`);
 
       const userMsg: any = {
         role: "user",

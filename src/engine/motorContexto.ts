@@ -872,18 +872,32 @@ function huellaDelArbol(raiz: string): HuellaDelArbol {
     }
   }
   const medidas = medirArchivos(raiz, candidatas);
+  // v1.0.51 · EL TECHO NO PUEDE ELEGIR QUÉ CÓDIGO SE MIRA. El corte a MAX_ARCHIVOS
+  // se hacía en el orden del recorrido, así que un archivo nuevo en `docs/` o
+  // `vendor/` podía dejar fuera `src/main.tsx` y el impacto se calculaba sobre un
+  // retrato incompleto SIN decirlo (el `parcial` avisaba del corte, no de qué se
+  // perdió). Con dos archivos nuevos bastó para romperlo. Ahora el código manda:
+  // primero las carpetas de fuente y de pruebas, después el resto, conservando el
+  // orden relativo dentro de cada grupo.
+  const PRIORIDAD = ["src/", "server/", "scripts/", "tests/", "core-agent/", "electron-main", "preload"];
+  const rangoDe = (ruta: string): number => {
+    const i = PRIORIDAD.findIndex((p) => ruta.startsWith(p));
+    return i < 0 ? PRIORIDAD.length : i;
+  };
+  const ordenadas = candidatas
+    .map((ruta, i) => ({ ruta, m: medidas[i], i }))
+    .sort((a, b) => rangoDe(a.ruta) - rangoDe(b.ruta) || a.i - b.i);
   const candidatos: Candidato[] = [];
   let parcial = false;
-  for (let i = 0; i < candidatas.length; i++) {
-    const m = medidas[i];
+  for (const { ruta, m } of ordenadas) {
     if (!m) continue; // ilegible hasta para medir: no existe para el retrato
-    entradas.push(`${candidatas[i]}|${m.bytes}|${m.mtime}`);
+    entradas.push(`${ruta}|${m.bytes}|${m.mtime}`);
     if (m.bytes > MAX_BYTES_POR_ARCHIVO) continue; // se cuenta, no se abre
     if (candidatos.length >= MAX_ARCHIVOS) {
       parcial = true;
       continue;
     }
-    candidatos.push({ ruta: candidatas[i], bytes: m.bytes });
+    candidatos.push({ ruta, bytes: m.bytes });
   }
   let git = "";
   try {

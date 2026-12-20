@@ -1,0 +1,29 @@
+{
+  "id": "10-limpieza-voz",
+  "herramienta": "audio_procesar",
+  "cuando": "Antes de cualquier render: la voz cruda de micrófono de mesa.",
+  "argumentos": {
+    "archivo": "voz/e01-l01.wav",
+    "fx": {
+      "altaPasada": 90,
+      "bajaPasada": 12000,
+      "puerta": {
+        "umbralDb": -42,
+        "cierreMs": 180
+      },
+      "compresor": {
+        "umbralDb": -18,
+        "ratio": 3,
+        "ataqueMs": 8,
+        "releaseMs": 180
+      },
+      "normalizacion": {
+        "iLufs": -16,
+        "tpDb": -1.5
+      },
+      "fundidoEntrada": 0.05,
+      "fundidoSalida": 0.08
+    }
+  },
+  "mirar": "Loudness final ≈ −16 LUFS y pico ≤ −1,5 dBTP (`audio_medir`)."
+}

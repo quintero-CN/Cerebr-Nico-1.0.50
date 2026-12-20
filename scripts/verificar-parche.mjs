@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 
 const ESPERADO_POR_DEFECTO = '994ed106846109a175fda81834a0e1123c53fd12e57204aee61ce96031216750';
-const ZIP_POR_DEFECTO = 'C:/Users/usuario/Downloads/CerebroNico-IDE-v2.3.14-PARCHE.zip';
+const ZIP_POR_DEFECTO = 'C:/Users/BirdBox/Downloads/CerebroNico-IDE-v2.3.14-PARCHE.zip';
 
 const zip = process.argv[2] || ZIP_POR_DEFECTO;
 const esperado = (process.argv[3] || ESPERADO_POR_DEFECTO).toLowerCase();
