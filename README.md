@@ -17,7 +17,7 @@
 
 ---
 
-**Entrega PC 1.0.50:** consulta `LEEME-PRIMERO.txt` y `ESTADO-ENTREGA-1.0.50.md`. Las referencias GitHub que siguen son del repositorio previo, no una publicación nueva.
+**Entrega PC 1.0.50 (CN1050):** consulta `LEEME-PRIMERO.txt`, `LEEME-COMPLETO-R22.md` y `ESTADO-ENTREGA-1.0.50.md`. Repositorio actual: **https://github.com/quintero-CN/Cerebr-Nico-1.0.50** (rama `main`). Las referencias a `cerebrocn-afk/Cerebr-Nico-V1.0.49` que siguen son del repositorio previo.
 
 ## 📋 Tabla de Contenidos
 
@@ -29,6 +29,7 @@
 - [Proveedores de IA Soportados](#-proveedores-de-ia-soportados)
 - [Memoria Híbrida (Opcional)](#-memoria-híbrida-opcional)
 - [Creador Web Integrado](#-creador-web-integrado)
+- [Motor de Video y Audio (R21/R22)](#-motor-de-video-y-audio-r21r22)
 - [Autonomía del Sistema](#-autonomía-del-sistema)
 - [Tests y Verificación](#-tests-y-verificación)
 - [Documentación](#-documentación)
@@ -298,6 +299,70 @@ npm run creador:linux
 - `exportar_sitio_zip` - Paquete listo para producción
 - `desplegar_carpeta` - Despliegue local
 - `verificar_despliegue` - Verificación hash
+
+---
+
+## 🎬 Motor de Video y Audio (R21/R22)
+
+CerebróNico trae un **motor de video y audio nativo**: 21 herramientas que el agente usa como cualquier otra (pack `video`, registrado en el `toolRegistry`), sin instalar plugins ni registrar nada. Integra R21 y R22, y ya viene aplicado.
+
+**Regla de oro:** el audio manda, la pista es la dueña del tiempo, y nada se declara verificado sin `ffprobe`.
+
+### Las 21 herramientas
+
+| Familia | Herramientas |
+|---|---|
+| Estado y guion | `motor_estado` · `video_guion_validar` |
+| Pista (edición) | `video_pista_crear` · `video_pista_ver` · `video_pista_listar` · `video_pista_ajustar` · `video_pista_borrar` |
+| Audio | `audio_marcas` · `audio_medir` · `audio_procesar` · `audio_extraer` |
+| Voz e imagen | `voz_sintetizar` · `voces_listar` · `imagen_obtener` |
+| Render y entrega | `video_render` · `video_verificar` · `video_preview` · `video_adaptar` · `video_recortar` · `video_gif` · `subtitulos_transformar` |
+
+### Qué sabe hacer
+
+- **Pista editable sin regenerar el guion**: `video_pista_ajustar` con 12 operaciones (mover, quitar, reordenar, insertar escena, recortar silencio, pausas, snap a marcas, cambiar fps…) e historial.
+- **Transiciones que solo se pagan con silencio**: un fundido que comería voz no se aplica, y la herramienta dice por qué.
+- **Música con ducking, sfx en el instante exacto, marca de agua, fades, color, viñeta.**
+- **Reencuadre verificado**: 16:9 → 9:16 (recorte, barras o fondo desenfocado), 1:1, con verificación posterior.
+- **Medición real**: LUFS / true peak / veredicto, tono, velocidad, EQ, compresor, radio.
+- **Caché idempotente**: misma pista + mismas opciones no vuelve a gastar CPU.
+- La pista se **reajusta sola a la duración medida del wav** antes de renderizar.
+
+### Ciclo que usa el agente
+
+`motor_estado` → `video_guion_validar` → `video_pista_crear` → `audio_marcas` → `video_pista_ajustar` → `video_render` (calidad **proxy**) → `video_preview` (hoja de contacto) → ajustes → `video_render` **final** → `video_verificar` → `video_adaptar` si el destino es vertical.
+
+### Requisitos
+
+- **ffmpeg y ffprobe en el PATH** (transiciones `xfade`: ffmpeg ≥ 6)
+- **Node 22**
+- Voces SAPI: Windows · Gemini TTS: `GEMINI_API_KEY`
+
+### Pruebas
+
+```bat
+PROBAR-R22.cmd                 (342 comprobaciones = 265 motor + 77 cableado nativo)
+PROBAR-PLANTILLAS-VIDEO.cmd    (10 plantillas de transición y efectos)
+npx tsx tests/videoNativo.test.ts
+```
+
+### Límites declarados
+
+- El render usa `spawnSync`: **mientras ffmpeg trabaja, el proceso de Node queda ocupado**. Para renders largos, lanzarlos cuando no estás usando otra pestaña.
+- No hay detección automática de BPM: la grilla de golpes se declara con `bpm`.
+- `video_adaptar` verifica resolución y duración; el encuadre lo juzga la hoja de contacto (`video_preview`).
+- Las transiciones se probaron con `fade`; los otros nombres de `xfade` validan contra la lista, no se renderizaron uno por uno.
+- **ffprobe tiene que ser moderno (5+)**: con un `ffprobe` 4.x la duración de un GIF se informa `N/A` y `video_gif` cae al valor esperado en vez de medirlo (en la prueba de render: 27/28, ese único punto). Con la versión emparejada a `ffmpeg` 6/7 mide bien.
+- Probado en Linux con ffmpeg 7.0.2 y Node 22; Windows/PowerShell con las 21 herramientas y SAPI real queda para validar en la máquina del usuario.
+
+### Documentación de video
+
+- [`docs/R22-MOTOR-VIDEO-AGENTICO.md`](docs/R22-MOTOR-VIDEO-AGENTICO.md) - El taller de 21 herramientas
+- [`docs/R22-INTEGRACION-NATIVA.md`](docs/R22-INTEGRACION-NATIVA.md) - Cableado nativo en el motor
+- [`docs/R21-MOTOR-VIDEO-AGENTICO.md`](docs/R21-MOTOR-VIDEO-AGENTICO.md) - La base R21
+- [`manual-motor/MANUAL-VIDEO-TRANSICIONES-Y-EFECTOS.md`](manual-motor/MANUAL-VIDEO-TRANSICIONES-Y-EFECTOS.md) - Transiciones y efectos con plantillas
+- [`manual-motor/plantillas-video/LEEME.txt`](manual-motor/plantillas-video/LEEME.txt) - Las 10 plantillas
+- [`LEEME-COMPLETO-R22.md`](LEEME-COMPLETO-R22.md) - El paquete R22 explicado
 
 ---
 
