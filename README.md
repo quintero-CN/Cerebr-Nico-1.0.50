@@ -41,7 +41,7 @@
 
 ## 🧠 ¿Qué es CerebróNico?
 
-CerebróNico es un entorno integrado de desarrollo (IDE) revolucionario que combina **inferencia local** con **aceleración en la nube** y **ejecución automática** del código generado. No es simplemente un chat con IA: es un sistema completo que escribe archivos, levanta previsualizaciones aisladas y controla procesos del sistema.
+CerebróNico es un entorno integrado de desarrollo (IDE) que combina **inferencia local** con **aceleración en la nube** y **ejecución automática** del código generado. No es simplemente un chat con IA: es un sistema completo que escribe archivos, levanta previsualizaciones aisladas y controla procesos del sistema.
 
 ### 🎯 Diferenciadores Clave
 
