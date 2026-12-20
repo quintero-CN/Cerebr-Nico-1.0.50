@@ -17,7 +17,7 @@
 
 ---
 
-**Entrega PC 1.0.50 (CN1050):** consulta `LEEME-PRIMERO.txt`, `LEEME-COMPLETO-R22.md` y `ESTADO-ENTREGA-1.0.50.md`. Repositorio actual: **https://github.com/quintero-CN/Cerebr-Nico-1.0.50** (rama `main`). Las referencias a `cerebrocn-afk/Cerebr-Nico-V1.0.49` que siguen son del repositorio previo.
+**Entrega PC 1.0.50 (CN1050):** consulta `LEEME-PRIMERO.txt`, `LEEME-COMPLETO-R22.md` y `ESTADO-ENTREGA-1.0.50.md`. Repositorio actual: **https://github.com/quintero-CN/Cerebr-Nico-1.0.50** (rama `main`). Referencias previa `cerebrocn-afk/Cerebr-Nico-V1.0.49` 
 
 ## 📋 Tabla de Contenidos
 
