@@ -1,8 +1,8 @@
-# HERRAMIENTAS-PUENTE.md — Catálogo de las 126 herramientas del motor
+# HERRAMIENTAS-PUENTE.md — Catálogo de las 130 herramientas del motor
 
 > **Aviso de fuente (v1.0.31).** Este documento es la ficha LEGIBLE, no la lista
 > autoritativa. La lista autoritativa es el registro en ejecución
-> (`toolRegistry` + packs: 67 herramientas en proceso) y, para las externas, los
+> (`toolRegistry` + packs: 71 herramientas en proceso) y, para las externas, los
 > servicios del puente. El 11-nov se detectó que este catálogo decía 104 cuando
 > había 105 (faltaba `abrir_red`, y `tests/catalogoHerramientas.test.ts` lo
 > vigila). Si discrepancia: gana el registro, y este archivo se corrige.
@@ -288,9 +288,9 @@
 
 ---
 
-## Familia 34 — Video y audio: taller R22 nativo (21)
+## Familia 34 — Video y audio: taller R22 nativo (25)
 
-Estas 21 viven EN PROCESO (`src/engine/packVideo.ts`, pack «video») y trabajan
+Estas 25 viven EN PROCESO (`src/engine/packVideo.ts`, pack «video») y trabajan
 sobre la obra confirmada de la sesión. Responden SIEMPRE un JSON
 `{ok:true,…}` o `{ok:false,error,causa?}`; `verificado:false` es una falla, no
 un consejo. El ciclo es: estado → guion → pista → medir → render → mirar.
@@ -318,6 +318,10 @@ un consejo. El ciclo es: estado → guion → pista → medir → render → mir
 | 124 | `video_recortar` | Corta un tramo exacto | `video_recortar({archivo,desde,hasta})` | verificada |
 | 125 | `video_gif` | Tramo corto a GIF | `video_gif({archivo,desde,duracion})` | verificada |
 | 126 | `subtitulos_transformar` | srt/vtt/ass, desplazar, reenvolver | `subtitulos_transformar({archivo,a})` | verificada |
+| 127 | `video_estilos` | Estilos de cine con nombre: receta, plan y prompt | `video_estilos({accion,estilo})` | verificada |
+| 128 | `video_lectura` | Legibilidad del subtítulo: cps, duración y línea | `video_lectura({archivo,max_cps})` | verificada |
+| 129 | `sfx_generar` | Efecto de sonido sintetizado (wav medido) | `sfx_generar({tipo,duracion})` | verificada |
+| 130 | `audio_normalizar` | Sonoridad a −14 LUFS en dos pasadas | `audio_normalizar({archivo,objetivo_lufs})` | verificada |
 
 ---
 
@@ -366,5 +370,5 @@ Este defecto se repitió en `arraigo.test.ts` y `poderes-espejos.ts`.
 
 ---
 
-> **Total: 126 herramientas** en 34 familias (67 en proceso + 59 externas del puente).
-> Actualizado: 2026-12-19 · R22-NATIVO (añadidas las 21 de video y audio, en proceso; antes 105)
+> **Total: 130 herramientas** en 34 familias (71 en proceso + 59 externas del puente).
+> Actualizado: 2026-12-20 · R22-NATIVO (añadidas `video_estilos`, `video_lectura`, `sfx_generar` y `audio_normalizar`, en proceso; antes 126)

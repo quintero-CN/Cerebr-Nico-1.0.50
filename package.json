@@ -23,7 +23,7 @@
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=esm --packages=external --sourcemap --metafile=dist/server.meta.json --outfile=dist/server.mjs",
     "start": "node dist/server.mjs",
     "start:isolated": "cross-env NODE_ENV=production node dist/server.mjs",
-    "preview": "vite preview",
+    "preview": "vite --port=3500 preview",
     "clean": "node scripts/limpiar-dist.mjs",
     "lint": "tsc --noEmit",
     "validar": "node scripts/validar.mjs",

@@ -1,0 +1,11 @@
+{
+  "id": "13-estilo-pixel-rpg",
+  "herramienta": "video_estilos",
+  "cuando": "Contar algo como un RPG de 16 bits: bloques visibles y cadencia en dos.",
+  "argumentos": {
+    "accion": "plan",
+    "estilo": "pixel-rpg",
+    "intensidad": 1
+  },
+  "mirar": "Que el bloque de 6 px no vuelva ilegible el texto de la imagen; el subtítulo va aparte, con contorno."
+}

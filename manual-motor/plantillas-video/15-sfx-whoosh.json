@@ -1,0 +1,12 @@
+{
+  "id": "15-sfx-whoosh",
+  "herramienta": "sfx_generar",
+  "cuando": "Un paso de aire para una transición rápida o algo que cruza el cuadro.",
+  "argumentos": {
+    "tipo": "whoosh",
+    "duracion": 0.6,
+    "semilla": 7,
+    "ganancia_db": -6
+  },
+  "mirar": "Que la duración devuelta por ffprobe coincida con la sintetizada y que el wav entre en el render como sfx:[{archivo,desde}] sin tapar la voz."
+}

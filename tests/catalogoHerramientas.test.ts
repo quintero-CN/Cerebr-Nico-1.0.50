@@ -44,18 +44,18 @@ const FILAS = nombresExternosDeLaFicha(TEXTO);
 console.log("\n1. LA FICHA · nombra todo lo que vive en proceso");
 // ════════════════════════════════════════════════════════════════════════
 {
-  check(`el registro tiene 67 herramientas (${REGISTRO.length})`, REGISTRO.length === 67);
+  check(`el registro tiene 71 herramientas (${REGISTRO.length})`, REGISTRO.length === 71);
   const faltan = REGISTRO.filter((n) => !FILAS.includes(n));
   check("ninguna herramienta del registro falta en la ficha", faltan.length === 0);
   if (faltan.length) console.log(`      · faltan: ${faltan.join(", ")}`);
   check("la ficha nombra `abrir_red` (el que faltaba)", FILAS.includes("abrir_red"));
-  check("la ficha declara 126 y tiene 126 filas", /Total:\s*126\s*herramientas/.test(TEXTO) && FILAS.length === 126);
-  check("el título dice 126, no 105", /Catálogo de las 126 herramientas/.test(TEXTO) && !/Catálogo de las 105/.test(TEXTO));
+  check("la ficha declara 130 y tiene 130 filas", /Total:\s*130\s*herramientas/.test(TEXTO) && FILAS.length === 130);
+  check("el título dice 130, no 105", /Catálogo de las 130 herramientas/.test(TEXTO) && !/Catálogo de las 105/.test(TEXTO));
   check("lleva el aviso de que la fuente es el registro", /Aviso de fuente/.test(TEXTO));
-  check("59 externas + 67 en proceso = 126", FILAS.filter((n) => !REGISTRO.includes(n)).length === 59);
+  check("59 externas + 71 en proceso = 130", FILAS.filter((n) => !REGISTRO.includes(n)).length === 59);
 }
 
-console.log("\n2. LOS MANUALES · los 67 tienen ficha de prompt");
+console.log("\n2. LOS MANUALES · los 71 tienen ficha de prompt");
 // ════════════════════════════════════════════════════════════════════════
 {
   const sinManual = REGISTRO.filter((n) => !(TOOL_MANUALS as Record<string, unknown>)[n]);

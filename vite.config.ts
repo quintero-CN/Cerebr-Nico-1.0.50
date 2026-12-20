@@ -64,6 +64,10 @@ export default defineConfig(() => {
       },
     },
     server: {
+    hmr: { overlay: false },
+    host: "0.0.0.0",
+    strictPort: true,
+    port: 3500,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',

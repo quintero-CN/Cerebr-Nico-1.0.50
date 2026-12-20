@@ -30,7 +30,7 @@ echo [3/6] Comprobador de tipos
 call npx tsc --noEmit
 if errorlevel 1 goto rojo
 echo.
-echo [4/6] Las 10 plantillas contra el motor real
+echo [4/6] Las 17 plantillas contra el motor real (transiciones, efectos y estilos)
 call npx tsx tests/plantillasVideo.test.ts
 if errorlevel 1 goto rojo
 echo.

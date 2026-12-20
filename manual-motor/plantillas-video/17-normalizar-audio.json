@@ -1,0 +1,11 @@
+{
+  "id": "17-normalizar-audio",
+  "herramienta": "audio_normalizar",
+  "cuando": "Dejar la sonoridad en el objetivo de la plataforma (−14 LUFS en YouTube, −16 en podcast) con dos pasadas de loudnorm.",
+  "argumentos": {
+    "archivo": "salidas/video-p-REEMPLAZAR.mp4",
+    "objetivo_lufs": -14,
+    "true_peak_db": -1.5
+  },
+  "mirar": "Que ok sea true y desvioLu quede entre −1 y +1: si no, el audio de origen es demasiado corto o tiene silencios largos."
+}

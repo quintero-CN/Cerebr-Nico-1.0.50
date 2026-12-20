@@ -1,0 +1,13 @@
+{
+  "id": "11-estilo-terminal-crt",
+  "herramienta": "video_estilos",
+  "cuando": "Un video que arranca como una terminal vieja: log, contador, manifiesto técnico.",
+  "argumentos": {
+    "accion": "plan",
+    "estilo": "terminal-crt",
+    "intensidad": 0.9,
+    "ancho": 1920,
+    "alto": 1080
+  },
+  "mirar": "Que el plan traiga tinte ambar, lineasCRT y cadencia 12: pasá esos campos tal cual a video_render (efectos, subtitulos, transicion, musica) y mirá la hoja de contacto."
+}

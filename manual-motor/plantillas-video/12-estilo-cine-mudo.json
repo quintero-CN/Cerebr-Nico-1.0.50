@@ -1,0 +1,13 @@
+{
+  "id": "12-estilo-cine-mudo",
+  "herramienta": "video_estilos",
+  "cuando": "Comedia física o homenaje a los años 20: sepia, grano grueso, paso en dos.",
+  "argumentos": {
+    "accion": "plan",
+    "estilo": "cine-mudo",
+    "intensidad": 0.75,
+    "ancho": 1920,
+    "alto": 1080
+  },
+  "mirar": "Que el sepia no aplaste las sombras y que el grano se mueva; con grano bajo a 0.25 se ve si es grano o una foto quieta."
+}

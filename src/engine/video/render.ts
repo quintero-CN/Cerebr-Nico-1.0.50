@@ -236,7 +236,7 @@ export function comandoRender(pista: Pista, opciones: OpcionesRender): ComandoRe
 
   let indiceMarca: number | null = null;
   const efectos = opciones.efectos
-    ? cadenaEfectosVideo(opciones.efectos, { ancho, alto }, duracionFinal)
+    ? cadenaEfectosVideo(opciones.efectos, { ancho, alto }, duracionFinal, fps)
     : null;
   if (efectos) {
     errores.push(...efectos.errores);

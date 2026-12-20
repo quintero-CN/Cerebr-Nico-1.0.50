@@ -12,6 +12,11 @@
  *   · overlay con rutas de Windows: `C\:/...` (ver rutaParaFiltro en render.ts)
  *   · el alpha de drawtext tiene que ser 0..1, no un porcentaje.
  *
+ * R22.1 suma los efectos de ESTILO (tinte, grano, posterizado, pixelado,
+ * scanlines, cadencia en dos). Son los mismos filtros que ya existían, en
+ * recetas nombradas y validadas: cada uno se probó contra el ffmpeg de la casa
+ * antes de escribirse acá.
+ *
  * PURIDAD: devuelve cadenas de filtro; no ejecuta nada.
  */
 
@@ -34,6 +39,18 @@ export interface MarcaDeAgua {
   margen?: number;         // px
 }
 
+/**
+ * Tintes químicos / de pantalla (R22.1). Cada uno es un `colorchannelmixer`
+ * probado contra este ffmpeg: no hay ruleta de color, hay cuatro recetas.
+ *   · `sepia`     — película vieja, papel: el clásico.
+ *   · `ambar`     — fósforo P3 de terminal: monocromo cálido.
+ *   · `cianotipo` — plano técnico: monocromo frío azul.
+ *   · `neutro`    — blanco y negro sin color (sólo desatura).
+ */
+export type TinteVideo = "sepia" | "ambar" | "cianotipo" | "neutro";
+
+export const TINTES_VALIDOS: readonly TinteVideo[] = ["sepia", "ambar", "cianotipo", "neutro"];
+
 export interface EfectosVideo {
   fundidoEntrada?: number;   // s desde negro
   fundidoSalida?: number;    // s hasta negro (necesita duracionTotal)
@@ -44,6 +61,22 @@ export interface EfectosVideo {
   vineta?: number;           // 0..1
   recuadro?: { grosor: number; color: string };
   marcaDeAgua?: MarcaDeAgua;
+  /** Grano de película, 0..1 (va a `noise`, que espera 0..100). */
+  grano?: number;
+  /** Tinte químico de toda la imagen. */
+  tinte?: TinteVideo;
+  /** Reduce la imagen a N niveles por canal (2 = un bit, 3 = xilografía). */
+  posterizar?: number;
+  /** Tamaño del bloque en px del pixelado (2..64). */
+  pixelado?: number;
+  /** Líneas de barrido tipo CRT, 0..1 (0 apaga). */
+  lineasCRT?: number;
+  /**
+   * Cadencia en «dos»: la imagen se dibuja a N fps y se repite hasta el fps del
+   * video (12 = stop-motion, 16-bit; 18 = cine mudo). Necesita saber el fps de
+   * destino: si no se lo pasan, se omite con aviso en vez de romper el render.
+   */
+  cadencia?: number;
 }
 
 export interface ResultadoEfectos {
@@ -78,7 +111,7 @@ export function escaparDrawtext(texto: string): string {
   return texto
     .replace(/\\/g, "\\\\")
     .replace(/:/g, "\\:")
-    .replace(/'/g, "\\\\\'")
+    .replace(/'/g, "\\\\\\'")
     .replace(/%/g, "\\%")
     .replace(/\r?\n/g, " ");
 }
@@ -93,12 +126,82 @@ function validarColor(color: string): boolean {
 }
 
 /**
+ * Los cuatro tintes, como cadenas de filtro. Cada línea sale de un
+ * `colorchannelmixer` que multiplica los canales de una imagen ya gris:
+ * así el tinte no «mueve» los colores originales, los reemplaza.
+ */
+export const FILTRO_TINTE: Record<TinteVideo, string[]> = {
+  sepia: [
+    "colorchannelmixer=rr=0.393:rg=0.769:rb=0.189:gr=0.349:gg=0.686:gb=0.168:br=0.272:bg=0.534:bb=0.131",
+  ],
+  ambar: [
+    "hue=s=0",
+    "colorchannelmixer=rr=0.70:rg=0.30:gr=0.66:br=0.16",
+  ],
+  cianotipo: [
+    "hue=s=0",
+    "colorchannelmixer=rr=0.15:rg=0.85:gr=0.55:gb=0.45:br=1.0",
+  ],
+  neutro: ["hue=s=0"],
+};
+
+/** Filtros que necesita un posterizado a N niveles por canal (2..32). */
+export function filtrosPosterizar(niveles: number): string[] {
+  const n = Math.max(2, Math.min(32, Math.round(niveles)));
+  const paso = Math.round(256 / n);
+  return [`lutrgb=r='floor(val/${paso})*${paso}':g='floor(val/${paso})*${paso}':b='floor(val/${paso})*${paso}'`];
+}
+
+/** Filtros del pixelado: baja con vecino más cercano y vuelve a subir. */
+export function filtrosPixelado(bloque: number): string[] {
+  const b = Math.max(2, Math.min(64, Math.round(bloque)));
+  return [
+    `scale=w='ceil(iw/${b})':h='ceil(ih/${b})':flags=neighbor`,
+    `scale=w='iw*${b}':h='ih*${b}':flags=neighbor`,
+  ];
+}
+
+/** Líneas de barrido: una rejilla horizontal de 2 px con opacidad creciente. */
+export function filtroLineasCrt(intensidad: number): string {
+  const k = Math.max(0, Math.min(1, intensidad));
+  const alpha = Number((0.12 + 0.55 * k).toFixed(2));
+  return `drawgrid=w=iw:h=2:t=1:c=black@${alpha}`;
+}
+
+/** Grano: `noise` recibe 0..100 y con `allf=t+u` cambia cuadro a cuadro. */
+export function filtroGrano(grano: number): string {
+  const k = Math.max(0, Math.min(1, grano));
+  const fuerza = Math.max(1, Math.round(k * 100));
+  return `noise=alls=${fuerza}:allf=t+u`;
+}
+
+/**
+ * Cadencia en dos: se remuestrea a `cadencia` fps y se vuelve al fps del video,
+ * así la imagen avanza a saltos pero la línea de tiempo NO cambia (medido:
+ * 2,000 s a 30 fps entran 60 cuadros y salen 60 cuadros a 30 fps).
+ */
+export function filtrosCadencia(cadencia: number, fpsDestino: number): string[] {
+  const c = Math.max(1, Math.min(60, Math.round(cadencia)));
+  const f = Math.max(1, Math.min(120, Math.round(fpsDestino)));
+  if (c >= f) return [];
+  return [`fps=${c}`, `fps=${f}`];
+}
+
+/**
  * Arma la cadena de efectos POST-concat (después de los subtítulos quemados).
  * La marca de agua con imagen se devuelve como dato (`marcaImagen`): el render
  * agrega la entrada `-i`, escala el logo y hace el overlay con la posición ya
  * calculada. Acá no se adivinan índices de entrada: se entregan intenciones.
+ *
+ * `fpsDestino` sólo hace falta para `cadencia`: sin él, la cadencia se omite
+ * con aviso (no se rompe el render ni se cambia el fps del archivo).
  */
-export function cadenaEfectosVideo(ef: EfectosVideo, cuadro: { ancho: number; alto: number }, duracionTotal = 0): ResultadoEfectos {
+export function cadenaEfectosVideo(
+  ef: EfectosVideo,
+  cuadro: { ancho: number; alto: number },
+  duracionTotal = 0,
+  fpsDestino?: number,
+): ResultadoEfectos {
   const filtros: string[] = [];
   const errores: string[] = [];
   const avisos: string[] = [];
@@ -128,6 +231,44 @@ export function cadenaEfectosVideo(ef: EfectosVideo, cuadro: { ancho: number; al
     else eq.push(`gamma=${Number(ef.gamma.toFixed(3))}`);
   }
   if (eq.length) filtros.push(`eq=${eq.join(":")}`);
+
+  // ── R22.1: los efectos de ESTILO, en el orden en que se leen ───────────────
+  // 1) cadencia (tiempo), 2) tinte/posterizado/pixelado (color y forma),
+  // 3) grano (materia), 4) scanlines (pantalla), 5) viñeta y recuadro.
+  if (ef.cadencia !== undefined) {
+    if (!(ef.cadencia >= 1 && ef.cadencia <= 60)) errores.push(`cadencia ${ef.cadencia} fuera de 1..60 fps.`);
+    else if (!fpsDestino) avisos.push(`cadencia ${ef.cadencia} sin fps de destino: se omite (pasá fpsDestino al render).`);
+    else {
+      const f = filtrosCadencia(ef.cadencia, fpsDestino);
+      if (f.length) filtros.push(...f);
+      else avisos.push(`cadencia ${ef.cadencia} >= fps ${fpsDestino}: no hay nada que escalonar.`);
+    }
+  }
+
+  if (ef.tinte !== undefined) {
+    if (!TINTES_VALIDOS.includes(ef.tinte)) errores.push(`tinte «${ef.tinte}» desconocido. Usá ${TINTES_VALIDOS.join(", ")}.`);
+    else filtros.push(...FILTRO_TINTE[ef.tinte]);
+  }
+
+  if (ef.posterizar !== undefined) {
+    if (!(ef.posterizar >= 2 && ef.posterizar <= 32)) errores.push(`posterizar ${ef.posterizar} fuera de 2..32 niveles.`);
+    else filtros.push(...filtrosPosterizar(ef.posterizar));
+  }
+
+  if (ef.pixelado !== undefined) {
+    if (!(ef.pixelado >= 2 && ef.pixelado <= 64)) errores.push(`pixelado ${ef.pixelado} fuera de 2..64 px.`);
+    else filtros.push(...filtrosPixelado(ef.pixelado));
+  }
+
+  if (ef.grano !== undefined && ef.grano > 0) {
+    if (!(ef.grano <= 1)) errores.push(`grano ${ef.grano} fuera de 0..1.`);
+    else filtros.push(filtroGrano(ef.grano));
+  }
+
+  if (ef.lineasCRT !== undefined && ef.lineasCRT > 0) {
+    if (!(ef.lineasCRT <= 1)) errores.push(`lineasCRT ${ef.lineasCRT} fuera de 0..1.`);
+    else filtros.push(filtroLineasCrt(ef.lineasCRT));
+  }
 
   if (ef.vineta !== undefined && ef.vineta > 0) {
     if (!(ef.vineta <= 1)) errores.push(`vineta ${ef.vineta} fuera de 0..1.`);

@@ -55,11 +55,11 @@ const REGISTRO = getAllToolNames();
 const SPECS = specsVideo();
 const NOMBRES = Object.keys(HERRAMIENTAS);
 
-console.log("\n1. EL REGISTRO · 21 herramientas del motor, con esquema de verdad");
+console.log("\n1. EL REGISTRO · 25 herramientas del motor, con esquema de verdad");
 // ════════════════════════════════════════════════════════════════════════
 {
-  comprobar(`el taller declara 21 herramientas (${NOMBRES.length})`, NOMBRES.length === 21, NOMBRES.join(", "));
-  comprobar(`el pack nativo tiene las mismas 21 (${SPECS.length})`, SPECS.length === 21);
+  comprobar(`el taller declara 25 herramientas (${NOMBRES.length})`, NOMBRES.length === 25, NOMBRES.join(", "));
+  comprobar(`el pack nativo tiene las mismas 25 (${SPECS.length})`, SPECS.length === 25);
   comprobar("todas están en el registro en ejecución", NOMBRES.every((n) => REGISTRO.includes(n)), NOMBRES.filter((n) => !REGISTRO.includes(n)).join(", "));
   const dePack = SPECS.filter((s) => s.pack === PACK_ID);
   comprobar(`todas declaran pack «${PACK_ID}»`, dePack.length === SPECS.length);
@@ -75,7 +75,7 @@ console.log("\n1. EL REGISTRO · 21 herramientas del motor, con esquema de verda
   comprobar("ningún nombre se repite en el registro", new Set(REGISTRO).size === REGISTRO.length);
   const nombresSpecs = SPECS.map((s) => s.name).sort();
   comprobar("specs y despacho son el MISMO set", nombresSpecs.join(",") === [...HERRAMIENTAS_VIDEO].sort().join(","));
-  comprobar("ES_HERRAMIENTA_VIDEO reconoce las 21 y rechaza lo ajeno",
+  comprobar("ES_HERRAMIENTA_VIDEO reconoce las 25 y rechaza lo ajeno",
     NOMBRES.every((n) => ES_HERRAMIENTA_VIDEO(n)) && !ES_HERRAMIENTA_VIDEO("write_file"));
   const conDesc = SPECS.filter((s) => typeof s.description === "string" && s.description.length > 40);
   comprobar("todas se describen al modelo (y avisan el contrato JSON)",
@@ -157,7 +157,7 @@ console.log("\n5. LOS MANUALES · el modelo sabe cómo se usan");
 // ════════════════════════════════════════════════════════════════════════
 {
   const sinManual = NOMBRES.filter((n) => !TOOL_MANUALS[n]);
-  comprobar("las 21 tienen manual", sinManual.length === 0, sinManual.join(", "));
+  comprobar("las 25 tienen manual", sinManual.length === 0, sinManual.join(", "));
   for (const n of NOMBRES) {
     const m = TOOL_MANUALS[n];
     const cuerpo = String(m?.body ?? "");

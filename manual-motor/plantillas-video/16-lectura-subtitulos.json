@@ -1,0 +1,13 @@
+{
+  "id": "16-lectura-subtitulos",
+  "herramienta": "video_lectura",
+  "cuando": "Antes de entregar: comprobar que los subtítulos se alcanzan a leer (17 cps avisa, 20 cps no se lee).",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "max_cps": 17,
+    "cps_duro": 20,
+    "min_segundos": 1,
+    "max_caracteres_linea": 42
+  },
+  "mirar": "Si devuelve ok:false, mirá faltaSegundosTotal: es el tiempo que hay que repartir alargando tramos con video_pista_ajustar, no achicando la letra."
+}

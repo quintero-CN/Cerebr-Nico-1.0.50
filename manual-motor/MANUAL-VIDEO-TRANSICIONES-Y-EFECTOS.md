@@ -9,7 +9,7 @@ Este manual es de **transiciones y efectos**: lo que hace que un video no parezc
 
 Necesitás:
 
-- CerebroNico con el pack `video` (21 herramientas). Se llaman como cualquier otra herramienta del motor, o por CLI:
+- CerebroNico con el pack `video` (25 herramientas). Se llaman como cualquier otra herramienta del motor, o por CLI:
   ```
   npx tsx scripts/video-herramientas.ts --ejecutar video_render --json '{"pista_id":"p-…"}'
   ```
@@ -316,3 +316,119 @@ npx tsx scripts/video-herramientas.ts --ejecutar video_verificar --json '{"archi
 - **`reverberacion` es un eco**, no una reverb de sala: para eso hay que pasar un impulso y no está expuesto.
 - **Los efectos son fijos en el tiempo**: fundidos de entrada/salida y color global. No hay keyframes por escena todavía (sería otra fase).
 - **Windows/SAPI**: la voz por SAPI solo se probó en Windows; en Linux cae a lo que haya y lo dice.
+
+---
+
+## 11 · R22.1 · ESTILOS DE CINE, LEGIBILIDAD, FOLEY Y SONORIDAD
+
+Cuatro capacidades nuevas, portadas de la idea de `lemo-opuscar` («un estilo es
+una receta que el agente sigue»): en vez de que el modelo invente parámetros
+cada vez, las recetas viven en el motor, con nombre y probadas.
+
+### 11.1 · Campos NUEVOS de `efectos` en `video_render`
+
+| Campo | Rango | Qué hace | Filtro que produce |
+|---|---|---|---|
+| `tinte` | `sepia` `ambar` `cianotipo` `neutro` | Tinte químico de toda la imagen | `colorchannelmixer` (+ `hue=s=0` en los monocromo) |
+| `grano` | 0..1 | Grano de película que cambia cuadro a cuadro | `noise=alls=N:allf=t+u` |
+| `posterizar` | 2..32 | Reduce a N niveles por canal (2 = un bit) | `lutrgb` |
+| `pixelado` | 2..64 px | Bloque de píxeles visible | `scale` vecino + `scale` de vuelta |
+| `lineasCRT` | 0..1 | Líneas de barrido de pantalla | `drawgrid` de 2 px |
+| `cadencia` | 1..60 fps | «En dos»: dibuja a N fps y repite (12 = stop-motion) | `fps=N` y vuelve al fps del video |
+
+Los seis se pueden combinar con los que ya existían (`vineta`, `brillo`,
+`contraste`, `saturacion`, `gamma`, `recuadro`, `marcaDeAgua`, fundidos).
+
+**La cadencia NO mueve la línea de tiempo** (medido: 3,000 s a 30 fps entran 90
+cuadros y salen 90 cuadros a 30 fps con `cadencia:18`). Necesita saber el fps
+de destino: el render se lo pasa solo; si alguien arma la cadena a mano sin
+`fpsDestino`, la cadencia se omite CON AVISO, nunca rompe el render.
+
+### 11.2 · `video_estilos` — 16 estilos con nombre
+
+```json
+{ "accion": "plan", "estilo": "cine-mudo", "intensidad": 0.8 }
+```
+
+Devuelve `para_video_render` (efectos + subtitulos + transicion + musica), la
+cadena de voz del estilo, su paleta, su `mirar` y su `reserva`. Acciones:
+`listar` (con `categoria`), `ver`, `plan`, `prompt` (con `sujeto`).
+
+Estilos por categoría:
+
+| Categoría | Estilos |
+|---|---|
+| Pintura | `acuarela` |
+| Oficios tradicionales | `tinta-china`, `vitral` |
+| Pantallas | `terminal-crt`, `trama-1bit`, `keynote-oscuro`, `hud-holograma` |
+| Cine y cinta | `cine-mudo`, `noticiero-1920`, `pasillo-liminal` |
+| Diagramas | `plano-tecnico` |
+| Impresión | `risografia`, `xilografia` |
+| Juegos | `pixel-rpg` |
+| Gráfica y tipografía | `suizo-tipografico` |
+| Dibujos animados | `anime-cel-80` |
+
+**`intensidad` (0..1)** atenúa lo graduable (grano, viñeta, contraste,
+saturación, scanlines, fundidos). Lo ESTRUCTURAL — `tinte`, `posterizar`,
+`pixelado`, `cadencia` — no se atenúa, y el plan lo dice en `avisos`.
+
+**`reserva`**: cada estilo declara lo que NO hace. Son graduaciones de imagen
+sobre el video que ya tenés; no son renderizadores de dibujo (los del catálogo
+original se hacen en canvas/WebGL, cuadro por cuadro en un navegador).
+
+### 11.3 · `video_lectura` — ¿el subtítulo se alcanza a leer?
+
+```json
+{ "pista_id": "p-…", "max_cps": 17, "cps_duro": 20, "min_segundos": 1 }
+```
+
+- **cps** = caracteres legibles / duración del cue (sin etiquetas ASS ni HTML).
+  **17 avisa**, **20 ya no se lee** (falla).
+- Duración mínima del cue (1,0 s), ancho de línea (42) y líneas máximas (2).
+- Devuelve por cue: `cps`, `duracion`, `problemas`, `veredicto` y
+  **`faltaSegundos`** (lo que hay que alargar), más `faltaSegundosTotal`.
+- NO mueve tiempos: si falta tiempo, se alarga la pista con
+  `video_pista_ajustar` o se parte el texto con `subtitulos_transformar`.
+
+### 11.4 · `sfx_generar` — foley sintetizado, sin bajar nada
+
+```json
+{ "tipo": "whoosh", "duracion": 0.6, "semilla": 7, "ganancia_db": -6 }
+```
+
+Tipos: `clic`, `tic`, `golpe`, `whoosh`, `campana`, `papel`. WAV 48 kHz /
+16 bits / mono, **determinista** (misma semilla → mismas muestras), con la
+duración MEDIDA por ffprobe en la respuesta. El wav se pasa en el array `sfx`
+de `video_render` con su segundo de entrada.
+
+### 11.5 · `audio_normalizar` — dos pasadas a −14 LUFS
+
+```json
+{ "archivo": "salidas/pan.mp4", "objetivo_lufs": -14, "true_peak_db": -1.5 }
+```
+
+`loudnorm` en **dos pasadas**: la primera mide (I, TP, LRA, umbral), la segunda
+corrige con esos valores. Después se vuelve a medir con `ebur128` (que es el que
+manda) y `ok` es true sólo si quedó dentro de **±1 LU**. Si la duración cambia,
+falla a propósito: el audio tiene que durar lo mismo.
+
+Medido de verdad: un audio en −42,8 LUFS salió en **−14,0 LUFS** (desvío 0,0 LU)
+conservando sus 8,000 s.
+
+### 11.6 · Plantillas nuevas
+
+`11-estilo-terminal-crt`, `12-estilo-cine-mudo`, `13-estilo-pixel-rpg`,
+`14-efectos-look-clasico`, `15-sfx-whoosh`, `16-lectura-subtitulos`,
+`17-normalizar-audio` — en `manual-motor/plantillas-video/`.
+
+### 11.7 · Límites nuevos, dichos
+
+- **Los estilos no dibujan**: `terminal-crt` no rehace la imagen en caracteres
+  sobre una rejilla ni `acuarela` pinta trazos; eso pide un renderizador de
+  glifos/pincel (navegador headless), que este taller no tiene.
+- **El pixelado multiplica el tamaño**: si el cuadro no es múltiplo del bloque,
+  el `ceil` puede dejar 1-2 px de más; el render recorta al cuadro pedido.
+- **`grano` cambia cuadro a cuadro**: en `proxy` (CRF 28) se ve más sucio que en
+  `final`. Juzgá siempre en `final`.
+- **`audio_normalizar` sobre audios muy cortos** (menos de ~3 s) puede no
+  alcanzar el objetivo en modo lineal: devuelve `ok:false` con el desvío.

@@ -633,6 +633,39 @@ export const TOOL_MANUALS: Record<string, KbEntry> = {
     ["manual", "video"],
     0.85
   ),
+  video_estilos: M(
+    "man-video_estilos",
+    "video_estilos — estilos de cine con nombre (receta, no dibujo)",
+    "Biblioteca de 16 estilos hechos en código (acuarela, tinta-china, terminal-crt, cine-mudo, plano-tecnico, risografia, xilografia, pixel-rpg, trama-1bit, keynote-oscuro, hud-holograma, suizo-tipografico, anime-cel-80, noticiero-1920, pasillo-liminal, vitral). Con accion:listar ves el catálogo (y el filtro categoria); con accion:ver, la receta entera; con accion:plan, los campos ya listos para pasar a video_render (efectos, subtitulos, transicion, musica) más la cadena de voz; con accion:prompt y sujeto, el prompt de imagen con la paleta del estilo. estilo admite id o nombre («Tinta China», tinta_china). intensidad 0..1 atenúa lo graduable (grano, viñeta, contraste, scanlines) y NO atenúa lo estructural (tinte, posterizado, pixelado, cadencia), y lo avisa. No toca la pista: el plan lo aplica video_render. Error típico: poner `efectos` a mano en vez de llevar el plan, y perder la coherencia de tipografía, transición y música.",
+    ["video_estilos", "estilo", "cine", "receta", "paleta", "plan", "prompt"],
+    ["manual", "video"],
+    0.9
+  ),
+  video_lectura: M(
+    "man-video_lectura",
+    "video_lectura — ¿el subtítulo se alcanza a leer?",
+    "Mide la legibilidad de los subtítulos antes de dar el video por bueno: caracteres por segundo (17 avisa, 20 ya no se lee), duración mínima del cue, ancho de línea y número de líneas. Pasá pista_id (toma los subtítulos de la pista) o archivo (un .srt). max_cps, cps_duro, min_segundos, max_caracteres_linea y max_lineas son opcionales. Devuelve el veredicto por cue, la lista de faltas y cuántos segundos le faltan a cada uno (faltaSegundos). No mueve tiempos: si falta tiempo, alargá el tramo con video_pista_ajustar o partí el texto con subtitulos_transformar. Error típico: entregar un video con cues de 0,8 s y 60 caracteres: el número está acá y se cita.",
+    ["video_lectura", "subtitulos", "legibilidad", "cps", "readcheck", "leer"],
+    ["manual", "video"],
+    0.85
+  ),
+  sfx_generar: M(
+    "man-sfx_generar",
+    "sfx_generar — foley sintetizado, sin bajar nada",
+    "Sintetiza un efecto de sonido a WAV de verdad (48 kHz, 16 bits, mono) y devuelve su duración MEDIDA por ffprobe. tipo es obligatorio y elige entre clic, tic, golpe, whoosh, campana y papel; duracion, semilla, ganancia_db, sample_rate y salida son opcionales. Determinista: la misma semilla da las mismas muestras, así que re-correr no cambia el video. El wav resultante se pasa en el array sfx de video_render con su segundo de entrada. Error típico: pedir un whoosh de 8 segundos (suena a ruido) o poner 20 golpes sin semilla distinta (suenan todos idénticos).",
+    ["sfx_generar", "sfx", "foley", "efecto de sonido", "whoosh", "golpe", "clic"],
+    ["manual", "audio"],
+    0.85
+  ),
+  audio_normalizar: M(
+    "man-audio_normalizar",
+    "audio_normalizar — dos pasadas a −14 LUFS, medido al final",
+    "Normaliza la sonoridad de un audio o de la parte sonora de un video a un objetivo LUFS con loudnorm en DOS pasadas: la primera mide (I, TP, LRA, umbral) y la segunda corrige con esos valores medidos. Recibe archivo (obligatorio) y, opcional, objetivo_lufs (default -14; podcast -16), true_peak_db (default -1,5) y salida. Después vuelve a medir con ebur128, que es el que manda: devuelve medidoAntes, medidoDespues y desvioLu, y ok:true sólo si quedó dentro de ±1 LU. Si la duración cambia, falla a propósito: el audio tiene que durar lo mismo. Error típico: usar una sola pasada y quedar 2 LU arriba sin enterarse.",
+    ["audio_normalizar", "loudnorm", "lufs", "sonoridad", "normalizar", "youtube"],
+    ["manual", "audio"],
+    0.85
+  ),
+
 };
 
 // ============================================================

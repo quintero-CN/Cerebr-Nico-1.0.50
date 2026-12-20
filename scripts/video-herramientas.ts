@@ -39,6 +39,9 @@ import { parsearSrt, escribirSrt, aVtt, aAss, desplazar, reenvolver, fusionarCer
 import { verificarSalida, todoVerde, resumenVerificacion, planHojaDeContacto, argumentosFrame, argumentosWaveform } from "../src/engine/video/verificar";
 import { planDeSintesis, repartoDeVoces } from "../src/engine/video/voces";
 import type { EfectosVideo } from "../src/engine/video/efectos";
+import { buscarEstilo, categoriasDeEstilos, listarEstilos, planDeEstilo, promptDeImagen } from "../src/engine/video/estilos";
+import { medirLectura, lineaDeLectura, type CueLectura } from "../src/engine/video/lectura";
+import { generarFoley, wavDeMuestras, tiposFoley, esTipoFoley } from "../src/engine/video/foley";
 import {
   correr, duracionDe, realDe, dimensionesDe, rutaDeEscritura, asegurarDir,
   carpetaTrabajo, crearYGuardar, leerEstado, listarEstados, borrarEstado, guardarEstado,
@@ -1168,6 +1171,251 @@ function p_avisos(cues: Cue[]): string[] {
   for (let i = 1; i < cues.length; i++) if (cues[i].desde < cues[i - 1].hasta - 0.01) avisos.push(`solape entre cue ${i} y ${i + 1}`);
   return avisos;
 }
+
+// ─── 22. video_estilos — la biblioteca de estilos de cine (R22.1) ─────────────
+
+registrar("video_estilos",
+  "Biblioteca de estilos de cine hechos en código: lista, muestra la receta de uno (paleta, efectos, tipografía, transición, audio) o devuelve el PLAN listo para pasar a video_render. Un estilo es una receta con nombre; no dibuja, gradúa.",
+  {
+    tipo: "object",
+    properties: {
+      accion: { tipo: "string", enum: ["listar", "ver", "plan", "prompt"], description: "default listar" },
+      estilo: { tipo: "string", description: "id o nombre del estilo (tinta-china, 'Cine mudo', …): obligatorio para ver/plan/prompt" },
+      categoria: { tipo: "string", description: "filtro para listar (Pintura, Pantallas, Impresión, Juegos…)" },
+      intensidad: { tipo: "number", minimo: 0, maximo: 1, description: "0..1 para plan: atenúa lo graduable (grano, viñeta, contraste); lo estructural no se atenúa" },
+      sujeto: { tipo: "string", description: "para prompt: de qué es la escena" },
+      ancho: { tipo: "number", minimo: 128, maximo: 4096 },
+      alto: { tipo: "number", minimo: 128, maximo: 4096 },
+    },
+  },
+  { accion: "plan", estilo: "terminal-crt", intensidad: 0.8 },
+  (a) => {
+    const accion = String(a.accion ?? "listar");
+    if (accion === "listar") {
+      const lista = listarEstilos(a.categoria ? String(a.categoria) : undefined);
+      if (a.categoria && !lista.length) {
+        return err(`no hay estilos en la categoría «${a.categoria}»`, { categorias: categoriasDeEstilos() });
+      }
+      return { ok: true, total: lista.length, categorias: categoriasDeEstilos(), estilos: lista };
+    }
+    if (!a.estilo) return err(`${accion} necesita «estilo»`, { disponibles: listarEstilos().map((e) => e.id) });
+    const estilo = buscarEstilo(String(a.estilo));
+    if (!estilo) return err(`no conozco el estilo «${a.estilo}»`, { disponibles: listarEstilos().map((e) => e.id) });
+
+    if (accion === "ver") {
+      return {
+        ok: true,
+        id: estilo.id, nombre: estilo.nombre, categoria: estilo.categoria,
+        cuando: estilo.cuando, motivo: estilo.motivo, prompt: estilo.prompt, paleta: estilo.paleta,
+        receta: { efectos: estilo.efectos, subtitulos: estilo.subtitulos, transicion: estilo.transicion, audio: estilo.audio },
+        mirar: estilo.mirar, reserva: estilo.reserva,
+        uso: "pasá `accion:plan` y llevá efectos/subtitulos/transicion/musica a video_render",
+      };
+    }
+    if (accion === "prompt") {
+      if (!a.sujeto) return err("prompt necesita «sujeto»: de qué es la escena.");
+      return { ok: true, estilo: estilo.id, prompt: promptDeImagen(estilo, String(a.sujeto)), paleta: estilo.paleta, uso: "usalo como `prompt` de escena en el guion o en imagen_obtener" };
+    }
+    if (accion !== "plan") return err(`acción desconocida: ${accion}. Usá listar, ver, plan o prompt.`);
+
+    const cuadro = { ancho: Number(a.ancho ?? 1920), alto: Number(a.alto ?? 1080) };
+    const plan = planDeEstilo(estilo, { intensidad: a.intensidad !== undefined ? Number(a.intensidad) : undefined, cuadro });
+    if (!plan.ok) return err("el plan del estilo no cierra", plan.errores);
+    return {
+      ok: true,
+      estilo: plan.estilo,
+      para_video_render: {
+        efectos: plan.efectos,
+        subtitulos: plan.subtitulos,
+        transicion: plan.transicion,
+        musica: plan.musica,
+      },
+      audioFxVoz: plan.audioFxVoz ?? null,
+      paleta: plan.paleta,
+      mirar: plan.mirar,
+      reserva: estilo.reserva,
+      avisos: plan.avisos,
+      nota: "el plan NO toca la pista: lleva esos campos a video_render (que verifica el resultado).",
+    };
+  });
+
+// ─── 23. video_lectura — ¿el subtítulo se alcanza a leer? (R22.1) ─────────────
+
+registrar("video_lectura",
+  "Mide si los subtítulos se pueden LEER: caracteres por segundo (17 avisa, 20 no se lee), duración mínima, ancho de línea. Devuelve el veredicto por cue y cuántos segundos le faltan a cada uno. No mueve tiempos.",
+  {
+    tipo: "object",
+    properties: {
+      pista_id: { tipo: "string", description: "de dónde salen los subtítulos (o pasá archivo .srt)" },
+      archivo: { tipo: "string" },
+      max_cps: { tipo: "number", minimo: 5, maximo: 40, description: "techo blando de legibilidad, default 17" },
+      cps_duro: { tipo: "number", minimo: 5, maximo: 60, description: "por encima de acá no se lee, default 20" },
+      min_segundos: { tipo: "number", minimo: 0.2, maximo: 5, description: "duración mínima de un cue, default 1.0" },
+      max_caracteres_linea: { tipo: "number", minimo: 16, maximo: 120, description: "default 42" },
+      max_lineas: { tipo: "number", minimo: 1, maximo: 4, description: "default 2" },
+    },
+  },
+  { pista_id: "p-20251219-101500-ab12" },
+  (a) => {
+    let cues: CueLectura[];
+    if (a.pista_id) {
+      const l = leerEstado(String(a.pista_id));
+      if (!l.ok) return err(l.error!);
+      cues = l.estado!.pista.subtitulos.map((s, i) => ({ n: i + 1, desde: s.desde, hasta: s.hasta, texto: s.texto }));
+    } else if (a.archivo) {
+      if (!existsSync(String(a.archivo))) return err(`no existe ${a.archivo}`);
+      const p = parsearSrt(readFileSync(String(a.archivo), "utf8"));
+      if (!p.cues.length) return err("el SRT no se pudo leer", p.errores);
+      cues = p.cues;
+    } else {
+      return err("necesito `pista_id` (subtítulos de la pista) o `archivo` (un .srt).");
+    }
+    if (!cues.length) return err("no hay subtítulos que medir: la pista no tiene líneas o el SRT está vacío.");
+
+    const r = medirLectura(cues, {
+      maxCps: a.max_cps !== undefined ? Number(a.max_cps) : undefined,
+      cpsDuro: a.cps_duro !== undefined ? Number(a.cps_duro) : undefined,
+      minSegundos: a.min_segundos !== undefined ? Number(a.min_segundos) : undefined,
+      maxCaracteresLinea: a.max_caracteres_linea !== undefined ? Number(a.max_caracteres_linea) : undefined,
+      maxLineas: a.max_lineas !== undefined ? Number(a.max_lineas) : undefined,
+    });
+    const peores = r.cues.filter((c) => c.veredicto !== "ok").sort((x, y) => y.faltaSegundos - x.faltaSegundos).slice(0, 8);
+    return {
+      ok: r.ok,
+      legible: r.ok,
+      linea: lineaDeLectura(r),
+      resumen: r.resumen,
+      faltas: r.faltas,
+      peores: peores.map((c) => ({ cue: c.n, cps: c.cps, duracion: c.duracion, faltaSegundos: c.faltaSegundos, veredicto: c.veredicto })),
+      opciones: r.opciones,
+      avisos: [
+        ...r.avisos,
+        ...(r.resumen.faltaSegundosTotal > 0 ? [`faltan ${r.resumen.faltaSegundosTotal} s en total: alargá esos tramos con video_pista_ajustar (extender_escena / reemplazar_linea) o partí el texto en dos cues.`] : []),
+      ],
+      ...(r.ok ? {} : { error: `${r.resumen.conFallas} cue(s) no se leen con el ritmo actual`, causa: r.faltas.slice(0, 6) }),
+    };
+  });
+
+// ─── 24. sfx_generar — foley sintetizado, sin bajar nada (R22.1) ─────────────
+
+registrar("sfx_generar",
+  "Sintetiza un efecto de sonido (clic, tic, golpe, whoosh, campana, papel) a WAV de verdad y devuelve su duración MEDIDA. Determinista: misma semilla, mismas muestras. El wav sirve como `sfx` en video_render.",
+  {
+    tipo: "object", required: ["tipo"],
+    properties: {
+      tipo: { tipo: "string", enum: tiposFoley().map((t) => t.tipo), description: "clic, tic, golpe, whoosh, campana o papel" },
+      duracion: { tipo: "number", minimo: 0.02, maximo: 10, description: "segundos; si no, la del tipo" },
+      semilla: { tipo: "number", minimo: 0, maximo: 999999, description: "misma semilla → mismo sonido" },
+      ganancia_db: { tipo: "number", minimo: -40, maximo: 0, description: "pico objetivo en dBFS, default -3" },
+      sample_rate: { tipo: "number", minimo: 8000, maximo: 96000, description: "default 48000" },
+      salida: { tipo: "string", description: "default ./salidas/sfx/<tipo>.wav" },
+    },
+  },
+  { tipo: "whoosh", duracion: 0.5, semilla: 7 },
+  (a) => {
+    const tipo = String(a.tipo);
+    if (!esTipoFoley(tipo)) return err(`tipo de sfx desconocido: ${tipo}`, { disponibles: tiposFoley().map((t) => t.tipo) });
+    const rEsc = rutaDeEscritura(String(a.salida ?? path.join("salidas", "sfx", `${tipo}${a.semilla !== undefined ? `-${a.semilla}` : ""}.wav`)));
+    if (!rEsc.ok) return err(rEsc.error!);
+    asegurarDir(path.dirname(rEsc.ruta!));
+    const f = generarFoley(tipo, {
+      duracion: a.duracion !== undefined ? Number(a.duracion) : undefined,
+      semilla: a.semilla !== undefined ? Number(a.semilla) : 1,
+      gananciaDb: a.ganancia_db !== undefined ? Number(a.ganancia_db) : undefined,
+      sampleRate: a.sample_rate !== undefined ? Number(a.sample_rate) : undefined,
+    });
+    writeFileSync(rEsc.ruta!, wavDeMuestras(f.muestras, f.sampleRate));
+    const medida = duracionDe(rEsc.ruta!);
+    const cuadra = cerca(medida, f.duracion, 0.05);
+    return {
+      ok: cuadra,
+      salida: rEsc.ruta,
+      tipo: f.tipo,
+      semilla: f.semilla,
+      sampleRate: f.sampleRate,
+      duracion: Number(medida.toFixed(3)),
+      duracionSintetizada: f.duracion,
+      pico: f.pico, rms: f.rms,
+      bytes: f.muestras.length * 2 + 44,
+      uso: `en video_render: sfx:[{archivo:"${rEsc.ruta}",desde:<segundos>}]`,
+      ...(cuadra ? {} : { error: `el wav mide ${medida.toFixed(3)} s y se sintetizó ${f.duracion} s` }),
+    };
+  });
+
+// ─── 25. audio_normalizar — dos pasadas a -14 LUFS (R22.1) ────────────────────
+
+registrar("audio_normalizar",
+  "Normaliza la sonoridad de un audio o la parte sonora de un video a un objetivo LUFS con loudnorm en DOS pasadas (mide, luego corrige con los valores medidos) y vuelve a medir para decir si quedó dentro de ±1 LU. Por defecto -14 LUFS (YouTube).",
+  {
+    tipo: "object", required: ["archivo"],
+    properties: {
+      archivo: { tipo: "string" },
+      objetivo_lufs: { tipo: "number", minimo: -30, maximo: -5, description: "default -14 (YouTube); podcast -16" },
+      true_peak_db: { tipo: "number", minimo: -9, maximo: -0.5, description: "techo de pico real, default -1.5" },
+      salida: { tipo: "string", description: "default ./salidas/<nombre>.norm.wav" },
+    },
+  },
+  { archivo: "salidas/pan.mp4", objetivo_lufs: -14 },
+  (a) => {
+    const archivo = String(a.archivo);
+    if (!existsSync(archivo)) return err(`no existe ${archivo}`);
+    const dur = duracionDe(archivo);
+    if (!(dur > 0.05)) return err(`${archivo} no tiene audio medible`);
+    const I = Number(a.objetivo_lufs ?? -14);
+    const TP = Number(a.true_peak_db ?? -1.5);
+    const LRA = 11;
+
+    // Pasada 1: medir. loudnorm imprime un JSON al final del stderr.
+    const filtro1 = `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}:print_format=json`;
+    const p1 = correr("ffmpeg", ["-hide_banner", "-nostats", "-i", archivo, "-af", filtro1, "-f", "null", "-"], 900_000);
+    const texto = `${p1.error}\n${p1.salida}`;
+    const jsonMed = texto.match(/\{[\s\S]*?\}/g)?.reverse().find((b) => b.includes("input_i"));
+    if (!jsonMed) return err("loudnorm no devolvió sus mediciones", texto.split(/\r?\n/).slice(-6).join(" · "));
+    let m: Record<string, string>;
+    try { m = JSON.parse(jsonMed) as Record<string, string>; }
+    catch { return err("no pude leer el JSON de la primera pasada de loudnorm"); }
+    const medido = { i: Number(m.input_i), tp: Number(m.input_tp), lra: Number(m.input_lra), thresh: Number(m.input_thresh), offset: Number(m.target_offset) };
+    if (![medido.i, medido.tp, medido.lra, medido.thresh].every((n) => Number.isFinite(n))) {
+      return err("la primera pasada no dio números usables", m);
+    }
+
+    const rEsc = rutaDeEscritura(String(a.salida ?? path.join("salidas", `${path.basename(archivo, path.extname(archivo))}.norm.wav`)));
+    if (!rEsc.ok) return err(rEsc.error!);
+    asegurarDir(path.dirname(rEsc.ruta!));
+
+    // Pasada 2: corregir con lo medido (lineal si loudnorm lo permite).
+    const filtro2 = `loudnorm=I=${I}:TP=${TP}:LRA=${LRA}:measured_I=${medido.i}:measured_TP=${medido.tp}:measured_LRA=${medido.lra}:measured_thresh=${medido.thresh}:offset=${medido.offset}:linear=true:print_format=summary`;
+    const p2 = correr("ffmpeg", ["-y", "-hide_banner", "-loglevel", "warning", "-i", archivo, "-vn", "-af", filtro2, "-ar", "48000", "-c:a", "pcm_s16le", rEsc.ruta!], 900_000);
+    if (!p2.ok) return err("la segunda pasada de loudnorm falló", p2.error.split(/\r?\n/).slice(-6).join(" · "));
+
+    const durNueva = duracionDe(rEsc.ruta!);
+    if (!cerca(durNueva, dur, Math.max(0.25, dur * 0.02))) {
+      return {
+        ok: false, salida: rEsc.ruta,
+        duracionOriginal: Number(dur.toFixed(3)), duracionNueva: Number(durNueva.toFixed(3)),
+        error: "la normalización cambió la duración: no se entrega (el audio tiene que durar lo mismo)",
+      };
+    }
+
+    // Tercera medición, independiente: ebur128 manda sobre lo que loudnorm dice de sí mismo.
+    const mm = argumentosMediciones(rEsc.ruta!);
+    const eb = correr("ffmpeg", mm.ebur128, 900_000);
+    const loud = parsearEbur128(eb.error + eb.salida);
+    const finalI = Number(loud.integradoLufs);
+    const dentro = Number.isFinite(finalI) && Math.abs(finalI - I) <= 1.0;
+    return {
+      ok: dentro,
+      salida: rEsc.ruta,
+      objetivoLufs: I,
+      medidoAntes: { lufs: medido.i, truePeakDb: medido.tp, rangoLu: medido.lra, umbral: medido.thresh, offset: medido.offset },
+      medidoDespues: { lufs: finalI, truePeakDb: Number(loud.picoVerdaderoDb), rangoLu: Number(loud.rangoLu) },
+      desvioLu: Number.isFinite(finalI) ? Number((finalI - I).toFixed(2)) : null,
+      duracion: Number(durNueva.toFixed(3)),
+      pasadas: 2,
+      ...(dentro ? {} : { error: `quedó en ${finalI} LUFS, fuera de ±1 LU del objetivo ${I}`, causa: "audio muy corto o con silencios largos: loudnorm lineal no siempre alcanza, probá con el archivo entero o revisá el nivel de origen" }),
+    };
+  });
+
 
 // ─── 21. helper interno usado por pista_ajustar: ya definido arriba ───────────
 

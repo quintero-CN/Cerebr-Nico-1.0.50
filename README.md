@@ -2,14 +2,14 @@
 
 <div align="center">
   
-![CerebróNico](https://raw.githubusercontent.com/cerebrocn-afk/Cerebr-Nico-V1.0.49/main/web-cerebronico-v1.97.3/assets/logo.png)
+![CerebróNico](https://raw.githubusercontent.com/quintero-CN/Cerebr-Nico-1.0.50/main/web-cerebronico-v1.97.3/assets/logo.png)
   
 **🚀 IDE de alto rendimiento para ingeniería de software autónoma**
   
 **Combina inferencia local (Ollama) con aceleración en la nube (Gemini, OpenRouter)**
   
-[![Version](https://img.shields.io/badge/v1.0.50-blue)](https://github.com/cerebrocn-afk/Cerebr-Nico-V1.0.49/releases)
-[![License](https://img.shields.io/badge/License-Proprietary-red)](https://github.com/cerebrocn-afk/Cerebr-Nico-V1.0.49/blob/main/LICENSE)
+[![Version](https://img.shields.io/badge/v1.0.50-blue)](https://github.com/quintero-CN/Cerebr-Nico-1.0.50/releases)
+[![License](https://img.shields.io/badge/License-Proprietary-red)](https://github.com/quintero-CN/Cerebr-Nico-1.0.50/blob/main/LICENSE)
 [![Node.js](https://img.shields.io/badge/node.js-18+-green)](https://nodejs.org/)
 [![Python](https://img.shields.io/badge/python-3.8+-yellow)](https://www.python.org/)
 
@@ -154,7 +154,7 @@ CerebróNico es un entorno integrado de desarrollo (IDE) revolucionario que comb
 ### 1. Clonar el Repositorio
 
 ```bash
-git clone (https://github.com/quintero-CN/Cerebr-Nico-1.0.50.git)
+git clone https://github.com/quintero-CN/Cerebr-Nico-1.0.50.git
 cd Cerebr-Nico-1.0.50
 ```
 
@@ -256,6 +256,7 @@ npm run memoria:linux
 - Y muchas más...
 
 ---
+
 ### Creador local (:5102)
 El creador de sitios usa el puerto :5102. Genera una base de proyecto; no inventa contenido empresarial, datos de identidad ni resultados de ejecucion. Requiere validar y personalizar los archivos generados.
 
@@ -481,18 +482,15 @@ Este software es propiedad intelectual de Mario Nicolas Quintero Marin. Queda pr
 ## 📞 Contacto
 
 **Mario Nicolas Quintero Marin**  
-[Perfil GitHub](https://github.com/cerebrocn-afk)  
+[Perfil GitHub](https://github.com/quintero-CN)  
 [Email](mailto:marionicolasquintero@gmail.com)  
-
 
 ---
 
 <div align="center">
   
-![CerebróNico](https://raw.githubusercontent.com/cerebrocn-afk/Cerebr-Nico-V1.0.49/main/web-cerebronico-v1.97.3/assets/logo.png)
+![CerebróNico](https://raw.githubusercontent.com/quintero-CN/Cerebr-Nico-1.0.50/main/web-cerebronico-v1.97.3/assets/logo.png)
   
 **CerebróNico - Donde la IA se encuentra con la ingeniería práctica**
   
 </div>
-
-

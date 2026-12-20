@@ -1,0 +1,19 @@
+{
+  "id": "14-efectos-look-clasico",
+  "herramienta": "video_render",
+  "cuando": "Darle un look de película vieja a un video ya armado, sin cambiar de plantilla: sepia, grano y cadencia en dos.",
+  "argumentos": {
+    "pista_id": "p-REEMPLAZAR",
+    "calidad": "final",
+    "efectos": {
+      "tinte": "sepia",
+      "grano": 0.22,
+      "contraste": 1.08,
+      "vineta": 0.3,
+      "cadencia": 18,
+      "fundidoEntrada": 0.6,
+      "fundidoSalida": 0.8
+    }
+  },
+  "mirar": "Que las sombras conserven detalle (contraste 1.08, no más) y que el grano cambie cuadro a cuadro: mirá dos frames seguidos con video_preview."
+}

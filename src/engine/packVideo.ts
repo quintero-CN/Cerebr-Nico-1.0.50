@@ -51,6 +51,8 @@ const BARATAS = new Set([
   "motor_estado",
   "video_guion_validar",
   "video_pista_crear",
+  "video_estilos",
+  "video_lectura",
   "video_render",
   "video_verificar",
 ]);
