@@ -154,8 +154,8 @@ CerebróNico es un entorno integrado de desarrollo (IDE) revolucionario que comb
 ### 1. Clonar el Repositorio
 
 ```bash
-git clone https://github.com/cerebrocn-afk/Cerebr-Nico-V1.0.49.git
-cd Cerebr-Nico-V1.0.49
+git clone (https://github.com/quintero-CN/Cerebr-Nico-1.0.50.git)
+cd Cerebr-Nico-1.0.50
 ```
 
 ### 2. Instalar Dependencias
