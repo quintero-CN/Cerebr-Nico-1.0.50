@@ -74,8 +74,9 @@ CerebróNico es un entorno integrado de desarrollo (IDE) revolucionario que comb
 - **Ollama** (local, sin costo)
 - **Gemini** (Google)
 - **OpenRouter** (varios modelos)
-- **Proveedores personalizados** (OpenAI-compatible)
-
+- **Proveedores personalizados** (OpenAI-compatible , Anthropic)
+- **Nueva función Ecléctica** , elige 5 proveedores , el prompt se envía en simultáneo, al finalizar se escribe un veredicto resuelto en      base a las 5 respuestas de los modelos elegidos.
+- 
 ### 🧠 Memoria Híbrida
 - **Recordar entre sesiones** sin contexto limitado
 - **Aprendizaje continuo** con retroalimentación
