@@ -255,6 +255,8 @@ npm run memoria:linux
 - Y muchas más...
 
 ---
+### Creador local (:5102)
+El creador de sitios usa el puerto :5102. Genera una base de proyecto; no inventa contenido empresarial, datos de identidad ni resultados de ejecucion. Requiere validar y personalizar los archivos generados.
 
 ## 🌐 Creador Web Integrado
 
@@ -441,7 +443,7 @@ npm run validar
 CerebróNico no sería posible sin las siguientes herramientas:
 
 - **[Z.ai](https://z.ai)** - Acceso a GLM-4.5-Flash (gratis)
-- **[Google AI Studio](https://aistudio.google.com)** - Modelado y afinación de prompts
+
 - **[GitHub](https://github.com)** - Colaboración y versionado
 
 > Reconocimiento especial a los desarrolladores de estas plataformas que han democratizado el acceso a la IA avanzada.
@@ -479,8 +481,8 @@ Este software es propiedad intelectual de Mario Nicolas Quintero Marin. Queda pr
 
 **Mario Nicolas Quintero Marin**  
 [Perfil GitHub](https://github.com/cerebrocn-afk)  
-[Email](mailto:mario.nicolas.quintero.marin@gmail.com)  
-[Email Principal](mailto:cerebrocn@gmail.com)
+[Email](mailto:marionicolasquintero@gmail.com)  
+
 
 ---
 
@@ -492,5 +494,4 @@ Este software es propiedad intelectual de Mario Nicolas Quintero Marin. Queda pr
   
 </div>
 
-### Creador local (:5102)
-El creador de sitios usa el puerto :5102. Genera una base de proyecto; no inventa contenido empresarial, datos de identidad ni resultados de ejecucion. Requiere validar y personalizar los archivos generados.
+
