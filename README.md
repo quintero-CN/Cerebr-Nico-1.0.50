@@ -138,15 +138,14 @@ CerebróNico es un entorno integrado de desarrollo (IDE) que combina **inferenci
 - **Python 3.8+** (opcional, para memoria y creador web)
 - **Ollama** (opcional, para inferencia local)
 
-### Memoria Recomendada
-- **Mínimo:** 8GB RAM
-- **Recomendado:** 16GB RAM
-- **Óptimo:** 32GB RAM (para modelos grandes)
+### Memoria Recomendada para la interfaz
+- **Mínimo: ** 8GB RAM   sin tarjeta de video  inferencia en nube
+- **Recomendado:** 16GB RAM  sin tarjeta de video  modelos locales pequeños
+- **Óptimo:** 32GB RAM (para modelos grandes, con grafica chicos!...)
 
 ### Espacio en Disco
 - **Mínimo:** 2GB
-- **Recomendado:** 5GB (con modelos locales)
-
+- **Recomendado:** 5GB 
 ---
 
 ## 🚀 Instalación y Arranque
@@ -221,7 +220,7 @@ curl -sN -X POST http://127.0.0.1:3000/api/ai/stream \
 ```
 
 ### 4. Proveedores Personalizados
-Cualquier endpoint compatible con OpenAI API.
+Cualquier endpoint compatible con OpenAI API o Antropic .
 
 ---
 
@@ -308,11 +307,11 @@ npm run creador:linux
 
 ## 🎬 Motor de Video y Audio (R21/R22)
 
-CerebróNico trae un **motor de video y audio nativo**: 21 herramientas que el agente usa como cualquier otra (pack `video`, registrado en el `toolRegistry`), sin instalar plugins ni registrar nada. Integra R21 y R22, y ya viene aplicado.
+CerebróNico trae un **motor de video y audio nativo**: 25 herramientas que el agente usa como cualquier otra (pack `video`, registrado en el `toolRegistry`), sin instalar plugins ni registrar nada. Integra R21 y R22, y ya viene aplicado.
 
 **Regla de oro:** el audio manda, la pista es la dueña del tiempo, y nada se declara verificado sin `ffprobe`.
 
-### Las 21 herramientas
+### Las 25 herramientas
 
 | Familia | Herramientas |
 |---|---|
@@ -372,7 +371,7 @@ npx tsx tests/videoNativo.test.ts
 
 ## 🛡️ Autonomía del Sistema
 
-CerebróNico está diseñado para funcionar con mínima intervención humana.
+CerebróNico está diseñado para funcionar con mínima intervención humana , das una orden encolas tareas y/o creas un plan para el agente.
 
 ### 1. Autodiagnóstico de Puertos
 ```bash
@@ -442,11 +441,7 @@ npm run validar
 
 ## 🏆 Reconocimientos
 
-CerebróNico no sería posible sin las siguientes herramientas:
-
-- **[Z.ai](https://z.ai)** - Acceso a GLM-4.5-Flash (gratis)
-
-- **[GitHub](https://github.com)** - Colaboración y versionado
+CerebróNico no sería posible sin las herramientas gratuitas de nube.
 
 > Reconocimiento especial a los desarrolladores de estas plataformas que han democratizado el acceso a la IA avanzada.
 
